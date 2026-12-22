@@ -4,6 +4,12 @@ AÇMAK
   index.html dosyasına çift tıklayın (Chrome ya da Edge önerilir).
   Klasörü başka bilgisayara taşırken bütün klasörü birlikte kopyalayın.
 
+BİLGİSAYARA KURMAK (Windows / Mac)
+  1. Chrome ya da Edge ile https://marufkilic.github.io/seyyah/ adresini açın.
+  2. Açılış ekranında "Bilgisayara kur" düğmesine basın.
+  Oyun kendi simgesiyle açılır ve kurulduktan sonra internetsiz de çalışır.
+  Kaldırmak için oyun penceresinin sağ üstündeki menüyü kullanın.
+
 TELEVİZYONDA OYNAMAK
   1. Bilgisayarı HDMI kablosuyla televizyona bağlayın. Ekranı yansıtın ya da yalnızca televizyonu seçin.
   2. Oyun kolunu USB veya Bluetooth ile bilgisayara bağlayın.

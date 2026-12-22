@@ -87,6 +87,12 @@ const Menu={
 };
 function fullscreen(){try{if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen();r&&r.catch(()=>toast('Tam ekran için klavyeden <b>F11</b> tuşuna bas (Mac: Ctrl + Cmd + F).'))}}catch(e){toast('Tam ekran için klavyeden <b>F11</b> tuşuna bas.')}}
 
+/* ================= KURULUM ================= */
+const Kur={ev:null,async go(){const e=this.ev;if(!e)return;try{await e.prompt();this.ev=null}catch(x){toast('Kurmak için bu düğmeye klavye ya da fareyle bas.')}}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();Kur.ev=e});
+addEventListener('appinstalled',()=>{Kur.ev=null;toast('Kuruldu! Oyunu artık uygulama simgesinden açabilirsin.')});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
 /* ================= AÇILIŞ ================= */
 const Title={t:0,
   draw(c,t){box(c,0,0,W,H,gr(c,0,760,'#f0955a','#f9c98a','#fdebc8'));el(c,1330,560,130,130,'rgba(255,250,225,.95)');el(c,1330,560,230,230,'rgba(255,240,190,.28)');for(const q of [[300,170,2],[1000,120,1.6],[1650,210,2.2]])cloud(c,(q[0]+t*6)%2300-160,q[1],q[2],'rgba(255,255,255,.55)');
@@ -95,9 +101,9 @@ const Title={t:0,
     ship(c,1330,850,1.75,t,{up:S.up,flag:'tr'});c.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<9;i++)rr(c,1010+i*78+Math.sin(t*2+i)*14,866+Math.sin(t*3+i*2)*6,64,7,4,'rgba(255,255,255,.35)');
     person(c,1310,734,.62,'yavuz',{t,noShadow:1});cat(c,1405,734,.6,{t,noShadow:1})},
   open(msg){UI.st.slice().forEach(p=>p.close());Snd.hush();Q=null;Game.started=false;Game.busy=false;Game.sc=null;hud();$('#toast').classList.remove('show');$('#leg').classList.remove('show');const has=Save.exists()&&S.intro;
-    const p=UI.open({cls:'title',html:`<div class="tt"><h1><small>Seyyah</small>Yavuz Selim</h1><p>${msg||'Gemine bin, şehirleri gez, yeni şeyler keşfet.'}</p><div class="ml"><button class="btn f" data-v="go">${has?'Devam et':'Oyuna başla'}</button><button class="btn f sec" data-v="how">Nasıl oynanır?</button><button class="btn f sec" data-v="full">Tam ekran</button><button class="btn f sec" data-v="veli">Veli ekranı</button></div></div><div class="mb"><span>${g('A')} Seç</span><span class="pd"></span></div>`,
-      tick(){const e=$('.pd',p.el),m=Input.pad!==null?(Snd.ready?'🎮 Oyun kolu hazır':'🎮 Kol hazır. Ses için bir kez klavyeye ya da fareye bas.'):'🎮 Oyun kolunu bağla ve bir tuşuna bas';if(e.textContent!==m)e.textContent=m},
-      onPress(v){if(v==='how')return Menu.how();if(v==='veli')return Parent.open();if(v==='full')return fullscreen();Snd.unlock();p.close();Game.started=true;Game.enter(SCN[S.scene]&&S.scene!=='yolculuk'?S.scene:'gemi',S.scene==='gemi'?null:'gemi')},onB(){}})}};
+    const p=UI.open({cls:'title',html:`<div class="tt"><h1><small>Seyyah</small>Yavuz Selim</h1><p>${msg||'Gemine bin, şehirleri gez, yeni şeyler keşfet.'}</p><div class="ml"><button class="btn f" data-v="go">${has?'Devam et':'Oyuna başla'}</button><button class="btn f sec" data-v="how">Nasıl oynanır?</button><button class="btn f sec" data-v="full">Tam ekran</button><button class="btn f sec" data-v="veli">Veli ekranı</button><button class="btn f sec" data-v="kur" style="display:none">Bilgisayara kur</button></div></div><div class="mb"><span>${g('A')} Seç</span><span class="pd"></span></div>`,
+      tick(){const e=$('.pd',p.el),m=Input.pad!==null?(Snd.ready?'🎮 Oyun kolu hazır':'🎮 Kol hazır. Ses için bir kez klavyeye ya da fareye bas.'):'🎮 Oyun kolunu bağla ve bir tuşuna bas';if(e.textContent!==m)e.textContent=m;const k=$('[data-v=kur]',p.el),d=Kur.ev?'':'none';if(k.style.display!==d){k.style.display=d;if(d&&p.f===k)UI.focus(null)}},
+      onPress(v){if(v==='how')return Menu.how();if(v==='veli')return Parent.open();if(v==='full')return fullscreen();if(v==='kur')return Kur.go();Snd.unlock();p.close();Game.started=true;Game.enter(SCN[S.scene]&&S.scene!=='yolculuk'?S.scene:'gemi',S.scene==='gemi'?null:'gemi')},onB(){}})}};
 
 /* ================= VELİ EKRANI ================= */
 const Parent={mr:null,
