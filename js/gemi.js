@@ -82,7 +82,7 @@ const Review={
   async bottles(){const d=shuffle(Srs.due('')).slice(0,6);if(!d.length)return say('pusula',Object.keys(S.srs).some(k=>!k.startsWith('h:'))?'Bugün denizde şişe yok. Öğrendiklerin yarın ya da birkaç gün sonra şişeyle geri gelecek!':'Görev yaptıkça öğrendiklerin birkaç gün sonra şişe içinde buraya gelir.');
     await say('pusula',`Ağa ${d.length} şişe takılmış! Hepsinde daha önce gördüğün bir şey var.`);let ok=0;for(const id of d){const r=await this.ask(id);Srs.answer(id,r);if(r)ok++;S.gold+=2;Save.write();hud()}Snd.coin();await say('pusula',`Şişeler bitti! ${d.length*2} altın kazandık. ${ok<d.length?'Zorlandıkların yarın yine gelecek.':'Hepsini hatırladın!'}`)},
   async letters(){const d=Srs.due('h:');if(!d.length)return say('pusula',S.let?'Bugünlük tekrar yok. İstersen duvardaki harflere yeniden bakabilirsin.':'Rahle hazır. Duvardaki ilk harften, Elif’ten başlayalım.');
-    for(const id of d){const i=LET.findIndex(q=>'h:'+q.id===id);let miss=0;const o=Snd.hint;Snd.hint=function(){miss++;o.call(Snd)};const r=await Lesson.find(i,5,rnd(2)&&i>0);Snd.hint=o;if(r===null)return;Srs.answer(id,!miss)}toast('Harfleri hatırladın, ne güzel.')}};
+    for(const id of d){const i=LET.findIndex(q=>'h:'+q.id===id);let miss=0;const o=Snd.hint;Snd.hint=function(){miss++;o.call(Snd)};const r=await Lesson.find(i,!!(S.frm&&S.frm[LET[i].id])&&rnd(2)>0);Snd.hint=o;if(r===null)return;Srs.answer(id,!miss)}toast('Harfleri hatırladın, ne güzel.')}};
 
 /* ================= MENÜLER ================= */
 const Menu={
