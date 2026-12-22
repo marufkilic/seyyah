@@ -1,0 +1,29 @@
+SEYYAH YAVUZ SELİM
+
+AÇMAK
+  index.html dosyasına çift tıklayın (Chrome ya da Edge önerilir).
+  Klasörü başka bilgisayara taşırken bütün klasörü birlikte kopyalayın.
+
+TELEVİZYONDA OYNAMAK
+  1. Bilgisayarı HDMI kablosuyla televizyona bağlayın. Ekranı yansıtın ya da yalnızca televizyonu seçin.
+  2. Oyun kolunu USB veya Bluetooth ile bilgisayara bağlayın.
+  3. Oyunu açın. Ses için bir kez klavyeye ya da fareye basın.
+  4. Tam ekran: Windows'ta F11, Mac'te Ctrl + Cmd + F. Sonra kolda bir tuşa basın.
+  Ses televizyondan gelmiyorsa bilgisayarın ses çıkışını HDMI / televizyon yapın.
+
+TUŞLAR
+  Kol:    Sol çubuk ya da yön tuşları yürür. A seçer. B geri. X Türkçesi. Y tekrar dinle. Start menü.
+  Klavye: Ok tuşları yürür. Enter seçer. Esc geri. T Türkçesi. R tekrar dinle. P menü.
+  Fare:   Yere tıklayınca yürür, kişiye tıklayınca konuşur. Sağ tık geri.
+
+HARF SESLERİ
+  Oyunda bilgisayar sesiyle harf okunmaz. Ana ekran > Veli ekranı bölümünden harfleri kaydedebilirsiniz.
+  Doğru okuyuş için bir öğretmen ya da anne-baba gerekir.
+
+KAYIT
+  İlerleme ve ses kayıtları açtığınız tarayıcıda durur. Hep aynı bilgisayar ve tarayıcıyla açın.
+
+KAYNAKLAR
+  Harita şekilleri: Natural Earth (kamu malı).
+  Kur'an harfleri yazı tipi: Amiri (SIL Open Font License, fonts/OFL-Amiri.txt).
+  Resimler ve sesler bu oyun için kodla üretildi.
