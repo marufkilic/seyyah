@@ -31,7 +31,7 @@ async function finish(id,extra=[]){
 const Day={acc:0,
   tick(dt){Save.rollDay();S.day.sec+=dt;this.acc+=dt;if(this.acc>10){this.acc=0;Save.write()}if(S.day.sec>=S.day.nextSec&&!Game.busy&&!UI.top()&&Game.sc.ents)Game.run(()=>this.maybe())},
   async maybe(){const d=S.day;if(d.n<d.nextN&&d.sec<d.nextSec)return;d.nextN=d.n+3;d.nextSec=d.sec+1200;Save.write();
-    const c=await choose('pusula','Bugün çok güzel gezdin, Yavuz Selim! Gözlerimizi dinlendirelim mi? Gemimiz seni burada bekler, her şey kayıtlı.',['Bugünlük bu kadar','Biraz daha gezeyim']);
+    const c=await choose('pusula','Bugün çok güzel gezdin! Gözlerimizi dinlendirelim mi? Her şey kayıtlı.',['Bugünlük bu kadar','Biraz daha gezeyim']);
     if(c===0)await Menu.goodbye()}};
 
 /* ================= BAYRAK ================= */
@@ -41,14 +41,14 @@ const Flags={city:null,
   async talk(city){const id=CITYQ[city][0],who=city==='istanbul'?'deniz':'grace',home=city==='istanbul'?'tr':'gb',set=city==='istanbul'?['tr','az','ma','jp']:['gb','no','is','fr'];
     if(Q&&Q.id===id)return say(who,`<b>${FLAG[Q.data.f].n}</b> bayrağını arıyoruz. ${Q.miss?FINFO[Q.data.f]:'Direklerin yanına git ve bayraklara bak.'}`);
     const first=!S.q[id],f=first?home:pick(set.filter(k=>k!==Q?.data?.f));
-    if(first)await talk(who,city==='istanbul'?'Hoş geldin Yavuz Selim! Ben limanda çalışıyorum. Bugün limanda dört ülkenin bayrağı var.':'Merhaba! Benim adım Grace. Londra limanına hoş geldin. Burada dört ülkenin bayrağı var.',`Bana <b>${FLAG[f].n}</b> bayrağını bulur musun? Direğin yanına gidip bayrağı seç.`);
+    if(first)await talk(who,city==='istanbul'?`Hoş geldin Yavuz Selim! Bana <b>${FLAG[f].n}</b> bayrağını bulur musun?`:`Londra’ya hoş geldin! Bana <b>${FLAG[f].n}</b> bayrağını bulur musun?`);
     else await say(who,`Yeni bir gemi geliyor! Bu kez <b>${FLAG[f].n}</b> bayrağını bulur musun?`);
     await begin(id,who,`<b>${FLAG[f].n}</b> bayrağını bul`,{f})},
   async look(f){const id=['ist-bayrak','lon-bayrak'].find(k=>Q&&Q.id===k);
     if(!id)return this.show(f,'Bayrağı tanı');
     const who=id==='ist-bayrak'?'deniz':'grace',T=Q.data.f;
     if(f===T){Snd.good();await this.show(f,'Doğru bayrak!');return finish(id,['f:'+f])}
-    Q.miss++;Snd.hint();await this.show(f,'Bu başka bir bayrak');await say(who,`Aradığımız <b>${FLAG[T].n}</b> bayrağı: ${FINFO[T]} Acele yok, bakmaya devam et.`)},
+    Q.miss++;Snd.hint();await this.show(f,'Bu başka bir bayrak');await say(who,`Aradığımız <b>${FLAG[T].n}</b> bayrağı: ${FINFO[T]}`)},
   show(f,h){return new Promise(res=>{const p=UI.open({cls:'card',html:`<div class="cd"><small>${h}</small><div class="pc"></div><h2>${FLAG[f].n}</h2><p>${FINFO[f]}</p><button class="btn f">${g('A')} Tamam</button></div>`,onPress(){p.close();res()},onB(){p.close();res()}});$('.pc',p.el).appendChild(flagPic(f,300))})}};
 
 /* ================= HARİTADA BUL ================= */
@@ -60,7 +60,7 @@ const SEAS=[['KARADENİZ',34,43.3],['AKDENİZ',18.4,34.3],['ATLAS OKYANUSU',-17,
 const MapQ={
   async talk(city){const id=CITYQ[city][1],who=city==='istanbul'?'zeynep':'amelia';
     if(!Q||Q.id!==id){const first=!S.q[id];let T=city;
-      if(first)await talk(who,city==='istanbul'?'Merhaba Yavuz Selim! Ben haritalar çiziyorum. Haritada yukarısı kuzey, aşağısı güney, sağ doğu, sol batıdır.':'Merhaba! Benim adım Amelia. Eski haritaları çok severim. Unutma: haritada yukarısı kuzeydir.',`Haydi pusulayı tut ve <b>${TARGET[city].i}</b> haritada bul!`);
+      if(first)await talk(who,`Haritada yukarısı <b>kuzey</b>, sağı <b>doğudur</b>. Haydi, <b>${TARGET[city].i}</b> bul!`);
       else{const L=Object.keys(TARGET).filter(k=>k!==city&&k!==this.last);T=pick(L);await say(who,`Bu kez <b>${TARGET[T].i}</b> arıyoruz. Hazır mısın?`)}
       if(!await begin(id,who,`<b>${TARGET[T].i}</b> haritada bul`,{T}))return}
     this.last=Q.data.T;const ok=await this.pin(Q.data.T);if(ok)await finish(id);else await say(who,'Olur, hazır olunca yine gel. Harita burada.')},
@@ -84,11 +84,11 @@ function rose(c,x,y,r){c.save();c.translate(x,y);el(c,0,0,r*1.28,r*1.28,'rgba(25
 const Puzzle={
   async talk(city){const ist=city==='istanbul',id=CITYQ[city][2],who=ist?'selin':'arthur',N=ist?"Galata Kulesi'nin":"Tower Bridge'in",obj=n=>`Meydandaki sandıkları topla: <b>${n} / 5</b>`;
     if(!Q||Q.id!==id){
-      if(!S.q[id])await talk(who,ist?'Merhaba! Ben maket yapıyorum. Arkadaki yüksek kuleyi görüyor musun? O, Galata Kulesi.':'Merhaba delikanlı! Benim adım Arthur, maket yaparım. Nehrin üstündeki iki kuleli köprü Tower Bridge.',`${N} maketini yapacaktım ama rüzgâr sandıkları dağıttı. Beş sandığı bulup bana getirir misin?`);
+      if(!S.q[id])await talk(who,`Eyvah! Rüzgâr ${N} maket parçalarını dağıttı. <b>Beş sandığı</b> bulup getirir misin?`);
       else await say(who,'Maketi bir kez daha kuralım mı? Sandıklar yine meydanda.');
       await begin(id,who,obj(0),{got:[]});return}
     if(Q.data.got.length<5)return say(who,`${5-Q.data.got.length} sandık daha var. Parlayan sandıkları ara; meydanın başında ve sonunda da olabilir.`);
-    await say(who,'Harika, hepsi burada! Şimdi parçaları yerlerine koyalım.');
+    await say(who,'Harika, hepsi burada! Haydi kuralım.');
     if(await this.build(ist?GALATA:TOWERB,ist?1.24:1.14,ist))await finish(id);else await say(who,'Parçalar masada duruyor. İstediğin zaman devam ederiz.')},
   async take(city,i){if(!Q||!Q.data.got)return;Q.data.got.push(i);Snd.pick();const n=Q.data.got.length;objective(n<5?`Meydandaki sandıkları topla: <b>${n} / 5</b>`:`Sandıklar tamam! <b>${city==='istanbul'?"Selin'e":"Arthur'a"}</b> götür`)},
   build(M,s,ist){return new Promise(res=>{const done={},slotUsed={},ox=ist?1240:1200,oy=ist?940:760;let held=null,hx=0,hy=0,tm=0,end=0,miss=0;const tray=shuffle(M.parts);
@@ -116,15 +116,15 @@ const Puzzle={
 /* ================= SİMİT ================= */
 const Simit={say:['Hamuru halka yaptın.','Halkayı pekmezli suya batırdın.','Simidi susama buladın.','Simit fırında pişti. Mis gibi kokuyor!'],
   async talk(){const id='ist-simit';if(Q&&Q.id===id){if(Q.data.st===4)return say('hasan','Ne güzel oldu! Soğumadan limandaki <b>Deniz’e</b> götür.');return say('hasan',`Sırası şöyle: önce <b>hamuru halka yap</b>, sonra <b>pekmezli suya batır</b>, sonra <b>susama bula</b>, en son <b>fırına ver</b>.`)}
-    if(!S.q[id])await talk('hasan','Hoş geldin Yavuz Selim! Burası simit fırını. Bir simit yapmak ister misin?','İyi dinle: önce <b>hamuru halka yap</b>. Sonra <b>pekmezli suya batır</b>. Sonra <b>susama bula</b>. En son <b>fırına ver</b>.');
-    else await say('hasan','Yine hoş geldin! Sırasını hatırlıyor musun? Haydi, bu kez kendin yap.');
+    if(!S.q[id])await talk('hasan','Simit yapalım! Aklında tut: <b>hamur halkası</b>, <b>pekmezli su</b>, <b>susam</b>, <b>fırın</b>.');
+    else await say('hasan','Sırasını hatırlıyor musun? Bu kez kendin yap.');
     await begin(id,'hasan','Simidi sırasıyla hazırla',{st:0})},
   async at(i){const nm=['Bu, simit hamuru.','Bu, pekmezli su. Simide güzel rengini verir.','Bunlar susam taneleri.','Bu taş fırın çok sıcak. Yanına büyüklerle gidilir.'];
     if(!Q||Q.id!=='ist-simit')return say('hasan',nm[i]);const st=Q.data.st;
     if(st===4)return say('hasan','Simidin hazır! Limandaki <b>Deniz’e</b> götürelim.');
     if(i===st){Q.data.st++;Q.hold=(c,s)=>Item.simit(c,.85*s,Q?Q.data.st:4);Snd.pick();await say('hasan',this.say[i]);if(Q.data.st===4)objective("Sıcak simidi limandaki <b>Deniz'e</b> götür");return}
     Snd.hint();Q.miss++;await say('hasan',i<st?'Bu adımı yaptın bile. Şimdi: '+['','pekmezli suya batır.','susama bula.','fırına ver.'][st]:['Önce hamuru halka yapmalıyız. Soldaki masaya bak.','Önce pekmezli suya batıralım. Yoksa susam yapışmaz!','Fırından önce susama bulayalım.'][st])},
-  async deliver(){await say('deniz','Mmm, sıcacık simit! Yarısı senin, yarısı benim. Paylaşınca daha güzel oluyor. Eline sağlık!');Q.hold=null;await finish('ist-simit')}};
+  async deliver(){await say('deniz','Mmm, sıcacık! Yarısı senin, yarısı benim.');Q.hold=null;await finish('ist-simit')}};
 {const old=Flags.talk;Flags.talk=async function(c){if(c==='istanbul'&&Q&&Q.id==='ist-simit'&&Q.data.st===4)return Simit.deliver();return old.call(Flags,c)}}
 
 /* ================= PAZAR (İngilizce) ================= */
@@ -177,7 +177,7 @@ const Queue={ppl:null,on(){return Q&&Q.id==='lon-sira'},
     this.spot={x:QEND,y:800,h:90,hw:46,oy:0,r:110,label:'Sıranın sonuna geç',on:()=>this.on()&&!Q.data.joined,act:()=>this.join(),draw(c,t){el(c,QEND,804,44+Math.sin(t*3)*4,13,'rgba(242,169,59,.55)')}};
     return[...this.ents,this.spot]},
   async talk(){const id='lon-sira';if(this.on())return say('emily','Balık ve patates dükkânında sıra var. <b>Sıranın sonunu</b> bul ve orada bekle.');
-    if(!S.q[id])await talk('emily',{en:'Hello, Yavuz Selim! Welcome to my city!',tr:'Merhaba Yavuz Selim! Benim şehrime hoş geldin!'},'Karnım acıktı! Bana <b>fish and chips</b> alır mısın? Kızarmış balık ve patates demek. Burada çok sevilir.','Ama dikkat: burada herkes sıraya girer. Önce sıranın sonunu bul.');
+    if(!S.q[id])await talk('emily',{en:'Hello, Yavuz Selim! Welcome to my city!',tr:'Merhaba Yavuz Selim! Benim şehrime hoş geldin!'},'Bana <b>fish and chips</b> (balık ve patates) alır mısın? Önce <b>sıranın sonunu</b> bul.');
     else await say('emily',{en:'I am hungry again! Fish and chips, please!',tr:'Yine acıktım! Balık ve patates, lütfen!'});
     this.ents.forEach((e,i)=>e.x=QX[i]);if(await begin(id,'emily','Balık dükkânında sıranın sonunu bul',{gone:0}))this.ents.forEach((e,i)=>{e.x=QX[i];e.y=800})},
   async front(){if(!this.on())return talk('sam',{en:'Hello! Fish and chips!',tr:'Merhaba! Balık ve patates!'});if(Q.data.got)return say('emily','Yemeği Emily’ye götürelim.');Q.miss++;Snd.hint();await say('sam',{en:'Sorry! The end of the queue is over there.',tr:'Üzgünüm! Sıranın sonu orada, sağ tarafta.'})},

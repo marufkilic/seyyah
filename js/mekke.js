@@ -6,13 +6,13 @@ const EUZU='Eûzü billâhi mineşşeytânirracîm. Bismillâhirrahmânirrahîm.
 CITYQ.mekke=['mek-tavaf','mek-say','mek-namaz','mek-sadaka','mek-zemzem','mek-bes','mek-besmele','mek-tas','mek-gayret'];CITYN.mekke='MEKKE';
 Object.assign(QUESTS,{
  'mek-tavaf':{t:'Tavaf',i:'🕋',h:'Mekke mührü',learn:['b:savt','b:tavaf'],fact:'Tavaf, Kâbe’yi sola alıp etrafında yedi kez dönmektir. Her dönüşe “şavt” denir.'},
- 'mek-say':{t:"Safa ile Merve",i:'⛰️',h:'Zemzem matarası',learn:['b:safa','b:hacer'],fact:'Sa’y Safa’da başlar, yedi gidiş geliş sonunda Merve’de biter. Hz. Hacer’in su arayışını hatırlatır.'},
+ 'mek-say':{t:"Safa ile Merve",i:'⛰️',h:'Zemzem matarası',learn:['b:safa','b:hacer'],fact:'Hz. Hacer umudunu kesmedi, Allah da onlara zemzemi verdi. Sa’y Safa’da başlar, yedincide Merve’de biter.'},
  'mek-namaz':{t:'Abdest ve namaz',i:'🕌',h:'Küçük seccade',learn:['b:abdest','b:vakit','b:kible'],fact:'Namaz günde beş vakit kılınır. Rükûdan sonra doğrulur, sonra iki kez secde ederiz. Kıblemiz Kâbe’dir.'},
  'mek-sadaka':{t:'Sadaka',i:'🤲',iy:()=>`🪣 Kuyu: ${Math.min(5,S.sad||0)} / 5`,learn:['b:sadaka','b:guler'],fact:'Peygamberimiz (s.a.s.) “Sadaka malı eksiltmez” buyurur. Güler yüz ve yardım etmek de sadakadır.'},
  'mek-zemzem':{t:'Zemzem ikramı',i:'💧',learn:['b:kardes'],fact:'Hacılar dünyanın her yerinden gelir. Dilleri ayrıdır ama hepsi “Selâmün aleyküm” diye selamlaşır.'},
  'mek-bes':{t:"İslam'ın beş şartı",i:'🏛️',learn:['b:bes','b:zekat','b:oruc'],fact:'Beş şart: kelime-i şehadet getirmek, namaz kılmak, oruç tutmak, zekât vermek ve hacca gitmek.'},
  'mek-besmele':{t:'Vesvese bulutu',i:'☁️',h:'Işık kandili',learn:['b:besmele','b:vesvese'],fact:'Aklına kötü bir fikir gelince Allah’a sığın: Eûzü-Besmele çek, sonra doğru olanı yap.'},
- 'mek-tas':{t:'Şeytan taşlama',i:'🪨',h:'Taş kesesi',learn:['b:cemre','b:sembol'],fact:'Hacılar Mina’da cemreye yedi küçük taş atar. Bu, “Şeytanın vesvesesine uymayacağım” demenin sembolüdür.'},
+ 'mek-tas':{t:'Şeytan taşlama',i:'🪨',h:'Taş kesesi',learn:['b:cemre','b:sembol'],fact:'Orada gerçek bir şeytan yok. Cemreye yedi küçük taş atmak, “Kötülüğe uymayacağım” demenin sembolüdür.'},
  'mek-gayret':{t:"Nur Dağı'na gayret",i:'🌄',h:'Nur Dağı resmi',learn:['b:cihad','b:oku'],fact:'Cihad, Allah rızası için gayret etmektir. Öğrenmek, öfkeni tutmak, haksızlığa karşı durmak da gayrettir.'}});
 Object.assign(FACTS,{
  'b:savt':{q:'Kâbe’nin etrafındaki bir tam dönüşe ne denir?',a:'Şavt',w:['Secde','Vakit'],h:'Yedi şavt bir tavaf eder.'},
@@ -106,10 +106,10 @@ const sonra=who=>say(who,'Olur, acelesi yok. Hazır olunca yine gel.');
 
 /* ================= TAVAF ================= */
 const Tavaf={async talk(){const id='mek-tavaf',f=!S.q[id];
-    if(f)await talk('abdullah','Selâmün aleyküm Yavuz Selim! İşte <b>Kâbe</b>. Dünyadaki bütün Müslümanlar namazda buraya döner.','Tavafa <b>Hacerülesved</b> köşesinden başlarız. Kâbe’yi <b>solumuza</b> alır, etrafında <b>yedi</b> kez döneriz. Her dönüşe <b>şavt</b> denir.','Burada yarış yok. Sakin sakin yürü ve şavtları içinden say. Arada sana soracağım.');
+    if(f)await talk('abdullah','İşte <b>Kâbe</b>! Onu <b>solumuza</b> alıp <b>yedi</b> kez döneceğiz. Sen içinden say, sana soracağım!');
     else await say('abdullah','Yine tavaf yapalım mı? Şavtları saymayı unutma.');
     if(!await begin(id,'abdullah','Kâbe’nin etrafında yedi şavt dön'))return;
-    if(await this.oyna()){await talk('abdullah','Yedi şavt tamam! Tavaftan sonra iki rekât namaz kılınır, sonra zemzem içilir. Allah kabul etsin.');await finish(id)}else await sonra('abdullah')},
+    if(await this.oyna()){await finish(id)}else await sonra('abdullah')},
   oyna(){const X=960,Y=630,RX=560,RY=236,T0=2.62;let f=0,v=0,ro=1.05,n=0,bas=0,walk=0,tersT=0,mes=0;const sor=[2+rnd(2),5];let bilinen=0,sorma=false;
     const H=Array.from({length:30},(_,i)=>({f:Math.random()*TAU,r:.86+Math.random()*.42,v:.55+Math.random()*.35,w:HACI[i%6],k:Math.random()*9}));
     const yer=(a,r)=>[X+RX*r*Math.cos(T0-a),Y+RY*r*Math.sin(T0-a)],ol=y=>.4+(y-390)/540*.3;
@@ -138,10 +138,10 @@ const H_=1080;
 /* ================= SA'Y ================= */
 const Say={async talk(){const id='mek-say';
     if(!S.q['mek-tavaf']&&!S.q[id])return say('hatice','Hoş geldin yavrum! Sa’y, <b>tavaftan sonra</b> yapılır. Önce Kâbe’nin yanındaki Abdullah Dede’ye git, sonra buraya gel.');
-    if(!S.q[id])await talk('hatice','Bak, şurası <b>Safa</b>, karşısı <b>Merve</b>. Çok eskiden burası ıssız ve susuzdu.','<b>Hz. Hacer</b>, küçük oğlu <b>Hz. İsmail</b> için su aradı. Umudunu hiç kesmedi, iki tepe arasında yedi kez gidip geldi. Sonunda Allah onlara <b>zemzem</b> suyunu verdi.','Biz de onu hatırlayarak yürürüz: Safa’dan Merve’ye bir, Merve’den Safa’ya iki… Yedincisi Merve’de biter.');
+    if(!S.q[id])await talk('hatice','<b>Hz. Hacer</b>, oğlu Hz. İsmail’e su bulmak için bu iki tepe arasında <b>yedi</b> kez gidip geldi. Haydi biz de yürüyelim!');
     else await say('hatice','Hz. Hacer gibi umutla yürüyelim mi?');
     if(!await begin(id,'hatice','Safa ile Merve arasında yedi kez yürü'))return;
-    if(await this.oyna()){await say('hatice','Yedi oldu, Merve’deyiz! Buyur, sana bir matara zemzem.');await finish(id)}else await sonra('hatice')},
+    if(await this.oyna()){await finish(id)}else await sonra('hatice')},
   oyna(){let x=300,n=0,v=0,walk=0,yn=1,bitti=0,sorma=false,yes=0;const A=290,B=1630,Y=880,kim=Array.from({length:12},(_,i)=>({x:A+Math.random()*(B-A),y:i%2?800-rnd(40):Y+rnd(3)*18-130,d:i%2?1:-1,v:90+rnd(60),w:HACI[i%6],k:i*2}));
     const o={bar:`<span>${g('MOVE')} Yürü</span><span>${g('A')} Basılı tut: ilerle</span>`,init(){o.bas('Safa’dan Merve’ye →','1. gidiş. Haydi bismillâh!')},
       tick(c,dt,t){let [ix]=yon(x,Y-100);let w=Input.aHeld?yn:Math.abs(ix)>.25?ix:0;if(bitti||sorma)w=0;const ys=x>760&&x<1160;v=lerp(v,w*(ys?520:350),1-Math.pow(.02,dt));x=clamp(x+v*dt,A-40,B+40);walk+=Math.abs(v)*dt/32;
@@ -171,28 +171,28 @@ const NAMAZ=[{t:'Tekbir',a:'Niyet eder, “Allâhü ekber” diyerek namaza baş
 const gok=(a,b,sx,sy,ay)=>c=>{rr(c,-80,-54,160,108,14,gr(c,-54,54,a,b));if(ay){el(c,22,-20,17,17,'#ffeebb');el(c,30,-24,14,14,a);for(const q of [[-50,-30],[-20,-38],[-36,-6],[56,-2]])star(c,q[0],q[1],5,5,.45,0,'#fff')}else el(c,sx,sy,17,17,'#ffe27a');c.save();c.beginPath();c.roundRect(-80,-54,160,108,14);c.clip();cami(c,-8,54,.24,'rgba(35,50,65,.75)','rgba(35,50,65,.75)','rgba(35,50,65,.75)');c.restore()};
 const VAKIT=[{t:'Sabah',a:'Güneş doğmadan önce.',d:gok('#5c6f9c','#f3b58a',-58,44)},{t:'Öğle',a:'Güneş tepeyi geçince.',d:gok('#6cb6e0','#cfe9f5',4,-36)},{t:'İkindi',a:'Gölgeler uzayınca.',d:gok('#8cc0dc','#f6e2b0',42,-14)},{t:'Akşam',a:'Güneş batınca.',d:gok('#b0567a','#f59a5a',62,42)},{t:'Yatsı',a:'Hava iyice kararınca.',d:gok('#1d2b52','#3c4c80',0,0,1)}];
 const Namaz={async talk(){const id='mek-namaz',n=S.q[id]||0;
-    if(!n)await talk('bilal','Selâmün aleyküm! Birazdan ezan okunacak. Namaza hazırlanalım mı?','Namazdan önce <b>abdest</b> alırız. Sıra şöyle: eller, ağız, burun, yüz, kollar, baş, ayaklar.');else await say('bilal','Tekrar hoş geldin! Bakalım sırayı hatırlıyor musun?');
+    if(!n)await talk('bilal','Ezan okunacak, önce <b>abdest</b>! Sıra şöyle: eller, ağız, burun, yüz, kollar, baş, ayaklar.');else await say('bilal','Bakalım sırayı hatırlıyor musun?');
     if(!await begin(id,'bilal','Bilal Ağabey ile namaza hazırlan'))return;
     const ab=()=>sirala('Abdesti sırayla alalım','İlk adımı seç.',ABDEST,{son:'Abdestin tamam! Suyu da boşa akıtmadın.'}),nm=()=>sirala('Namazın bölümleri','Namaza nasıl başlarız?',NAMAZ,{kol:3,ph:130,son:'Çok güzel! Tekbirle başlar, selamla biter.'}),vk=()=>sirala('Beş vakit namaz','Günün ilk namazı hangisi?',VAKIT,{kol:3,son:'Sabah, öğle, ikindi, akşam, yatsı. Hepsi tamam!'});
-    let ok;if(!n){ok=await ab();if(ok){await say('bilal','Şimdi namazın bölümlerine bakalım: <b>tekbir</b>, <b>kıyam</b>, <b>rükû</b>, <b>secde</b>, <b>oturuş</b>, <b>selam</b>.');ok=await nm()}}else{ok=await vk();if(ok)ok=await(n%2?ab:nm)()}
-    if(!ok)return sonra('bilal');await say('bilal','Mâşallah! Namazı ailenle birlikte kılarsan daha kolay öğrenirsin.');await finish(id)}};
+    let ok;if(!n){ok=await ab();if(ok){await say('bilal','Şimdi namaz: <b>tekbir</b>, <b>kıyam</b>, <b>rükû</b>, <b>secde</b>, <b>oturuş</b>, <b>selam</b>.');ok=await nm()}}else{ok=await vk();if(ok)ok=await(n%2?ab:nm)()}
+    if(!ok)return sonra('bilal');await finish(id)}};
 
 /* ================= SADAKA ================= */
-const Sadaka={kim:['Uzak bir köyde çocuklar suyu çok uzaktan taşıyor. Oraya bir <b>kuyu</b> yapıyoruz.','Kuyunun taşları için yine yardım topluyoruz.','Köydeki kuyumuz için bir adım daha atalım mı?'],
+const Sadaka={kim:['Suyu uzaktan taşıyan çocuklara <b>kuyu</b> yapıyoruz. Gönlünden ne koparsa kutuya bırakır mısın?','Kuyunun taşları için yine yardım topluyoruz.','Köydeki kuyumuz için bir adım daha atalım mı?'],
   async talk(){const id='mek-sadaka',n=S.q[id]||0;if(Q&&Q.id===id)return say('zeyd',`Hemen yandaki <b>sadaka kutusuna</b> git. ${Q.data.i?'':'İçinden geldiği kadar.'}`);
-    if(!n)await talk('zeyd','Selâmün aleyküm! Benim adım Zeyd.',this.kim[0],'Buna <b>sadaka</b> denir. Az ya da çok, gönlünden ne koparsa. İstersen kimseye söylemeden kutuya bırak. Gizli verilen sadaka çok güzeldir.');
+    if(!n)await talk('zeyd',this.kim[0]);
     else await say('zeyd',(S.sad||0)>=5?'Kuyudan su çıktı! Çocuklar sana dua ediyor. Şimdi de yanına ağaç dikiyoruz.':this.kim[1+n%2]);
     await begin(id,'zeyd','Sadaka kutusuna git',{})},
   async kutu(){if(!Q||Q.id!=='mek-sadaka')return say('pusula','Bu bir sadaka kutusu. Zeyd ile konuşursak ne için olduğunu öğreniriz.');
     const L=[1,3,5,10].filter(k=>S.gold>=k),c=await choose('pusula',`Kesemizde <b>${S.gold}</b> altın var. Ne verelim? Hepsi değerli.`,[...L.map(k=>k+' altın'),'Altın yerine yardım edeyim','Şimdi değil'].filter(Boolean));
     if(c===L.length+1)return say('pusula','Olur. Sadaka içinden gelince verilir, zorla olmaz.');
-    if(c<L.length){S.gold-=L[c];Save.write();hud();Snd.coin();await say('pusula','Kimse görmedi, ama Allah biliyor. İçin ısındı değil mi?')}else{Snd.good();await say('zeyd','Taşları birlikte taşıdık, ne güzel! Güler yüzün ve yardımın da sadakadır.')}
+    if(c<L.length){S.gold-=L[c];Save.write();hud();Snd.coin();await say('pusula','Kimse görmedi ama Allah biliyor.')}else{Snd.good();await say('zeyd','Taşları birlikte taşıdık. Bu da sadaka!')}
     S.sad=(S.sad||0)+1;await finish('mek-sadaka')}};
 
 /* ================= ZEMZEM İKRAMI (yardımlaşma) ================= */
 const HK={ng:{x:2860,y:930,w:'h_ng',i:'Nijeryalı'},id:{x:3060,y:840,w:'h_id',i:'Endonezyalı'},bd:{x:3230,y:935,w:'h_bd',i:'Bangladeşli'},tr:{x:3410,y:840,w:'h_tr',i:'Türkiyeli'}};
 const Zemzem={async talk(){const id='mek-zemzem';if(Q&&Q.id===id)return say('meryem',Q.data.su?`Suyu <b>${HK[Q.data.L[0]].i}</b> hacıya götür. ${FINFO[Q.data.L[0]]}`:'Önce yandaki zemzem kabından bir bardak doldur.');
-    if(!S.q[id])await talk('meryem','Hoş geldin Yavuz Selim! Hacılar uzun yoldan geldi, çok susadılar. Onlara <b>zemzem</b> dağıtıyorum.','Bana yardım eder misin? Her hacının yanında ülkesinin <b>bayrağı</b> var. Suyu doğru kişiye götürelim.');else await say('meryem','Yine susayan misafirlerimiz var. Yardım eder misin?');
+    if(!S.q[id])await talk('meryem','Hacılar çok susadı! <b>Zemzemi</b> doğru kişiye götürür müsün? <b>Bayrağından</b> tanırsın.');else await say('meryem','Yine susayan misafirlerimiz var. Yardım eder misin?');
     const L=shuffle(Object.keys(HK)).slice(0,3);if(await begin(id,'meryem','Zemzem kabından bir bardak doldur',{L,su:0}))this.obj()},
   obj(){const D=Q.data;objective(D.su?`Zemzemi <b>${HK[D.L[0]].i}</b> hacıya götür`:`Zemzem doldur <small class="bk">${D.L.length} hacı bekliyor</small>`)},
   async doldur(){if(!Q||Q.id!=='mek-zemzem')return say('pusula','Zemzem, Kâbe’nin yakınındaki çok eski bir kuyudan gelir. Hacılar bu suyu evlerine de götürür.');if(Q.data.su)return say('pusula','Bardağımız dolu. Dökmeden götürelim.');Q.data.su=1;Q.hold=(c,s)=>bardak(c,s);Snd.pick();this.obj()},
@@ -200,12 +200,12 @@ const Zemzem={async talk(){const id='mek-zemzem';if(Q&&Q.id===id)return say('mer
     if(!D.su)return say(h.w,'Selâmün aleyküm! Su var mı küçük kardeşim?');
     if(D.L[0]!==k){Q.miss++;Snd.hint();return say('pusula',`Bu hacı <b>${FLAG[k].n}</b>’${{ng:'dan',id:'dan',bd:'ten',tr:'den'}[k]} gelmiş. Aradığımız bayrak: ${FINFO[D.L[0]]}`)}
     D.su=0;Q.hold=null;D.L.shift();Snd.good();if(k==='tr')await say(h.w,'Allah razı olsun evladım! İçim serinledi.');else await say(h.w,{en:'Peace be upon you! Thank you, my brother!',tr:'Selam üzerine olsun! Teşekkür ederim kardeşim!'});
-    if(D.L.length)return this.obj();await say('meryem','Hepsi içti, hepsi dua etti! Yardımlaşınca iş ne kadar kolay oldu.');await finish('mek-zemzem')}};
+    if(D.L.length)return this.obj();await finish('mek-zemzem')}};
 
 /* ================= BEŞ ŞART ================= */
 const BES=[{t:'Kelime-i şehadet',a:'Allah’tan başka ilah olmadığına, Hz. Muhammed’in (s.a.s.) O’nun kulu ve elçisi olduğuna inanırız.'},{t:'Namaz kılmak',a:'Günde beş vakit.'},{t:'Oruç tutmak',a:'Ramazan ayında.'},{t:'Zekât vermek',a:'Zenginler malının bir kısmını ihtiyacı olana verir.'},{t:'Hacca gitmek',a:'Gücü yeten, ömründe bir kez.'}];
 const DEGIL=['Erken kalkmak','Spor yapmak','Kitap okumak','Ağaç dikmek','Diş fırçalamak','Oda toplamak'];
-const Bes={async talk(){const id='mek-bes';if(!S.q[id])await talk('halime','Hoş geldin Yavuz Selim! Bir evi ayakta tutan nedir? <b>Direkleri!</b> İslam’ın da beş direği var.','<b>Kelime-i şehadet</b>, <b>namaz</b>, <b>oruç</b>, <b>zekât</b> ve <b>hac</b>. Bunlara İslam’ın beş şartı denir.');else await say('halime','Beş direği yeniden dikelim mi? Bu kez hatırlayarak!');
+const Bes={async talk(){const id='mek-bes';if(!S.q[id])await talk('halime','İslam’ın beş direği var: <b>şehadet</b>, <b>namaz</b>, <b>oruç</b>, <b>zekât</b>, <b>hac</b>. Haydi dikelim!');else await say('halime','Beş direği yeniden dikelim mi? Bu kez hatırlayarak!');
     if(!await begin(id,'halime','İslam’ın beş şartını bul'))return;const D=shuffle(DEGIL).slice(0,3).map(t=>({t,no:`<b>${t}</b> güzel bir iş ama beş şarttan biri değil.`}));
     const pr=sirala('Beş direği dik','Beş şartı bul. Sırası önemli değil.',[...BES,...D],{hep:1,s:'İslam’ın beş şartı',son:'Beş direk de yerinde. Ne sağlam oldu!'}),p=UI.top();
     $('.og',p.el).insertAdjacentHTML('beforebegin','<div class="ks"></div>');const k=pic(620,210,c=>{},'');$('.ks',p.el).appendChild(k);k.style.margin='0 auto';const c=k.getContext('2d');let gor=-1;
@@ -215,8 +215,8 @@ const Bes={async talk(){const id='mek-bes';if(!S.q[id])await talk('halime','Hoş
 /* ================= VESVESE ================= */
 const VES=[['Ödevini yarın yaparsın, boş ver…','Önce ödevimi bitiririm','Oyun oynar, yarına bırakırım'],['Vazoyu kedi kırdı de, kimse bilmez…','Doğruyu söyler, özür dilerim','Kediyi suçlarım'],['Bu oyuncağı gizlice al, görmezler…','Benim değilse almam','Cebime koyarım'],['Kardeşin oyununu bozdu, ona bağır…','Sakinleşir, güzelce konuşurum','Ben de onunkini bozarım'],['Yaşlı teyzeye yer verme, yorgunsun…','Kalkar, yer veririm','Uyuyor gibi yaparım'],['Suyu açık bırak, ne olacak…','Musluğu kapatırım','Akıp gitsin derim'],['Yeni gelen çocukla konuşma…','Yanına gidip selam veririm','Onu görmezden gelirim'],['Annen çağırdı ama duymamış gibi yap…','“Buyur anne” der, giderim','Sessizce saklanırım']];
 const Vesv={son:null,
-  async talk(){const id='mek-besmele';if(!S.q[id])await talk('yusuf','Selam! Ben Yusuf. Bazen içimde bir ses “boş ver” diyor. Senin de oluyor mu?','Dedem buna <b>vesvese</b> diyor. Şeytan kötü bir şeyi güzel gösterirmiş. O zaman Allah’a sığınıp <b>Eûzü-Besmele</b> çekermişiz.','Benimle yürür müsün? Gri bulut gelirse birlikte kovalarız!');else await say('yusuf','Gri bulut yine dolaşıyor. Birlikte yürüyelim mi?');
-    if(!await begin(id,'yusuf','Vesvese bulutunu Eûzü-Besmele ile dağıt'))return;if(await this.oyna()){await say('yusuf','Kaçtı gitti! Sesi büyüktü ama kendisi bomboş bir bulutmuş.');await finish(id)}else await sonra('yusuf')},
+  async talk(){const id='mek-besmele';if(!S.q[id])await talk('yusuf','Şeytan bazen kötü şeyler fısıldar, buna <b>vesvese</b> denir. Gel, <b>Eûzü-Besmele</b> ile kovalayalım!');else await say('yusuf','Gri bulut yine dolaşıyor. Birlikte yürüyelim mi?');
+    if(!await begin(id,'yusuf','Vesvese bulutunu Eûzü-Besmele ile dağıt'))return;if(await this.oyna()){await finish(id)}else await sonra('yusuf')},
   oyna(){const L=shuffle(VES).slice(0,4);let i=0,ph='gel',tm=0,x=2150,k=.6,isik=.25,yol=0,walk=0;const o={bar:`<span>${g('A')} Eûzü-Besmele çek</span>`,init(){o.bas('Yusuf ile yürüyüş','Bir şey yaklaşıyor…')},
       A(){if(ph==='fis'){ph='kac';tm=0;o.dua(`${AR.euzu}<br>${AR.besmele}`,EUZU,'besmele',3600);o.bas('Vesvese kaçıyor!','Allah’a sığınınca kötü fikir küçülür.')}},
       tick(c,dt,t){tm+=dt;const yur=ph==='gel'||ph==='yol';if(yur){yol+=dt*170;walk+=dt*10}
@@ -237,11 +237,11 @@ const Vesv={son:null,
 /* ================= ŞEYTAN TAŞLAMA ================= */
 const TASX=[[470,960],[830,800],[1010,965],[1330,900],[1480,965],[1900,800],[2080,950],[2330,880],[2560,960],[760,970]];
 const Tas={async talk(){const id='mek-tas';if(Q&&Q.id===id)return say('omer',Q.data.got.length<7?`${7-Q.data.got.length} taş daha topla. Küçücük olsunlar, kimsenin canı yanmasın.`:'Yedi taşın tamam! En sağdaki <b>büyük cemreye</b> gidelim.');
-    if(!S.q[id])await talk('omer','Selâmün aleyküm evlat! Hacılar <b>Müzdelife’de</b> küçük taşlar toplar, sonra <b>Mina’da</b> cemreye atar.','Anlatılır ki şeytan, Hz. İbrahim’i Allah’ın emrinden vazgeçirmek istedi. O da şeytanı taşlayıp kovdu.','Orada gerçek bir şeytan yok. Taş atarken “<b>Sana uymayacağım</b>” demiş oluruz. Haydi, <b>yedi</b> küçük taş topla.');else await say('omer','Yeniden yedi taş toplayalım mı?');
+    if(!S.q[id])await talk('omer','Anlatılır ki Hz. İbrahim, onu kandırmak isteyen şeytanı taşlayıp kovmuş. Haydi, sen de <b>yedi</b> küçük taş topla!');else await say('omer','Yeniden yedi taş toplayalım mı?');
     await begin(id,'omer','Küçük taş topla: <b>0 / 7</b>',{got:[],yer:shuffle(TASX.map((_,i)=>i)).slice(0,7)})},
   async al(i){Q.data.got.push(i);Snd.pick();const n=Q.data.got.length;objective(n<7?`Küçük taş topla: <b>${n} / 7</b>`:'Taşlar tamam! Sağdaki <b>büyük cemreye</b> git')},
   async cemre(){if(!Q||Q.id!=='mek-tas')return say('omer','Burası büyük cemre. Hacılar bayramın ilk günü buraya yedi taş atar.');if(Q.data.got.length<7)return say('omer',`Önce yedi taş toplamalıyız. ${7-Q.data.got.length} tane kaldı.`);
-    if(await this.oyna()){await say('omer','Yedi taş, yedi kez “hayır”! Artık aklına kötü bir fikir gelince bunu hatırla.');await finish('mek-tas')}else await sonra('omer')},
+    if(await this.oyna()){await finish('mek-tas')}else await sonra('omer')},
   oyna(){let n=0,ax=900,ay=420,at=null,bek=0,iz=[],isb=0;const X=1420,Y=850,o={bar:`<span>${g('MOVE')} Nişan al</span><span>${g('A')} Taşı at</span>`,init(){o.bas('Büyük cemre','Taşları <b>teker teker</b> at. Her birinde tekbir getir.')},
       A(){if(at||bek>0||n>=7)return;if(Input.dev==='mouse'){ax=Input.mouse.x;ay=Input.mouse.y}at={t:0,x:ax,y:ay};Snd.tone(300,0,.12,.04,'triangle',520)},
       tick(c,dt,t){bek-=dt;if(!at&&n<7){if(Input.dev==='mouse'){ax=Input.mouse.x;ay=Input.mouse.y}else{ax=clamp(ax+Input.x*620*dt,700,1860);ay=clamp(ay+Input.y*620*dt,240,900)}}
@@ -256,8 +256,8 @@ const Tas={async talk(){const id='mek-tas';if(Q&&Q.id===id)return say('omer',Q.d
 
 /* ================= NUR DAĞI: GAYRET ================= */
 const GAY=[['Arkadaşın sana kızdı ve bağırdı. Ne yaparsın?','Öfkemi tutar, sakin konuşurum','Ben daha çok bağırırım','Öfkeni tutmak büyük bir gayrettir.'],['Okulda birine haksızlık yapılıyor. Ne yaparsın?','Yanında durur, öğretmene söylerim','Ben de gülerim','Haksızlığa karşı durmak cesaret ister.'],['Kur’an harfleri zor geldi. Ne yaparsın?','Azar azar çalışmaya devam ederim','Bir daha bakmam','Öğrenmek için çabalamak da gayrettir.'],['Hava soğuk, sokaktaki kedi aç. Ne yaparsın?','Mama ve su veririm','Nasılsa biri verir derim','İyilik için yerinden kalkmak gayrettir.'],['Yalan söylersen ceza almayacaksın. Ne yaparsın?','Zor da olsa doğruyu söylerim','Yalan söylerim','Doğruluk bazen en zor gayrettir.'],['Komşu teyze ağır poşet taşıyor. Ne yaparsın?','Bir poşetini ben alırım','Görmemiş gibi geçerim','Yardım etmek de Allah rızası içindir.']];
-const Gayret={async talk(){const id='mek-gayret';if(!S.q[id])await talk('salih','Selâmün aleyküm Yavuz Selim! Şu yüksek dağ <b>Nur Dağı</b>. Tepesinde <b>Hira</b> mağarası var.','<b>Cihad</b> kelimesini duydun mu? Kökü <b>gayret etmek</b>, çabalamak demektir. Allah rızası için iyilikte, öğrenmekte ve kendini tutmakta gayret ederiz.','Tırmanmak gibi: zor ama her adımda yükselirsin. Haydi çıkalım!');else await say('salih','Bir kez daha tırmanalım mı? Yolda yeni sorularım var.');
-    if(!await begin(id,'salih','Nur Dağı’na gayretle tırman'))return;if(await this.oyna()){await talk('salih','İşte Hira! Peygamberimize (s.a.s.) ilk vahiy burada geldi. Kur’an’ın ilk emri şuydu: <b>“Oku!”</b>','Demek ki öğrenmek çok kıymetli. Sen bugün tam da bunu yapıyorsun.');await finish(id)}else await sonra('salih')},
+const Gayret={async talk(){const id='mek-gayret';if(!S.q[id])await talk('salih','Şu <b>Nur Dağı</b>, tepesinde <b>Hira</b> mağarası var. Çıkmak <b>gayret</b> ister. Hazır mısın?');else await say('salih','Bir kez daha tırmanalım mı? Yolda yeni sorularım var.');
+    if(!await begin(id,'salih','Nur Dağı’na gayretle tırman'))return;if(await this.oyna()){await talk('salih','İşte Hira! Peygamberimize (s.a.s.) ilk vahiy burada geldi: <b>“Oku!”</b>');await finish(id)}else await sonra('salih')},
   oyna(){const Y=[[330,985],[820,930],[1010,850],[640,770],[560,690],[980,610],[1090,530],[800,455],[860,385],[1010,330]],L=[0];for(let i=1;i<Y.length;i++)L.push(L[i-1]+Math.hypot(Y[i][0]-Y[i-1][0],Y[i][1]-Y[i-1][1]));const tot=L[L.length-1],yer=s=>{let i=1;while(i<L.length-1&&L[i]<s)i++;const a=clamp((s-L[i-1])/(L[i]-L[i-1]),0,1);return[lerp(Y[i-1][0],Y[i][0],a),lerp(Y[i-1][1],Y[i][1],a),Math.sign(Y[i][0]-Y[i-1][0])]};
     const D=[.18,.42,.66,.88].map(a=>a*tot),Sr=shuffle(GAY).slice(0,4);let s=0,n=0,v=0,walk=0,dur=false,son=0;const o={bar:`<span>${g('MOVE')} Tırman</span><span>${g('A')} Basılı tut: ilerle</span>`,init(){o.bas('Nur Dağı','Yolu izle. Her durakta bir gayret sorusu var.')},
       tick(c,dt,t){const q=yer(s),[ix,iy]=yon(q[0],q[1]);let w=0;if(!dur&&!son&&(Input.aHeld||iy<-.3||ix*q[2]>.3))w=1;v=lerp(v,w*(190-s/tot*50),1-Math.pow(.03,dt));s=Math.min(tot,s+v*dt);walk+=v*dt/20;
