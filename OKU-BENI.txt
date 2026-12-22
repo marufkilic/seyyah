@@ -22,9 +22,14 @@ TUŞLAR
   Klavye: Ok tuşları yürür. Enter seçer. Esc geri. T Türkçesi. R tekrar dinle. P menü.
   Fare:   Yere tıklayınca yürür, kişiye tıklayınca konuşur. Sağ tık geri.
 
-HARF SESLERİ
-  Oyunda bilgisayar sesiyle harf okunmaz. Ana ekran > Veli ekranı bölümünden harfleri kaydedebilirsiniz.
+HARF VE DUA SESLERİ
+  Oyunda bilgisayar sesiyle harf, besmele ya da tekbir okunmaz. Ana ekran > Veli ekranı bölümünden
+  harfleri, Eûzü-Besmele'yi ve tekbiri kendi sesinizle kaydedebilirsiniz.
   Doğru okuyuş için bir öğretmen ya da anne-baba gerekir.
+
+MEKKE
+  Gemideki dünya haritasından Mekke'yi seçin. Mina'ya, Mekke'nin sağ ucundaki otobüsle gidilir.
+  İbadet görevleri altın vermez, gemiye hatıra bırakır. Bu bölüm tanıtımdır; ayrıntılar için bir hocaya sorun.
 
 KAYIT
   İlerleme ve ses kayıtları açtığınız tarayıcıda durur. Hep aynı bilgisayar ve tarayıcıyla açın.

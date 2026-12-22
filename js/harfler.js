@@ -8,6 +8,8 @@ const LET=[
  {id:'se',n:'Se',c:'ث',body:'ٮ',num:3,pos:'ust',desc:"Se'nin üstünde üç nokta vardır.",f:{bas:'ث'+T_,orta:T_+'ث'+T_,son:T_+'ث'}},
  {id:'cim',n:'Cim',c:'ج',body:'ح',num:1,pos:'alt',desc:"Cim'in karnında bir nokta vardır.",f:{bas:'ج'+T_,orta:T_+'ج'+T_,son:T_+'ج'}}
 ];
+/* Aile kaydıyla duyulan dualar */
+const DUA=[{id:'besmele',n:'Eûzü-Besmele'},{id:'tekbir',n:'Bismillâhi Allâhü ekber'}];
 const IYE=['Elif’in','Be’nin','Te’nin','Se’nin','Cim’in'];
 /* Aile kayıtları: yalnızca bu bilgisayarda, IndexedDB içinde */
 const Rec={has:{},db:null,

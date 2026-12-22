@@ -19,9 +19,12 @@ async function begin(id,who,obj,data={}){
   if(Q&&Q.id!==id){const c=await choose(who,`Şu an başka bir işin var: <b>${QUESTS[Q.id].t}</b>. Onu bırakıp bana yardım etmek ister misin?`,['Önce onu bitireyim','Evet, sana yardım edeyim']);if(c!==1)return false}
   Q={id,obj,data,hold:null,miss:0};hud();return true}
 const objective=h=>{if(Q){Q.obj=h;hud()}};
+const CITYN={istanbul:'İSTANBUL',londra:'LONDRA'};
+/* q.h: satılmayan hatıra, q.iy: iyilik sonucu. İbadetin karşılığı altın değildir. */
 async function finish(id,extra=[]){
-  const first=!S.q[id],gold=first?20:8,q=QUESTS[id];S.q[id]=(S.q[id]||0)+1;S.gold+=gold;[...q.learn,...extra].forEach(k=>Srs.add(k));Save.rollDay();S.day.n++;Q=null;Save.write();hud();Snd.fanfare();
-  await new Promise(res=>{const p=UI.open({cls:'reward',html:`<div class="rw"><div class="stamp">${q.i}<i>${Object.entries(CITYQ).find(([,v])=>v.includes(id))[0]==='istanbul'?'İSTANBUL':'LONDRA'}</i></div><h2>${first?'Görev tamam!':'Yine başardın!'}</h2><h3>${q.t}</h3><p>${q.fact}</p><div class="gain"><span class="coin"></span>+${gold} altın</div><button class="btn f">${g('A')} Devam</button></div>`,onPress(){p.close();res()},onB(){}})});
+  const first=!S.q[id],q=QUESTS[id],gold=q.h||q.iy?0:first?20:8;S.q[id]=(S.q[id]||0)+1;S.gold+=gold;[...q.learn,...extra].forEach(k=>Srs.add(k));Save.rollDay();S.day.n++;Q=null;Save.write();hud();if(gold)Snd.fanfare();else Snd.lamp();
+  const gain=gold?`<span class="coin"></span>+${gold} altın`:q.h?(first?`🎁 ${q.h}`:`${q.h} gemideki rafta`):q.iy();
+  await new Promise(res=>{const p=UI.open({cls:'reward',html:`<div class="rw"><div class="stamp">${q.i}<i>${CITYN[Object.keys(CITYQ).find(k=>CITYQ[k].includes(id))]}</i></div><h2>${first?'Görev tamam!':'Yine başardın!'}</h2><h3>${q.t}</h3><p>${q.fact}</p><div class="gain${gold?'':' hg'}">${gain}</div><button class="btn f">${g('A')} Devam</button></div>`,onPress(){p.close();res()},onB(){}})});
   await Day.maybe()}
 
 /* ---------- Günlük süre: yalnızca öneri, kilit yok ---------- */
@@ -53,7 +56,7 @@ const TARGET={istanbul:{n:'İstanbul',i:"İstanbul'u",p:[28.98,41.01],hi:'TR',h:
   ankara:{n:'Ankara',i:"Ankara'yı",p:[32.86,39.93],hi:'TR',h:"Türkiye'nin başkenti. Anadolu'nun ortasına yakın."},kahire:{n:'Kahire',i:"Kahire'yi",p:[31.24,30.04],hi:'EG',h:"Mısır'ın başkenti. Akdeniz'in güneyinde, Nil Irmağı boyunda."},
   roma:{n:'Roma',i:"Roma'yı",p:[12.5,41.9],h:"İtalya'nın başkenti. Çizmeye benzeyen yarımadanın batı kıyısına yakın."},atina:{n:'Atina',i:"Atina'yı",p:[23.73,37.98],h:"Yunanistan'ın başkenti. Ege Denizi'nin batı kıyısında."},
   paris:{n:'Paris',i:"Paris'i",p:[2.35,48.86],h:"Fransa'nın başkenti. Manş Denizi'nin güneyinde."},madrid:{n:'Madrid',i:"Madrid'i",p:[-3.7,40.42],h:"İspanya'nın başkenti. Büyük yarımadanın tam ortasında."}};
-const SEAS=[['KARADENİZ',34,43.3],['AKDENİZ',18.4,34.3],['ATLAS OKYANUSU',-17,44.5],['KUZEY DENİZİ',3.4,56.4],['EGE',25.1,38.7,22]];
+const SEAS=[['KARADENİZ',34,43.3],['AKDENİZ',18.4,34.3],['ATLAS OKYANUSU',-17,44.5],['KUZEY DENİZİ',3.4,56.4],['EGE',25.1,38.7,22],['KIZILDENİZ',36.6,24.2,22]];
 const MapQ={
   async talk(city){const id=CITYQ[city][1],who=city==='istanbul'?'zeynep':'amelia';
     if(!Q||Q.id!==id){const first=!S.q[id];let T=city;

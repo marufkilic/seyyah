@@ -27,8 +27,8 @@ const Game={
     while(open.length){let bi=0;for(let i=1;i<open.length;i++)if(qd[open[i]]<qd[open[bi]])bi=i;const c=open.splice(bi,1)[0];if(c===e)break;const ci=c%nx,cj=(c/nx)|0;
       for(let dj=-1;dj<2;dj++)for(let di=-1;di<2;di++){if(!di&&!dj)continue;const i=ci+di,j=cj+dj;if(i<0||j<0||i>=nx||j>=ny||!fr[id(i,j)])continue;if(di&&dj&&(!fr[id(ci+di,cj)]||!fr[id(ci,cj+dj)]))continue;const n=id(i,j),d=qd[c]+Math.hypot(di,dj);if(d<qd[n]-1e-6){if(qd[n]===1e9)open.push(n);qd[n]=d;prev[n]=c}}}
     const pts=[];for(let c=e;c!==-1&&c!==s;c=prev[c])pts.unshift([X(c%nx),Y((c/nx)|0)]);if(!ent&&this.free(x,y))pts.push([x,y]);this.path=pts;this.goal=ent;if(!ent)this.mark={x,y,t:this.t}},
-  enter(id,at){UI.st.slice().forEach(p=>p.close());const sc=SCN[id]();this.sc=sc;sc.id=id;this.path=null;this.near=null;this.layers=null;const p=(at&&sc.at&&sc.at[at])||sc.start||[300,850];this.pl.x=p[0];this.pl.y=p[1];this.pl.dir=1;this.ct.x=p[0]-70;this.ct.y=p[1]+6;this.cam=clamp(p[0]-W/2,0,Math.max(0,(sc.w||W)-W));this.fade=1;
-    if(sc.save!==false){S.scene=id;if(sc.city)S.port=id;Save.write()}hud();if(sc.onEnter)sc.onEnter()},
+  enter(id,at){UI.st.slice().forEach(p=>p.close());const sc=SCN[id]();Vesv.gez(sc,id);this.sc=sc;sc.id=id;this.path=null;this.near=null;this.layers=null;const p=(at&&sc.at&&sc.at[at])||sc.start||[300,850];this.pl.x=p[0];this.pl.y=p[1];this.pl.dir=1;this.ct.x=p[0]-70;this.ct.y=p[1]+6;this.cam=clamp(p[0]-W/2,0,Math.max(0,(sc.w||W)-W));this.fade=1;
+    if(sc.save!==false){S.scene=id;if(sc.city)S.port=sc.city===1?id:sc.city;Save.write()}hud();if(sc.onEnter)sc.onEnter()},
   redraw(){this.layers=null},
   build(){const sc=this.sc,r=Stage.r;this.layers=['far','nearL'].map(n=>{if(!sc[n])return null;const c=document.createElement('canvas');c.width=Math.round(sc.w*r);c.height=Math.round(H*r);const x=c.getContext('2d');x.scale(r,r);sc[n](x);return c})},
   update(dt){
@@ -94,8 +94,8 @@ const pieceEnt=(M,i,x,y,qid)=>({x,y,h:80,hw:50,oy:0,r:110,label:'Parçayı al',o
 
 const SCN={
 /* ================= GEMİ ================= */
-gemi(){const w=2560,port=S.port,ist=port==='istanbul';const sc={w,b:[110,690,w-110,985],start:[620,850],at:{iskele:[300,860],kamara:[790,800],dumen:[2210,860]},ents:[],
-  far(c){box(c,0,0,w,560,ist?gr(c,0,560,'#f6b56a','#fbd9a0','#fdeccb'):gr(c,0,560,'#9cc3d6','#cfe1e6','#f6e6d8'));el(c,1800,200,70,70,'rgba(255,250,225,.9)');for(const q of [[300,150,1.6],[1050,110,1.2],[1500,230,1.5],[2250,120,1.7]])cloud(c,q[0],q[1],q[2],'rgba(255,255,255,.55)');
+gemi(){const w=2560,port=S.port,ist=port==='istanbul',mek=port==='mekke';const sc={w,b:[110,690,w-110,985],start:[620,850],at:{iskele:[300,860],kamara:[790,800],dumen:[2210,860]},ents:[],
+  far(c){if(mek)return ciddeFar(c,w);box(c,0,0,w,560,ist?gr(c,0,560,'#f6b56a','#fbd9a0','#fdeccb'):gr(c,0,560,'#9cc3d6','#cfe1e6','#f6e6d8'));el(c,1800,200,70,70,'rgba(255,250,225,.9)');for(const q of [[300,150,1.6],[1050,110,1.2],[1500,230,1.5],[2250,120,1.7]])cloud(c,q[0],q[1],q[2],'rgba(255,255,255,.55)');
     c.globalAlpha=.55;if(ist){po(c,[900,480,1200,430,1700,440,2100,420,2560,460,2560,520,900,520],'#a98f86');ayasofya(c,1330,440,.62,'#b98a78','#a87a6c','#8f6660');cami(c,1960,428,.62,'#b98a78','#a87a6c','#8f6660');drawAll(c,GALATA,360,500,.36)}else{po(c,[700,480,2560,470,2560,520,700,520],'#8ca3a8');parliament(c,1500,490,330,56);bigben(c,1870,494,.42);c.strokeStyle='#8ca3a8';eye(c,2140,380,86,0);drawAll(c,TOWERB,520,496,.5)}c.globalAlpha=1},
   mid(c,t,cam){water(c,cam,486,W,190,t);for(let i=0;i<5;i++)gull(c,((i*530+t*40)%(w+300))-100,190+i*36+Math.sin(t+i)*16,.8,t+i)},
   nearL(c){// küpeşte ve güverte
@@ -114,8 +114,8 @@ gemi(){const w=2560,port=S.port,ist=port==='istanbul';const sc={w,b:[110,690,w-1
   over(c,t){if(S.up.flama){const cs=['#e2574c','#f2a93b','#3f9c8f','#5b7fc4'];for(let k=0;k<3;k++){const x0=[20,1240,1400][k],x1=[1240,1400,2560][k];if(k===1)continue;c.beginPath();c.moveTo(x0,150);c.quadraticCurveTo((x0+x1)/2,300,x1,150);c.strokeStyle='#6b5a48';c.lineWidth=4;c.stroke();for(let i=1;i<18;i++){const a=i/18,X=lerp(x0,x1,a),Y=150+300*a*(1-a);po(c,[X-16,Y,X+16,Y,X+Math.sin(t*3+i)*4,Y+38],cs[i%4])}}}}
   };
   const E=sc.ents;
-  E.push({x:300,y:700,h:190,hw:100,oy:40,label:()=>(ist?"İstanbul'a in":"Londra'ya in"),act(){Game.enter(port,'gemi')}},
-   {x:470,y:700,...sign(470,700,ist?'İstanbul':'Londra')},
+  E.push({x:300,y:700,h:190,hw:100,oy:40,label:()=>(ist?"İstanbul'a in":mek?"Mekke'ye git":"Londra'ya in"),act(){Game.enter(port,'gemi')}},
+   {x:470,y:700,...sign(470,700,ist?'İstanbul':mek?'Cidde Limanı':'Londra')},
    {x:790,y:690,h:384,hw:90,oy:40,label:'Mektebe gir',mark:()=>S.let<5||Srs.due('h:').length?(S.let<5?'!':'?'):null,act(){Game.enter('mektep')}},
    // direk
    {x:1310,y:760,s:[40,14],draw(c,t){el(c,1310,764,70,14,'rgba(40,20,10,.3)');box(c,1282,-20,56,780,P.woodD);box(c,1290,-20,16,780,P.wood);for(const y of [420,440,700])rr(c,1274,y,72,14,6,'#e6d2a6');const b=Math.sin(t*1.2)*8;c.beginPath();c.moveTo(930,-10);c.lineTo(1690,-10);c.quadraticCurveTo(1712+b,90,1680,190);c.quadraticCurveTo(1310,250+b,940,190);c.quadraticCurveTo(908+b,90,930,-10);c.fillStyle=S.up.yelken?'#f6b73c':'#fbf4e4';c.fill();c.save();c.clip();for(let i=0;i<5;i+=2)box(c,1000+i*132+b*.4,-20,86,300,S.up.yelken?'#e39a22':'#efe4cb');c.restore()}},
@@ -123,6 +123,7 @@ gemi(){const w=2560,port=S.port,ist=port==='istanbul';const sc={w,b:[110,690,w-1
    {...npc('defne',1830,800,{label:'Defne ile konuş',mark:()=>UPS.some(u=>!S.up[u.id]&&S.gold>=u.p)?'!':null}),act(){return Shop.open()}},
    {x:1700,y:770,s:[80,16],draw(c){el(c,1700,774,96,14,'rgba(40,20,10,.3)');for(const k of [-76,66])box(c,1700+k,700,12,72,P.woodD);box(c,1612,690,176,16,P.woodL);rr(c,1630,664,44,26,4,'#9aa7ad');box(c,1690,676,70,8,P.wood);po(c,[1700,690,1750,690,1744,668,1706,668],P.brick)}},
    {x:2210,y:800,h:260,hw:110,oy:56,s:[60,14],label:'Dünya haritasını aç',mark:()=>null,act(){return WorldMap.open()},draw(c,t){el(c,2210,804,80,14,'rgba(40,20,10,.3)');rr(c,2180,640,60,164,8,P.woodD);c.save();c.translate(2210,640);c.rotate(Math.sin(t*.5)*.25);c.strokeStyle=P.wood;c.lineWidth=17;el(c,0,0,84,84);c.stroke();c.strokeStyle=P.saf;c.lineWidth=4;el(c,0,0,84,84);c.stroke();for(let i=0;i<8;i++){c.save();c.rotate(i*TAU/8);rr(c,-6,-118,12,104,6,P.woodL);c.restore()}el(c,0,0,22,22,P.woodD);el(c,0,0,10,10,P.saf);c.restore()}});
+  if(Hat.var())E.push(Hat.raf(2010,770));
   if(S.up.fener)E.push({x:2440,y:760,s:[18,8],draw(c,t){lamp(c,2440,760,210,true)}});
   if(S.up.minder)E.push({x:1060,y:760,s:[60,12],draw(c){el(c,1060,764,84,18,'rgba(40,20,10,.25)');el(c,1060,748,78,24,'#b8474f');el(c,1060,738,58,15,'#e6909a')}});
   if(S.up.pruva)E.push({x:2320,y:745,draw(c,t){c.save();c.translate(2320,665);c.scale(2.2,2.2);el(c,0,14,20,8,P.woodD);el(c,0,0,17,12,'#fff',-.2);po(c,[13,-6,29,-5,14,2],P.saf);el(c,8,-5,2.4,2.4,P.ink);po(c,[-6,-4,-34,-22,-16,6],'#dfe7ea');c.restore();rr(c,2290,695,60,52,6,P.wood)}});
