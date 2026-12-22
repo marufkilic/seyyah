@@ -76,3 +76,6 @@ body.ui #hints{display:none}
 .og{display:grid;gap:18px;justify-content:center;margin:12px 0 4px}.oc{position:relative;width:330px;background:#fff;border:7px solid #ecdcb4;border-radius:28px;padding:10px 10px 14px;font-size:34px;font-weight:700;line-height:1.15;min-height:110px}.oc .pic{margin:0 auto 4px}.oc.ok{background:#eaf6e8;border-color:#5aa36b}.oc i{position:absolute;left:-26px;top:-26px;width:58px;height:58px;line-height:56px;border-radius:50%;background:#5aa36b;color:#fff;font-style:normal;font-size:34px}
 .order .cd{padding:26px 50px}.order .cd h2{font-size:46px;margin:0 0 6px}.order .cd p{margin:8px auto 0;font-size:34px}
 .oyn .mh{max-width:1150px;z-index:2}.dua{position:absolute;left:50%;top:236px;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .5s;pointer-events:none;background:rgba(18,42,52,.86);border-radius:36px;padding:22px 60px 18px;color:#fff;font-size:36px;white-space:nowrap}.dua.show{opacity:1}.dua.ust{left:auto;right:96px;top:44px;transform:none;padding:10px 44px 12px;font-size:32px}.dua.ust .ar{font-size:66px}.dua .ar{display:block;font-size:84px;line-height:1.7;color:#ffe6a3}
+
+.port.sag,.port.sag.f.on{flex-direction:row;gap:8px;transform:translate(-40px,-32px)}
+#saat{background:rgba(18,42,52,.9);color:#fff;border-radius:30px;padding:8px 24px;font-size:36px;font-weight:700}

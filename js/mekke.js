@@ -88,9 +88,9 @@ const Hat={ids:()=>CITYQ.mekke.filter(k=>QUESTS[k].h),var(){return this.ids().so
     draw:c=>{el(c,x,y+4,110,13,'rgba(40,20,10,.3)');for(const k of [-98,86])box(c,x+k,y-196,12,198,P.woodD);for(const k of [-190,-104,-14])box(c,x-102,y+k+0,204,11,P.woodL);this.ids().forEach((k,i)=>{if(!S.q[k])return;c.save();c.translate(x-62+(i%3)*62,y-(i<3?140:50));c.scale(.72,.72);HP[k](c);c.restore()})}}}};
 
 /* ================= ORTAK: tam ekran oyun ve sıralama kartları ================= */
-function sahne(o){return new Promise(res=>{let T=0;const p=UI.open({cls:'full oyn',html:`<canvas width="1920" height="1080"></canvas><div class="mh"><b class="hh"></b><span class="hint"></span></div><div class="dua ${o.ust?'ust':''}"></div><div class="mb">${o.bar}<span>${g('B')} Sonra</span></div>`,
+function sahne(o){return new Promise(res=>{let T=0;$('#toast').classList.remove('show');const p=UI.open({cls:'full oyn',html:`<canvas width="1920" height="1080"></canvas><div class="mh"><b class="hh"></b><span class="hint"></span></div><div class="dua ${o.ust?'ust':''}"></div><div class="mb">${o.bar}<span>${g('B')} Sonra</span></div>`,
     tick(dt){T+=dt;o.tick(c,dt,T)},onAct(a){if(a==='A'){o.A&&o.A();return true}if(a!=='B')return true},onB(){p.close();res(false)}});
-  const c=$('canvas',p.el).getContext('2d');p.el.addEventListener('click',()=>{if(UI.top()===p)o.A&&o.A()});
+  p.o=o;const c=$('canvas',p.el).getContext('2d');p.el.addEventListener('click',()=>{if(UI.top()===p)o.A&&o.A()});
   o.bas=(b,h)=>{$('.hh',p.el).innerHTML=b;$('.hint',p.el).innerHTML=h||''};o.bit=()=>{p.close();res(true)};let dT;
   o.dua=(ar,tr,ses,ms=2600)=>{const e=$('.dua',p.el);e.innerHTML=`<span class="ar">${ar}</span>${tr}`;e.classList.add('show');clearTimeout(dT);dT=setTimeout(()=>e.classList.remove('show'),ms);if(ses&&Rec.has[ses])Rec.play(ses);else Snd.lamp()};o.init&&o.init()})}
 /* fare basılıyken imlece doğru yön */
@@ -106,23 +106,23 @@ const sonra=who=>say(who,'Olur, acelesi yok. Hazır olunca yine gel.');
 
 /* ================= TAVAF ================= */
 const Tavaf={async talk(){const id='mek-tavaf',f=!S.q[id];
-    if(f)await talk('abdullah','İşte <b>Kâbe</b>! Onu <b>solumuza</b> alıp <b>yedi</b> kez döneceğiz. Sen içinden say, sana soracağım!');
+    if(f)await talk('abdullah','İşte <b>Kâbe</b>! Onu <b>solumuza</b> alıp <b>yedi</b> kez döneceğiz. Sen içinden say, sonunda soracağım!');
     else await say('abdullah','Yine tavaf yapalım mı? Şavtları saymayı unutma.');
     if(!await begin(id,'abdullah','Kâbe’nin etrafında yedi şavt dön'))return;
     if(await this.oyna()){await finish(id)}else await sonra('abdullah')},
-  oyna(){const X=960,Y=630,RX=560,RY=236,T0=2.62;let f=0,v=0,ro=1.05,n=0,bas=0,walk=0,tersT=0,mes=0;const sor=[2+rnd(2),5];let bilinen=0,sorma=false;
+  oyna(){const X=960,Y=630,RX=560,RY=236,T0=2.62;let f=0,v=0,ro=1.05,n=0,bas=0,walk=0,tersT=0,mes=0,durdu=false;
     const H=Array.from({length:30},(_,i)=>({f:Math.random()*TAU,r:.86+Math.random()*.42,v:.55+Math.random()*.35,w:HACI[i%6],k:Math.random()*9}));
     const yer=(a,r)=>[X+RX*r*Math.cos(T0-a),Y+RY*r*Math.sin(T0-a)],ol=y=>.4+(y-390)/540*.3;
-    const o={ust:1,bar:`<span>${g('MOVE')} Yürü</span><span>${g('A')} Basılı tut: ilerle</span>`,
+    const o={ust:1,bar:`<span>${g('A')} Basılı tut: hızlı yürü</span><span>${g('MOVE')} Yaklaş, uzaklaş</span>`,
       init(){o.bas('Hacerülesved’i selamla',`Elini kaldır: ${g('A')}`)},
-      A(){if(!bas){bas=1;o.dua(AR.tekbir,TEKBIR,'tekbir');o.bas('Tavaf','Kâbe hep <b>solunda</b> kalsın. Şavtları say.')}},
+      A(){if(!bas){bas=1;o.dua(AR.tekbir,TEKBIR,'tekbir');o.bas('Tavaf','Kâbe hep <b>solunda</b>. Yürüyoruz, sen içinden say!')}},
       tick(c,dt,t){const q=yer(f,ro),a=T0-f;let tx=RX*Math.sin(a),ty=-RY*Math.cos(a);const m=Math.hypot(tx,ty);tx/=m;ty/=m;const [ix,iy]=yon(q[0],q[1]),d=ix*tx+iy*ty,g2=Math.hypot(ix,iy);let w=0;
-        if(bas){if(Input.aHeld)w=1;if(g2>.2){w=Math.max(w,d>-.15?Math.max(.45,d):0);if(d<-.55&&!Input.aHeld){tersT+=dt;if(tersT>.6&&t-mes>3){mes=t;Snd.hint();o.bas('Tavaf','Öbür yöne! Kâbe <b>solunda</b> kalmalı.')}}else tersT=0}}
-        v=lerp(v,w,1-Math.pow(.03,dt));f+=v*dt*TAU/5.4;ro=clamp(ro+(g2>.2&&!Input.aHeld?(ix*Math.cos(a)+iy*Math.sin(a))*dt*.4:0),.88,1.26);walk+=v*dt*11;
+        if(!bas&&!durdu&&g2>.4)o.A();
+        if(bas){w=.6;if(Input.aHeld||(g2>.2&&d>.35))w=1;else if(g2>.2&&d<-.55){w=.3;tersT+=dt;if(tersT>.6&&t-mes>3){mes=t;Snd.hint();o.bas('Tavaf','Öbür yöne! Kâbe <b>solunda</b> kalmalı.')}}else tersT=0}
+        v=lerp(v,w,1-Math.pow(.03,dt));f+=v*dt*TAU/5.4;ro=clamp(ro+(g2>.2?(ix*Math.cos(a)+iy*Math.sin(a))*dt*.4:0),.88,1.26);walk+=v*dt*11;
         for(const h of H)h.f+=h.v*dt*TAU/9;
-        if(f>=(n+1)*TAU&&n<7){n++;o.dua(AR.tekbir,TEKBIR,'tekbir');if(n===7){bilinen=7;goster();bas=0;setTimeout(()=>o.bit(),2600)}else if(sor.includes(n)&&!sorma){sorma=true;setTimeout(async()=>{let c2;const ops=n<3?[1,2,3]:[n-1,n,n+1];while(true){c2=await choose('abdullah','Kaç şavt döndük? Sayabildin mi?',ops.map(k=>k+' şavt'));if(ops[c2]===n)break;Snd.hint();await say('abdullah',`Birlikte sayalım: ${Array.from({length:n},(_,i)=>i+1).join(', ')}…`)}Snd.good();bilinen=n;goster();sorma=false},900)}else o.bas(bilinen?`Tavaf <small>(${bilinen}. şavtı saydın)</small>`:'Tavaf','Bir şavt daha bitti. Saymaya devam!')}
-        ciz(c,t,q)}};
-    const goster=()=>o.bas(n===7?'Yedi şavt tamam!':`${n} / 7 şavt`,n===7?'Ne güzel döndün.':'Doğru saydın! Devam edelim.');
+        if(f>=(n+1)*TAU&&n<7){n++;o.dua(AR.tekbir,TEKBIR,'tekbir');if(n===7){bas=0;durdu=true;o.bas('Tavaf bitti!','Ne güzel döndün.');setTimeout(async()=>{while(await choose('abdullah','Kaç şavt döndük? Sayabildin mi?',['5 şavt','6 şavt','7 şavt'])!==2){Snd.hint();await say('abdullah','Birlikte sayalım: 1, 2, 3, 4, 5, 6, <b>7</b>!')}Snd.good();o.bit()},1500)}else o.bas('Tavaf',n===6?'Son şavta geldik!':'Bir şavt daha bitti. Saymaya devam!')}
+        ciz(c,t,q);rr(c,725,926,470,54,27,'rgba(18,42,52,.88)');for(let k=0;k<7;k++){const x=765+k*65;el(c,x,953,17,17,k<n?'#ffd873':'rgba(255,255,255,.22)');if(k===n&&bas){c.beginPath();c.moveTo(x,953);c.arc(x,953,17,-Math.PI/2,-Math.PI/2+clamp(f/TAU-n,0,1)*TAU);c.closePath();c.fillStyle='#ffb545';c.fill()}}}};
     const zemin=document.createElement('canvas');zemin.width=1920;zemin.height=1080;{const c=zemin.getContext('2d');box(c,0,0,W,H_,gr(c,0,1080,'#f1ede3','#fbf9f3','#e6e0d2'));}
     function ciz(c,t,q){c.drawImage(zemin,0,0);
       box(c,0,0,W,250,gr(c,0,250,'#9fc4d8','#e9e6d6'));revak(c,0,W,330,150);for(const x of [150,1330,1770])minare(c,x,190,150);
@@ -213,21 +213,35 @@ const Bes={async talk(){const id='mek-bes';if(!S.q[id])await talk('halime','İsl
     if(await pr)await finish(id);else await sonra('halime')}};
 
 /* ================= VESVESE ================= */
-const VES=[['Ödevini yarın yaparsın, boş ver…','Önce ödevimi bitiririm','Oyun oynar, yarına bırakırım'],['Vazoyu kedi kırdı de, kimse bilmez…','Doğruyu söyler, özür dilerim','Kediyi suçlarım'],['Bu oyuncağı gizlice al, görmezler…','Benim değilse almam','Cebime koyarım'],['Kardeşin oyununu bozdu, ona bağır…','Sakinleşir, güzelce konuşurum','Ben de onunkini bozarım'],['Yaşlı teyzeye yer verme, yorgunsun…','Kalkar, yer veririm','Uyuyor gibi yaparım'],['Suyu açık bırak, ne olacak…','Musluğu kapatırım','Akıp gitsin derim'],['Yeni gelen çocukla konuşma…','Yanına gidip selam veririm','Onu görmezden gelirim'],['Annen çağırdı ama duymamış gibi yap…','“Buyur anne” der, giderim','Sessizce saklanırım']];
+const VES=[['Ödevini yarın yaparsın, boş ver…','Önce ödevimi bitiririm','Oyun oynar, yarına bırakırım'],['Vazoyu kedi kırdı de, kimse bilmez…','Doğruyu söyler, özür dilerim','Kediyi suçlarım'],['Bu oyuncağı gizlice al, görmezler…','Benim değilse almam','Cebime koyarım'],['Kardeşin oyununu bozdu, ona bağır…','Sakinleşir, güzelce konuşurum','Ben de onunkini bozarım'],['Yaşlı teyzeye yer verme, yorgunsun…','Kalkar, yer veririm','Uyuyor gibi yaparım'],['Suyu açık bırak, ne olacak…','Musluğu kapatırım','Akıp gitsin derim'],['Yeni gelen çocukla konuşma…','Yanına gidip selam veririm','Onu görmezden gelirim'],['Çöpü yere at, kim görecek…','Çöp kutusuna kadar taşırım','Çalının altına saklarım'],['Annen çağırdı ama duymamış gibi yap…','“Buyur anne” der, giderim','Sessizce saklanırım']];
 const Vesv={son:null,
-  async talk(){const id='mek-besmele';if(!S.q[id])await talk('yusuf','Şeytan bazen kötü şeyler fısıldar, buna <b>vesvese</b> denir. Gel, <b>Eûzü-Besmele</b> ile kovalayalım!');else await say('yusuf','Gri bulut yine dolaşıyor. Birlikte yürüyelim mi?');
-    if(!await begin(id,'yusuf','Vesvese bulutunu Eûzü-Besmele ile dağıt'))return;if(await this.oyna()){await finish(id)}else await sonra('yusuf')},
-  oyna(){const L=shuffle(VES).slice(0,4);let i=0,ph='gel',tm=0,x=2150,k=.6,isik=.25,yol=0,walk=0;const o={bar:`<span>${g('A')} Eûzü-Besmele çek</span>`,init(){o.bas('Yusuf ile yürüyüş','Bir şey yaklaşıyor…')},
-      A(){if(ph==='fis'){ph='kac';tm=0;o.dua(`${AR.euzu}<br>${AR.besmele}`,EUZU,'besmele',3600);o.bas('Vesvese kaçıyor!','Allah’a sığınınca kötü fikir küçülür.')}},
-      tick(c,dt,t){tm+=dt;const yur=ph==='gel'||ph==='yol';if(yur){yol+=dt*170;walk+=dt*10}
-        if(ph==='gel'){x=lerp(x,1330,1-Math.pow(.25,dt));k=lerp(k,1.7,1-Math.pow(.3,dt));isik=lerp(isik,-.38,1-Math.pow(.3,dt));if(x<1390){ph='fis';tm=0;o.bas('Vesvese fısıldıyor',`Ne yapacağız? ${g('A')} ile <b>Eûzü-Besmele</b> çek!`);Snd.tone(150,0,.5,.04,'sine',110)}}
-        if(ph==='kac'){isik=lerp(isik,.5,1-Math.pow(.2,dt));k=lerp(k,.0,1-Math.pow(.45,dt));if(tm>.5)x+=dt*(420+tm*160);if(tm>3.6){ph='sor';(async()=>{const q=L[i],dg=rnd(2),op=dg?[q[2],q[1]]:[q[1],q[2]];while(await choose('yusuf','Kötü fikir gitti. Peki şimdi doğrusu ne?',op)!==(dg?1:0)){Snd.hint();await say('yusuf','Hmm, bu tam da vesvesenin istediği şey. Bir daha düşünelim.')}Snd.good();i++;if(i===L.length){o.bas('Yol aydınlandı!','Artık ne yapacağını biliyorsun.');ph='son';tm=0}else{ph='yol';tm=0;o.bas(`${i} / ${L.length}`,'Doğru olanı seçtin. Yürümeye devam!')}})()}}
-        if(ph==='yol'&&tm>1.6){ph='gel';x=2150;k=.6;o.bas(`${i} / ${L.length}`,'Bulut geri geliyor…')}if(ph==='son'&&tm>2){ph='-';o.bit();return}
-        box(c,0,0,W,760,gr(c,0,760,'#f3b27a','#fbdca6','#fdeed0'));el(c,1500,300,80,80,'rgba(255,250,225,.9)');for(let q=0;q<6;q++)tepe(c,((q*520-yol*.25)%3120+3120)%3120-400,770,760,170+q%3*50,['#d3ab7f','#c99f74','#dcb78c'][q%3],1);for(let q=0;q<9;q++)cadir(c,((q*300-yol*.6)%2700+2700)%2700-200,780,1.2);box(c,0,770,W,310,gr(c,770,1080,'#e8cb9a','#cfa871'));for(let q=0;q<26;q++)cakil(c,((q*173-yol)%2200+2200)%2200-100,830+(q*67)%210,.7+(q%3)*.25);
-        if(isik>0){const G=c.createRadialGradient(560,700,60,560,700,1300);G.addColorStop(0,`rgba(255,236,160,${isik*1.3})`);G.addColorStop(1,'rgba(255,236,160,0)');c.fillStyle=G;c.fillRect(0,0,W,1080)}else box(c,0,0,W,1080,`rgba(40,46,60,${-isik})`);
-        person(c,430,930,1.45,'yusuf',{t,dir:.8,moving:yur,walk:walk+1});person(c,640,945,1.45,'yavuz',{t,dir:.8,moving:yur,walk});vesv(c,x,600,k,t,ph==='kac');
-        if(ph==='fis'){const m=L[i][0];c.font='italic bold 40px '+FONT;const w=c.measureText(m).width+80;rr(c,x-w/2-60,382,w,86,40,'#eef0f2');po(c,[x-40,464,x,464,x-10,505],'#eef0f2');c.fillStyle='#4b525a';c.textAlign='center';c.textBaseline='middle';c.fillText(m,x-60,426)}
-        if(ph==='kac'&&tm<2.6&&tm>.4&&k>.12){c.font='bold 40px '+FONT;c.fillStyle='#fff';c.textAlign='center';c.fillText('Eyvah!',x,600-120*k-20)}}};
+  async talk(){const id='mek-besmele';if(!S.q[id])await talk('yusuf','Şeytan bazen kötü şeyler fısıldar, buna <b>vesvese</b> denir. Gel, <b>Eûzü-Besmele</b> çekip onu kovalayalım!');else await say('yusuf','Gri bulut yine dolaşıyor. Birlikte yürüyelim mi?');
+    if(!await begin(id,'yusuf','Vesveseye ışıkla karşı dur'))return;if(await this.oyna()){await finish(id)}else await sonra('yusuf')},
+  /* Kandilin ışığını at, kötü fikirler küçülsün. Can ve süre yok; yaklaşan bulutu Eûzü-Besmele uzaklaştırır. */
+  oyna(){const L=shuffle(VES).slice(0,6),SON=['Kimseyi dinleme! Hep ben! Hep ben!','Önce düşünür, doğruyu yaparım'];let ph='dua',tm=0,y=800,walk=0,ates=0,kar=0,i=0,dog=.5,bekle=0;const B=[],I=[],Y=[],tz=[];
+    const son=()=>i>=L.length,yeni=()=>{const big=son();B.push({m:big?SON:L[i],x:2080,y:big?800:660+rnd(300),k:.3,can:big?6:2,mx:big?6:2,s:big?2.3:1.15,v:big?70:125+i*8,f:rnd(9),vur:0,big});i++};
+    const yakin=()=>B.find(b=>!b.kac&&b.x<620);
+    const o={ust:1,bar:`<span>${g('MOVE')} Yukarı, aşağı</span><span>${g('A')} Işık at</span>`,init(){o.bas('Kandili yak',`Önce ${g('A')} ile <b>Eûzü-Besmele</b> çek`)},
+      A(){if(ph==='dua'){ph='oyun';kar=0;o.dua(`${AR.euzu}<br>${AR.besmele}`,EUZU,'besmele',3400);o.bas('Işığın yandı!','Kötü fikirler geliyor. Işık at, küçülsünler!');return}
+        if(ph!=='oyun')return;if(yakin()){B.forEach(b=>{if(b.x<1100)b.it=.8});kar=0;o.dua(AR.besmele,'Bismillâhirrahmânirrahîm','besmele',1500);o.bas('Uzaklaştı!','Allah’a sığınınca vesvese kaçar.');return}
+        if(ates<=0){ates=.42;I.push({x:560,y:y-120});Snd.tone(620,0,.14,.04,'triangle',980)}},
+      tick(c,dt,t){tm+=dt;ates-=dt;const mo=Input.dev==='mouse';let iy=Input.y;if(mo){const d=Input.mouse.y+110-y;iy=Math.abs(d)>14?clamp(d/60,-1,1):0}if(ph!=='son')y=clamp(y+iy*560*dt,650,985);walk+=dt*(3+Math.abs(iy)*8);
+        if(ph==='oyun'){if((Input.aHeld||mo&&Input.mouse.down)&&!yakin()&&ates<=-.02)o.A();dog-=dt;if(dog<=0&&i<=L.length&&(son()?!B.length:B.length<2)){yeni();dog=son()?1:2.4}
+          kar=lerp(kar,yakin()?.45:0,1-Math.pow(.1,dt))}
+        for(const b of B){b.vur=Math.max(0,b.vur-dt);if(b.kac){b.kac+=dt;b.x+=dt*(300+b.kac*500);b.k=lerp(b.k,0,1-Math.pow(.2,dt));continue}
+          const h=b.s*(.5+.5*b.can/b.mx);b.k=lerp(b.k,h,1-Math.pow(.05,dt));if(b.it>0){b.it-=dt;b.x=Math.min(1700,b.x+900*dt)}else if(b.x>560)b.x-=(b.x>1600?420:b.v)*dt;else if(!b.dedi){b.dedi=1;Snd.hint();o.bas('Çok yaklaştı!',`${g('A')} ile <b>besmele</b> çek, uzaklaşsın`)}
+          if(b.x>600)b.dedi=0;b.cy=clamp(b.y+Math.sin(t*(b.big?1.1:1.6)+b.f)*(b.big?110:46),620,960)}
+        for(const q of I){q.x+=1250*dt;for(const b of B)if(!b.kac&&!q.g&&b.x<1600&&Math.abs(q.x-b.x)<95*b.k+20&&Math.abs(q.y-(b.cy-110))<85*b.k+34){q.g=1;b.can--;b.vur=.18;b.x=Math.min(1590,b.x+(b.big?30:60));for(let k=0;k<8;k++)tz.push({x:q.x,y:q.y,a:rnd(63)/10,t:0});if(b.can<=0){b.kac=.01;Snd.good();Y.push({m:b.m[1],x:b.x-120,y:b.cy-130,t:0});bekle=0;if(b.big){ph='son';tm=0;o.bas('Vesvese kaçtı!','Işığın hep yanında.');Snd.lamp()}else o.bas(`${L.length-B.filter(z=>!z.kac).length-(L.length-i)} / ${L.length}`,`Doğrusu: <b>${b.m[1]}</b>`)}else Snd.tone(210,0,.12,.06,'sine',120)}}
+        for(let k=I.length;k--;)if(I[k].g||I[k].x>2000)I.splice(k,1);for(let k=B.length;k--;)if(B[k].kac>2)B.splice(k,1);
+        if(ph==='son'&&tm>2){ph='-';(async()=>{const q=pick(L),dg=rnd(2),op=dg?[q[2],q[1]]:[q[1],q[2]];while(await choose('yusuf',`Vesvese “${q[0]}” dedi. Sen ne yaparsın?`,op)!==(dg?1:0)){Snd.hint();await say('yusuf','Hmm, bu tam da vesvesenin istediği şey. Bir daha düşünelim.')}Snd.good();o.bit()})()}
+        box(c,0,0,W,500,gr(c,0,500,'#efa66f','#fbdca6','#fdeed0'));el(c,1500,230,70,70,'rgba(255,250,225,.9)');for(let q=0;q<6;q++)tepe(c,((q*520-t*14)%3120+3120)%3120-400,510,760,130+q%3*40,['#d3ab7f','#c99f74','#dcb78c'][q%3],1);for(let q=0;q<9;q++)cadir(c,((q*300-t*30)%2700+2700)%2700-200,520,.9);box(c,0,510,W,570,gr(c,510,1080,'#ecd3a4','#cfa871'));for(let q=0;q<26;q++)cakil(c,((q*173-t*60)%2200+2200)%2200-100,560+(q*67)%480,.6+(q%3)*.25);
+        if(ph!=='dua'){const G=c.createRadialGradient(520,y-120,40,520,y-120,900);G.addColorStop(0,'rgba(255,236,160,.55)');G.addColorStop(1,'rgba(255,236,160,0)');c.fillStyle=G;c.fillRect(0,0,W,1080)}
+        if(kar>.01)box(c,0,0,W,1080,`rgba(40,46,60,${kar})`);
+        person(c,250,y+14>990?985:y+14,1.25,'yusuf',{t,dir:.8,moving:true,walk:walk+1});person(c,440,y,1.4,'yavuz',{t,dir:.8,moving:true,walk});const kx=525,ky=y-112;if(ph!=='dua')el(c,kx,ky,70+Math.sin(t*6)*6,66,'rgba(255,220,120,.35)');po(c,[kx-20,ky-22,kx+20,ky-22,kx+13,ky+22,kx-13,ky+22],ph==='dua'?'#8fa0a0':'#ffd873');rr(c,kx-24,ky-32,48,12,4,'#b98a35');rr(c,kx-17,ky+20,34,9,4,'#b98a35');
+        for(const b of B){vesv(c,b.x+(b.vur?Math.sin(t*90)*9:0),b.cy===undefined?b.y-110:b.cy-110,b.k,t,!!b.kac||b.vur>0);if(!b.kac&&b.x<1900){c.font='italic bold 34px '+FONT;const w=c.measureText(b.m[0]).width+54,x=clamp(b.x,w/2+20,W-w/2-20),yy=(b.cy||b.y)-110-90*b.k-50;rr(c,x-w/2,yy-32,w,64,30,'#eef0f2');po(c,[b.x-14,yy+30,b.x+14,yy+30,b.x,yy+52],'#eef0f2');c.fillStyle='#4b525a';c.textAlign='center';c.textBaseline='middle';c.fillText(b.m[0],x,yy+2);if(b.big)for(let k=0;k<b.mx;k++)el(c,b.x-75+k*30,(b.cy||b.y)-110+75*b.k+20,10,10,k<b.can?'#6e757d':'#ffd873')}}
+        for(const q of I){el(c,q.x,q.y,44,40,'rgba(255,225,130,.35)');star(c,q.x,q.y,26,8,.55,t*5,'#fff1b8')}
+        for(const z of tz){z.t+=dt*1.8;star(c,z.x+Math.cos(z.a)*z.t*130,z.y+Math.sin(z.a)*z.t*130,Math.max(0,16*(1-z.t)),5,.45,z.a,'#ffd873')}for(let k=tz.length;k--;)if(tz[k].t>1)tz.splice(k,1);
+        for(const q of Y){q.t+=dt/2.4;if(q.t<1){c.globalAlpha=1-q.t*q.t;c.font='bold 38px '+FONT;const w=c.measureText(q.m).width+60,x=clamp(q.x,w/2+20,W-w/2-20),yy=q.y-q.t*60;rr(c,x-w/2,yy-34,w,68,32,'#5aa36b');c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(q.m,x,yy+2);c.globalAlpha=1}}}};
     return sahne(o)},
   /* görev bir kez yapıldıktan sonra öbür şehirlerde de arada bir görünür */
   gez(sc,id){if(!S.q||!S.q['mek-besmele']||!['istanbul','londra','mina'].includes(id)||Math.random()<.45)return;const e={x:sc.w*(.3+Math.random()*.4),y:955,h:190,hw:90,oy:20,r:150,label:'Eûzü-Besmele çek',on:()=>!e.git||e.t0,mark:()=>e.t0?null:'…',
@@ -245,7 +259,7 @@ const Tas={async talk(){const id='mek-tas';if(Q&&Q.id===id)return say('omer',Q.d
   oyna(){let n=0,ax=900,ay=420,at=null,bek=0,iz=[],isb=0;const X=1420,Y=850,o={bar:`<span>${g('MOVE')} Nişan al</span><span>${g('A')} Taşı at</span>`,init(){o.bas('Büyük cemre','Taşları <b>teker teker</b> at. Her birinde tekbir getir.')},
       A(){if(at||bek>0||n>=7)return;if(Input.dev==='mouse'){ax=Input.mouse.x;ay=Input.mouse.y}at={t:0,x:ax,y:ay};Snd.tone(300,0,.12,.04,'triangle',520)},
       tick(c,dt,t){bek-=dt;if(!at&&n<7){if(Input.dev==='mouse'){ax=Input.mouse.x;ay=Input.mouse.y}else{ax=clamp(ax+Input.x*620*dt,700,1860);ay=clamp(ay+Input.y*620*dt,240,900)}}
-        if(at){at.t+=dt/.55;if(at.t>=1){const ok=(Math.abs(at.x-X)<100&&at.y>Y-400&&at.y<Y+10)||(((at.x-X)/200)**2+((at.y-Y+10)/50)**2<1);if(ok){n++;iz.push([at.x,at.y]);o.dua(AR.tekbir,TEKBIR,'tekbir',1500);Snd.tone(180,0,.09,.07,'triangle');o.bas(`${n} / 7`,n===7?'Hepsi tamam!':'“Sana uymayacağım!”');isb=1;bek=.9;if(n===7){setTimeout(()=>o.bit(),2300)}else{ax=clamp(X+(rnd(2)?1:-1)*(170+rnd(220)),760,1840);ay=330+rnd(400)}}else{Snd.hint();const yn2=[];if(Math.abs(at.x-X)>=100)yn2.push(at.x<X?'sağa →':'sola ←');if(at.y<=Y-400)yn2.push('aşağı ↓');else if(at.y>=Y+10)yn2.push('yukarı ↑');o.bas(`${n} / 7`,`Taş uzağa düştü. Olsun, yerine bir tane daha atarız. Biraz daha <b>${yn2.join(' ve ')}</b>`);bek=.3}at=null}}
+        if(at){at.t+=dt/.55;if(at.t>=1){const ok=(Math.abs(at.x-X)<108&&at.y>Y-400&&at.y<Y+10)||(((at.x-X)/200)**2+((at.y-Y+10)/50)**2<1);if(ok){n++;iz.push([at.x,at.y]);o.dua(AR.tekbir,TEKBIR,'tekbir',1500);Snd.tone(180,0,.09,.07,'triangle');o.bas(`${n} / 7`,n===7?'Hepsi tamam!':'“Sana uymayacağım!”');isb=1;bek=.9;if(n===7){setTimeout(()=>o.bit(),2300)}else{ax=clamp(X+(rnd(2)?1:-1)*(115+rnd(120)),760,1840);ay=450+rnd(280)}}else{Snd.hint();const yn2=[];if(Math.abs(at.x-X)>=100)yn2.push(at.x<X?'sağa →':'sola ←');if(at.y<=Y-400)yn2.push('aşağı ↓');else if(at.y>=Y+10)yn2.push('yukarı ↑');o.bas(`${n} / 7`,`Taş uzağa düştü. Olsun, yerine bir tane daha atarız. Biraz daha <b>${yn2.join(' ve ')}</b>`);bek=.3}at=null}}
         isb=Math.max(0,isb-dt);box(c,0,0,W,800,gr(c,0,800,'#7fb6d2','#d9e6df','#f8e7c6'));tepe(c,300,800,900,330,'#cda67b',1);tepe(c,1050,800,1000,250,'#d9b68b',1);tepe(c,1800,800,800,360,'#c79d72',1);for(let i=0;i<7;i++)cadir(c,60+i*150,806,1.05);box(c,0,790,W,290,gr(c,790,1080,'#e6d8ba','#cdb88f'));for(let i=0;i<6;i++)ln(c,[i*380-100,800,i*470-300,1080],'rgba(120,95,60,.16)',3);
         c.save();if(isb>0)c.translate(Math.sin(isb*50)*2,0);cemre(c,X,Y,1);c.restore();for(const q of iz)cakil(c,X-120+iz.indexOf(q)*40,Y-6+(iz.indexOf(q)%2)*12,1.1);
         for(const [i,h] of [[0,[760,860]],[1,[1790,880]],[2,[1880,940]]])person(c,h[0],h[1],1.02,HACI[i*2],{t:t+i*3,dir:h[0]<X?.8:-.8});
@@ -288,11 +302,12 @@ SCN.mekke=()=>{const w=4200,sc={w,city:1,b:[110,690,w-110,985],start:[420,850],a
    npc('bilal',1170,850,{mark:n('mek-namaz'),act:()=>Namaz.talk()}),
    npc('zeyd',1440,840,{mark:n('mek-sadaka'),act:()=>Sadaka.talk()}),{x:1580,y:790,h:150,hw:60,s:[40,12],oy:54,r:100,label:'Sadaka kutusu',mark:()=>Q&&Q.id==='mek-sadaka'?'?':null,act:()=>Sadaka.kutu(),draw(c){el(c,1580,794,52,10,'rgba(20,35,45,.2)');box(c,1566,736,28,56,P.woodD);rr(c,1534,656,92,84,10,'#2f7f63');rr(c,1556,668,48,9,4,'#173f32');c.fillStyle='#fff';c.font='bold 21px '+FONT;c.textAlign='center';c.textBaseline='middle';c.fillText('SADAKA',1580,706)}},
    {x:1730,y:760,s:[70,12],h:170,hw:80,oy:60,label:'Kuyu maketine bak',act:()=>say('zeyd',(S.sad||0)>=5?'Köydeki kuyu tamam! Maketi de suyla doldurduk.':`Köydeki kuyunun maketi. Her iyilikle biraz büyüyor: <b>${S.sad||0} / 5</b>`),draw(c){kuyu(c,1730,758,S.sad||0)}},
+   {x:1880,y:735,h:150,hw:110,oy:50,r:125,label:'Tavaf yap',mark:n('mek-tavaf'),act:()=>Tavaf.talk(),draw(c,t){el(c,1880,742,60+Math.sin(t*3)*5,16,'rgba(63,156,106,.35)');el(c,1880,742,40,10,'rgba(63,156,106,.6)')}},
    npc('abdullah',2050,850,{mark:n('mek-tavaf'),act:()=>Tavaf.talk()}),
    npc('meryem',2480,850,{mark:n('mek-zemzem'),act:()=>Zemzem.talk()}),{x:2660,y:750,h:160,hw:100,s:[96,14],oy:58,label:'Zemzem doldur',act:()=>Zemzem.doldur(),draw(c){el(c,2660,754,110,12,'rgba(20,35,45,.2)');for(const k of [-90,80])box(c,2660+k,690,10,62,P.woodD);rr(c,2558,676,204,18,5,P.woodL);for(const k of [-56,30]){rr(c,2660+k-28,592,62,86,12,'#e8dcc0');box(c,2660+k-28,612,62,16,'#3f8f6a');rr(c,2660+k-20,584,46,12,5,'#3f8f6a');box(c,2660+k-2,656,10,12,'#8f9aa0')}c.save();c.translate(2736,656);bardak(c,.8);c.restore()}},
    ...Object.entries(HK).map(([k,h])=>npc(h.w,h.x,h.y,{label:()=>Q&&Q.id==='mek-zemzem'&&Q.data.su?'Zemzem ikram et':'Selam ver',act:()=>Zemzem.ver(k),draw(c,t){box(c,h.x+50,h.y-206,6,206,'#8a7a5c');flag(c,k,h.x+56,h.y-204,56,t+h.x);person(c,h.x,h.y,1.12,h.w,{t,dir:Math.abs(Game.pl.x-h.x)<420?(Game.pl.x>h.x?.7:-.7):0})}})),
    npc('hatice',3660,850,{mark:()=>S.q['mek-tavaf']||S.q['mek-say']?mark('mek-say'):null,act:()=>Say.talk()}),
-   durak(3960,'MİNA','Mina’ya git',()=>Game.enter('mina')));
+   durak(3960,'MİNA - MUALLÂ','Otobüse bin',async()=>{const k=await choose('pusula','Nereye gidelim?',['Mina: şeytan taşlama','Cennetü’l-Muallâ'],{back:true});if(k>=0)Game.enter(k?'mualla':'mina')}));
   return sc};
 SCN.mina=()=>{const w=3300,sc={w,city:'mekke',b:[110,690,w-110,985],start:[430,850],at:{gemi:[430,850]},ents:[],
   far(c){box(c,0,0,w,700,gr(c,0,660,'#86b8d2','#dbe4da','#fbe6c0'));for(const q of [[500,110,1.3],[1500,90,1.2],[2600,120,1.5]])cloud(c,q[0],q[1],q[2],'rgba(255,255,255,.6)');for(const q of [[250,1000,240],[900,900,200],[2300,1200,220],[3000,1000,300]])tepe(c,q[0],680,q[1],q[2],'#d3ab7f',1);

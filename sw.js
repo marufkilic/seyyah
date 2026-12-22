@@ -1,6 +1,6 @@
 // İnternet varsa hep güncel sürüm, yoksa kayıtlı kopya açılır.
-const C='seyyah-2';
-const F=['./','stil.css','js/harita-veri.js','js/cekirdek.js','js/cizim.js','js/gorevler.js','js/harfler.js','js/dunya.js','js/gemi.js','js/mekke.js',
+const C='seyyah-3';
+const F=['./','stil.css','js/harita-veri.js','js/cekirdek.js','js/cizim.js','js/gorevler.js','js/harfler.js','js/dunya.js','js/gemi.js','js/mekke.js','js/sehirler.js',
   'fonts/amiri-arabic-400-normal.woff2','uygulama.webmanifest','simge/simge-192.png','simge/simge-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))))});
 // Aynı adreste başka oyunlar da var: yalnızca bu oyunun eski kopyaları silinir.

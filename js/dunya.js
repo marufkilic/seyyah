@@ -27,8 +27,8 @@ const Game={
     while(open.length){let bi=0;for(let i=1;i<open.length;i++)if(qd[open[i]]<qd[open[bi]])bi=i;const c=open.splice(bi,1)[0];if(c===e)break;const ci=c%nx,cj=(c/nx)|0;
       for(let dj=-1;dj<2;dj++)for(let di=-1;di<2;di++){if(!di&&!dj)continue;const i=ci+di,j=cj+dj;if(i<0||j<0||i>=nx||j>=ny||!fr[id(i,j)])continue;if(di&&dj&&(!fr[id(ci+di,cj)]||!fr[id(ci,cj+dj)]))continue;const n=id(i,j),d=qd[c]+Math.hypot(di,dj);if(d<qd[n]-1e-6){if(qd[n]===1e9)open.push(n);qd[n]=d;prev[n]=c}}}
     const pts=[];for(let c=e;c!==-1&&c!==s;c=prev[c])pts.unshift([X(c%nx),Y((c/nx)|0)]);if(!ent&&this.free(x,y))pts.push([x,y]);this.path=pts;this.goal=ent;if(!ent)this.mark={x,y,t:this.t}},
-  enter(id,at){UI.st.slice().forEach(p=>p.close());const sc=SCN[id]();Vesv.gez(sc,id);this.sc=sc;sc.id=id;this.path=null;this.near=null;this.layers=null;const p=(at&&sc.at&&sc.at[at])||sc.start||[300,850];this.pl.x=p[0];this.pl.y=p[1];this.pl.dir=1;this.ct.x=p[0]-70;this.ct.y=p[1]+6;this.cam=clamp(p[0]-W/2,0,Math.max(0,(sc.w||W)-W));this.fade=1;
-    if(sc.save!==false){S.scene=id;if(sc.city)S.port=sc.city===1?id:sc.city;Save.write()}hud();if(sc.onEnter)sc.onEnter()},
+  enter(id,at){UI.st.slice().forEach(p=>p.close());if(id==='gemi'&&PORTS[S.port].hava)S.port=S.dock||'istanbul';const sc=SCN[id]();Vesv.gez(sc,id);this.sc=sc;sc.id=id;this.path=null;this.near=null;this.layers=null;const p=(at&&sc.at&&sc.at[at])||sc.start||[300,850];this.pl.x=p[0];this.pl.y=p[1];this.pl.dir=1;this.ct.x=p[0]-70;this.ct.y=p[1]+6;this.cam=clamp(p[0]-W/2,0,Math.max(0,(sc.w||W)-W));this.fade=1;
+    if(sc.save!==false){S.scene=id;if(sc.city)S.port=sc.city===1?id:sc.city;if(!PORTS[S.port].hava)S.dock=S.port;Save.write()}hud();if(sc.onEnter)sc.onEnter()},
   redraw(){this.layers=null},
   build(){const sc=this.sc,r=Stage.r;this.layers=['far','nearL'].map(n=>{if(!sc[n])return null;const c=document.createElement('canvas');c.width=Math.round(sc.w*r);c.height=Math.round(H*r);const x=c.getContext('2d');x.scale(r,r);sc[n](x);return c})},
   update(dt){
@@ -79,7 +79,7 @@ const FONT='"Trebuchet MS","Segoe UI",sans-serif';
 function prompt(c,e,cam){const L=typeof e.label==='function'?e.label():e.label,k=Input.labels().A;c.font='bold 34px '+FONT;const w1=Math.max(52,c.measureText(k).width+28),w=c.measureText(L).width+w1+58,x=clamp(e.x,cam+100+w/2,cam+W-100-w/2),y=Math.max(150,e.y-(e.h||240)-52);
   rr(c,x-w/2,y-36,w,72,36,'rgba(18,42,52,.94)');po(c,[x-14,y+35,x+14,y+35,x,y+52],'rgba(18,42,52,.94)');rr(c,x-w/2+12,y-26,w1,52,26,P.saf);c.textBaseline='middle';c.textAlign='center';c.fillStyle=P.ink;c.fillText(k,x-w/2+12+w1/2,y+2);c.textAlign='left';c.fillStyle='#fff';c.fillText(L,x-w/2+w1+30,y+2)}
 
-function hud(){const h=$('#hud');if(!Game.started||Game.sc&&Game.sc.nohud){h.hidden=true;return}h.hidden=false;$('#gold b').textContent=S.gold;const q=$('#goal');q.hidden=!Q;if(Q)q.innerHTML=`<b>${QUESTS[Q.id].t}</b><span>${Q.obj}</span>`;
+function hud(){const h=$('#hud');if(!Game.started||Game.sc&&Game.sc.nohud){h.hidden=true;return}h.hidden=false;$('#gold b').textContent=S.gold;Saat.goster();const q=$('#goal');q.hidden=!Q;if(Q)q.innerHTML=`<b>${QUESTS[Q.id].t}</b><span>${Q.obj}</span>`;
   $('#hints').innerHTML=(Game.sc&&Game.sc.hints)||`<span>${g('MOVE')} Yürü</span><span>${g('A')} Konuş / al</span>${Game.sc&&Game.sc.back?`<span>${g('B')} Çık</span>`:''}<span>${g('START')} Menü</span>`}
 
 /* ortak küçük parçalar */

@@ -35,7 +35,7 @@ const Lesson={
   card(o){return new Promise(res=>{const p=UI.open({cls:'full lesson',focus:o.focus,html:`<div class="ls"><div class="lh"><b>${o.h}</b></div>${o.html}<div class="mb"><span>${g('MOVE')} Seç</span><span>${g('A')} Tamam</span><span>${g('B')} Çık</span></div></div>`,
     onPress(v,f){const r=o.on?o.on(v,f,p):v;if(r!==undefined){p.close();res(r)}},onB(){p.close();res(null)}})})},
   async open(i){const L=LET[i],isNew=i===S.let;Snd.hush();
-    if(!isNew){const c=await choose('pusula',`<b>${L.n}</b> ile ne yapalım?`,['Işıkla yeniden yaz','Beni bul!','Kelimede nasıl durur?'],{back:true});if(c<0)return;if(c===2)return this.bicim(i);if(c===1){if(await this.find(i))Srs.add('h:'+L.id);return}}
+    if(!isNew){const c=await choose('pusula',`<b>${L.n}</b> ile ne yapalım?`,['Işıkla yeniden yaz','Pusula’yı bul!'],{back:true});if(c<0)return;if(c===1){if(await this.find(i))Srs.add('h:'+L.id);return}}
     if(!await this.yaz(i))return;
     if(await this.find(i)===null)return;
     Srs.add('h:'+L.id);
