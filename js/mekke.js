@@ -88,9 +88,9 @@ const Hat={ids:()=>CITYQ.mekke.filter(k=>QUESTS[k].h),var(){return this.ids().so
     draw:c=>{el(c,x,y+4,110,13,'rgba(40,20,10,.3)');for(const k of [-98,86])box(c,x+k,y-196,12,198,P.woodD);for(const k of [-190,-104,-14])box(c,x-102,y+k+0,204,11,P.woodL);this.ids().forEach((k,i)=>{if(!S.q[k])return;c.save();c.translate(x-62+(i%3)*62,y-(i<3?140:50));c.scale(.72,.72);HP[k](c);c.restore()})}}}};
 
 /* ================= ORTAK: tam ekran oyun ve sıralama kartları ================= */
-function sahne(o){return new Promise(res=>{let T=0;$('#toast').classList.remove('show');const p=UI.open({cls:'full oyn',html:`<canvas width="1920" height="1080"></canvas><div class="mh"><b class="hh"></b><span class="hint"></span></div><div class="dua ${o.ust?'ust':''}"></div><div class="mb">${o.bar}<span>${g('B')} Sonra</span></div>`,
-    tick(dt){T+=dt;o.tick(c,dt,T)},onAct(a){if(a==='A'){o.A&&o.A();return true}if(a!=='B')return true},onB(){p.close();res(false)}});
-  p.o=o;const c=$('canvas',p.el).getContext('2d');p.el.addEventListener('click',()=>{if(UI.top()===p)o.A&&o.A()});
+function sahne(o){return new Promise(res=>{let T=0;$('#toast').classList.remove('show');const p=UI.open({cls:'full oyn',html:`<canvas width="1920" height="1080"></canvas><div class="mh"><b class="hh"></b><span class="hint"></span></div><div class="dua ${o.ust?'ust':''}"></div><div class="mb">${o.bar}<span>${g('B')} ${o.cik||'Sonra'}</span></div>`,
+    tick(dt){T+=dt;o.tick(c,dt,T)},onAct(a){if(a==='A'){o.A&&o.A();return true}if(a==='Y'&&o.Y)o.Y();if(a!=='B')return true},onB(){o.son=1;Rec.stop();p.close();res(false)}});
+  p.o=o;const c=$('canvas',p.el).getContext('2d');p.el.addEventListener('click',e=>{if(UI.top()!==p)return;if(e.target.closest('.yd'))return o.Y&&o.Y();o.A&&o.A()});
   o.bas=(b,h)=>{$('.hh',p.el).innerHTML=b;$('.hint',p.el).innerHTML=h||''};o.bit=()=>{p.close();res(true)};let dT;
   o.dua=(ar,tr,ses,ms=2600)=>{const e=$('.dua',p.el);e.innerHTML=`<span class="ar">${ar}</span>${tr}`;e.classList.add('show');clearTimeout(dT);dT=setTimeout(()=>e.classList.remove('show'),ms);if(ses&&Rec.has[ses])Rec.play(ses);else Snd.lamp()};o.init&&o.init()})}
 /* fare basılıyken imlece doğru yön */

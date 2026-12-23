@@ -1,0 +1,11 @@
+HARF SESLERİ
+Okuyan / yükleyen: Ruaa GHAREEB. Kaynak: Wikimedia Commons.
+Lisans: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+Dosyaların yalnızca adı değişti, sesi değiştirilmedi.
+
+elif.wav  https://commons.wikimedia.org/wiki/File:Alif_A.wav
+be.wav    https://commons.wikimedia.org/wiki/File:Baaudio.wav
+te.wav    https://commons.wikimedia.org/wiki/File:Taaudio.wav
+se.wav    https://commons.wikimedia.org/wiki/File:Thaaudio.wav
+cim.wav   https://commons.wikimedia.org/wiki/File:Jeemaudio.wav

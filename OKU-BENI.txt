@@ -23,8 +23,9 @@ TUŞLAR
   Fare:   Yere tıklayınca yürür, kişiye tıklayınca konuşur. Sağ tık geri.
 
 HARF VE DUA SESLERİ
-  Oyunda bilgisayar sesiyle harf, besmele ya da tekbir okunmaz. Ana ekran > Veli ekranı bölümünden
-  harfleri, Eûzü-Besmele'yi ve tekbiri kendi sesinizle kaydedebilirsiniz.
+  Beş harf hazır insan sesiyle okunur; besmele, tekbir ve salavat okunmaz. Bilgisayar sesi kullanılmaz.
+  Ana ekran > Veli ekranı bölümünden harfleri ve duaları kendi sesinizle kaydedebilirsiniz; sizinki çalınır.
+  Hazır harf sesini aynı yerden kapatabilirsiniz.
   Doğru okuyuş için bir öğretmen ya da anne-baba gerekir.
 
 MEKKE
@@ -37,4 +38,5 @@ KAYIT
 KAYNAKLAR
   Harita şekilleri: Natural Earth (kamu malı).
   Kur'an harfleri yazı tipi: Amiri (SIL Open Font License, fonts/OFL-Amiri.txt).
-  Resimler ve sesler bu oyun için kodla üretildi.
+  Harf sesleri: Ruaa Ghareeb, Wikimedia Commons, CC BY-SA 4.0 (ses/KAYNAK.txt).
+  Resimler ve diğer sesler bu oyun için kodla üretildi.
