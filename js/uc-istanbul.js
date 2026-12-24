@@ -2,7 +2,7 @@
 /* 3D motor ve İstanbul (Karaköy rıhtımı). Öbür şehirler U3.yer içine eklenir (uc-mekke.js).
    Görev, konuşma, ödül ve menüler 2D oyundakiyle aynıdır.
    Gerçek kaydı değiştirmez: başlangıçta kopyalar, sonra kendi adına yazar. */
-const UCS=['istanbul','mekke','mina','mualla','medine','semerkant','tokyo','bagdat','kudus','elhalil','nebimusa','gazze','sam','endulus','elhamra','kasgar','arakan','turkistan','baykonur','ay'];
+const UCS=['istanbul','mekke','mina','mualla','medine','semerkant','tokyo','bagdat','kudus','elhalil','nebimusa','gazze','sam','endulus','elhamra','kasgar','arakan','turkistan','baykonur','ay','tanri'];
 const KEY3='seyyahYavuzSelim.deneme3d';
 Object.assign(Save,{
   exists(){return true},
@@ -210,7 +210,7 @@ if(U3.q.get('eski')!=='1')SCN.istanbul=()=>{
   ['Hamura bak','Pekmezli suya bak','Susama bak','Fırına bak'].forEach((l,i)=>E.push({x:U3.tezgah[i],z:-15.3,r:1.45,label:l,ist:i,act:()=>Simit.at(i)}));
   U3.kutu.forEach(([x,z])=>E.push({x,z,r:1.8,label:'Çöp kutusu',bin:1,on:()=>true,act:()=>Cop3.at()}));
   U3.sandik.forEach((s,i)=>E.push({x:s.x,z:s.z,r:1.8,label:'Sandığı al',san:i,on:()=>!!(Q&&Q.id==='ist-kule'&&Q.data.got&&!Q.data.got.includes(i)),act:async()=>{await Puzzle.take('istanbul',i);if(Q.data.got.length<5)objective(`Parlayan sandıkları topla: <b>${Q.data.got.length} / 5</b>`)}}));
-  E.push({x:36,z:-11.4,r:2.1,label:'Uçağa bin',ucak:1,act:otobusSor(['Kudüs’e uç',()=>ucakla('kudus','istanbul')],['Şam’a uç',()=>ucakla('sam','istanbul')],['Bağdat’a uç',()=>ucakla('bagdat','istanbul')],['Medine’ye uç',()=>ucakla('medine','istanbul')],['Daha uzak yerler →',otobusSor(['Semerkant’a uç',()=>ucakla('semerkant','istanbul')],['Tokyo’ya uç',()=>ucakla('tokyo','istanbul')],['Endülüs’e uç',()=>ucakla('endulus','istanbul')],['Kaşgar’a uç',()=>ucakla('kasgar','istanbul')],['Arakan’a uç',()=>ucakla('arakan','istanbul')],['Türkistan’a uç',()=>ucakla('turkistan','istanbul')],['Baykonur’a uç (Ay)',()=>ucakla('baykonur','istanbul')])])});
+  E.push({x:36,z:-11.4,r:2.1,label:'Uçağa bin',ucak:1,act:otobusSor(['Kudüs’e uç',()=>ucakla('kudus','istanbul')],['Şam’a uç',()=>ucakla('sam','istanbul')],['Bağdat’a uç',()=>ucakla('bagdat','istanbul')],['Medine’ye uç',()=>ucakla('medine','istanbul')],['Orta Asya →',otobusSor(['Semerkant’a uç',()=>ucakla('semerkant','istanbul')],['Kaşgar’a uç',()=>ucakla('kasgar','istanbul')],['Türkistan’a uç',()=>ucakla('turkistan','istanbul')],['🐎 Tanrı Dağları’na uç',()=>ucakla('tanri','istanbul')],['🚀 Baykonur’a uç',()=>ucakla('baykonur','istanbul')])],['Daha uzak yerler →',otobusSor(['Tokyo’ya uç',()=>ucakla('tokyo','istanbul')],['Arakan’a uç',()=>ucakla('arakan','istanbul')],['Endülüs’e uç',()=>ucakla('endulus','istanbul')])])});
   E.push({x:-18.4,z:-1.2,r:1.9,label:'Gemiye bin',gemi:1,async act(){const n=await choose('pusula','Nereye gidelim?',['Mekke’ye git','Medine’ye git','Gemiye bin'],{back:true});if(n===0){Game.enter('mekke','gemi');await arrive('mekke')}else if(n===1)await medineyeGit();else if(n===2)Game.enter('gemi','iskele')}},{x:-10,z:-70.4,r:2,label:'Kuleye bak',act:()=>say('pusula','Galata Kulesi! Evliya Çelebi, Hezârfen Ahmed Çelebi’nin buradan kanat takıp uçtuğunu anlatır.')},{x:3.4,z:-10.4,r:1.5,label:'Çeşmeye bak',act:()=>say('pusula','Eskiden hayırsever insanlar herkes su içsin diye çeşme yaptırırdı. Buna <b>sadaka-i cariye</b> denir.')});
   return U3.sahne({city:1,start:[-12,-2.6],at:{gemi:[-16.6,-2.6]},ents:E,giris(){U3.nineEve();U3.gemiKur()}})};
 U3.kisiEnt=function(id,act,o){const k=this.kisi[id];return Object.assign({kk:k,get x(){return k.x},get z(){return k.z},r:2.1,who:id,label:CAST[id].name+' ile konuş',act},o)};
@@ -317,7 +317,7 @@ U3.kamera=function(dt,t){
   if(!Game.sc){const a=Math.sin(t*.09)*.32;px=-3+Math.sin(a)*26;pz=11;py=5.2;bx=-15;by=5.2;bz=-30;this.kp=null}
   else{const k=dlg&&Game.busy&&this.kon&&Math.hypot(y.x-this.kon.x,y.z-this.kon.z)<5&&this.kon;if(M&&M.kam){[px,py,pz,bx,by,bz]=M.kam(t)}else if(k){// konuşma: ikisi de kadrajda, başlar üst yarıda
       const mx=(y.x+k.x)/2,mz=(y.z+k.z)/2,a=Math.atan2(k.x-y.x,k.z-y.z);let s=a+Math.PI/2;if(Math.abs(aci(s,this.yaw))>Math.PI/2)s-=Math.PI;const boy=k.boy||1.7,dolu=q=>[.3,.6,1].some(f=>{const X=mx+Math.sin(q)*4.3*f,Z=mz+Math.cos(q)*4.3*f;return this.duvar.some(d=>X>d[0]&&X<d[1]&&Z>d[2]&&Z<d[3])});if(dolu(s)&&!dolu(s+Math.PI))s+=Math.PI;px=mx+Math.sin(s)*4.3;pz=mz+Math.cos(s)*4.3;py=h0+1.75;bx=mx;bz=mz;by=h0+.35;hz=.01}
-    else{const D=M&&M.D||7.4,Y=M&&M.Y||3.15;px=y.x+Math.sin(this.yaw)*D;pz=y.z+Math.cos(this.yaw)*D;py=h0+Y;bx=y.x-Math.sin(this.yaw)*2.2;bz=y.z-Math.cos(this.yaw)*2.2;by=h0+2.15}
+    else{const q3=this.yer[this.simdi],D=M&&M.D||q3.kD||7.4,Y=M&&M.Y||q3.kY||3.15;px=y.x+Math.sin(this.yaw)*D;pz=y.z+Math.cos(this.yaw)*D;py=h0+Y;bx=y.x-Math.sin(this.yaw)*2.2;bz=y.z-Math.cos(this.yaw)*2.2;by=h0+2.15+(q3.kD?.7:0);if(q3.kD)py=Math.max(py,YUK(px,pz)+1.6)}
     // duvarın içine girme
     let f=1;if(!(M&&M.kam))for(let s=.12;s<=1.0;s+=.04){const X=y.x+(px-y.x)*s,Z=y.z+(pz-y.z)*s,YY=h0+1.4+(py-h0-1.4)*s;if(this.duvar.some(d=>X>d[0]&&X<d[1]&&Z>d[2]&&Z<d[3]&&YY<d[4])){f=Math.max(.2,s-.05);break}}
     if(f<1){px=y.x+(px-y.x)*f;pz=y.z+(pz-y.z)*f;py=Math.max(h0+2,h0+1.4+(py-h0-1.4)*f)+(1-f)*1.6}}

@@ -47,7 +47,7 @@ const aySes={ac(){if(!S.set.sfx||!Snd.ready||this.g)return;const c=Snd.ctx,n=c.s
 
 /* ================= BAYKONUR ================= */
 const SAYI={10:'ten',9:'nine',8:'eight',7:'seven',6:'six',5:'five',4:'four',3:'three',2:'two',1:'one'};
-U3.yer.baykonur={sinir:[-19,-11,39,26],alan:[[-17,17,-8.4,12.4]],sira:()=>S.q['ay-roket']?null:'ay-roket',get yolda(){return AYSIRA.every(k=>S.q[k])?'Roketle yine Ay’a gidebiliriz':'Ay’a gitmek için rokete bin'},sis:'#ecdcb8',hava:{gok:['#f7e4bc','#a9d4ea','#3f8fd2'],yarim:['#f3f8ff','#cdb27a',1.6],gunes:['#fff1cc',2.5],bulut:1},
+U3.yer.baykonur={sinir:[-19,-11,39,26],alan:[[-17,17,-8.4,12.4]],sira:()=>S.q['ay-roket']?null:'ay-roket',get yolda(){return AYSIRA.every(k=>S.q[k])?'Tanrı Dağları’na gitmek için durağa git':'Ay’a gitmek için rokete bin'},sis:'#ecdcb8',hava:{gok:['#f7e4bc','#a9d4ea','#3f8fd2'],yarim:['#f3f8ff','#cdb27a',1.6],gunes:['#fff1cc',2.5],bulut:1},
 kur(sc){const y=new Yigin(),u=new Yigin(),R=seeded(77),dz=(r,o)=>new T3.MeshLambertMaterial(Object.assign({color:r},o)),BT='#c9ced2',CL='#7d8a94';
   this.zemin(-300,300,-300,300,dz('#c2b070'),-.08);this.zemin(-18.4,18.4,-9.4,14,tasYer('#aab1b5',['#c6ccd0','#bcc3c7','#d0d5d8'],[6,4],3),0);this.zemin(-12,12,-32,-9.4,dz('#b4bbbf'),-.02);this.zemin(-3,3,-300,-32,dz('#a8afb3'),-.04);
   // sarı siyah güvenlik çizgisi
@@ -86,7 +86,7 @@ kur(sc){const y=new Yigin(),u=new Yigin(),R=seeded(77),dz=(r,o)=>new T3.MeshLamb
 oynat(dt,t){const M=this.mod,C=M&&M.say,F=M&&M.film3;for(const n in this.byK){const i=C&&C.sec?C.sec.indexOf(+n):-1,g=this.byK[n];g.visible=i>=0;if(i>=0){const s=C.c===i;g.position.set((i-1)*3.1,2+(s?.12:0),-2.4);g.scale.setScalar(s?1.12:1)}}
   this.byI.visible=!!(C&&C.sec);if(C&&C.sec)this.byI.position.set((C.c-1)*3.1,3.95+Math.sin(t*6)*.07,-2.3);const m=this.bySay[C?clamp(C.n,1,10):10];if(this.byT.material.map!==m)this.byT.material.map=m;
   this.byG.visible=this.byU.visible=!!F&&F.s>1;this.byR.visible=!(F&&F.s>1);if(!F){this.byR.position.y=1.05;this.byR.al.visible=false;this.byD.count=0}else F.ciz.call(this,dt,t)},
-hedef(){const k=this.kisi.ay_serik;if(Q&&![...BAYSIRA,...AYSIRA].includes(Q.id))return{x:DURAKBY[0],z:DURAKBY[1],hale:1};if(Q?AYSIRA.includes(Q.id):S.q['ay-roket'])return{x:0,z:-7.4,hale:1};return{x:k.x,z:k.z,k,un:1}}};
+hedef(){const k=this.kisi.ay_serik;if(Q&&![...BAYSIRA,...AYSIRA].includes(Q.id))return{x:DURAKBY[0],z:DURAKBY[1],hale:1};if(!Q&&BAYSIRA.concat(AYSIRA).every(k=>S.q[k]))return{x:DURAKBY[0],z:DURAKBY[1],hale:1};if(Q?AYSIRA.includes(Q.id):S.q['ay-roket'])return{x:0,z:-7.4,hale:1};return{x:k.x,z:k.z,k,un:1}}};
 /* Ay'ın gri, kraterli resmi */
 function ayDoku(to,w=512){return doku(w,w/2,(c,W2,h)=>{const R=seeded(to);c.fillStyle='#b9babd';c.fillRect(0,0,W2,h);c.fillStyle='rgba(120,124,134,.55)';for(let i=0;i<9;i++){c.beginPath();c.ellipse(W2*(.3+R()*.4),h*(.25+R()*.45),18+R()*40,12+R()*26,R(),0,TAU);c.fill()}for(let i=0;i<150;i++){const x=R()*W2,y=h*.08+R()*h*.84,r=1.5+R()*R()*13;c.fillStyle='rgba(225,226,230,.75)';c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.fillStyle='rgba(135,138,148,.8)';c.beginPath();c.arc(x+r*.12,y+r*.12,r*.76,0,TAU);c.fill()}})}
 
@@ -121,7 +121,7 @@ SCN.baykonur=()=>{U3.sec('baykonur');const E=[U3.kisiEnt('ay_serik',()=>AyRoket.
    U3.kisiEnt('ay_aysulu',()=>talk('ay_aysulu','Ben <b>Aysulu</b>. Adımın içinde de <b>ay</b> var! Astronotum, Ay’da seni bekleyeceğim.','Uzaya giden ilk Türk, <b>Alper Gezeravcı</b>. 2024’te gitti. Çok çalışırsan sıra <b>sana</b> da gelir!')),
    {x:0,z:-7.6,r:2.2,label:'Rokete bin',roket:1,act:async()=>{if(!S.q['ay-roket']){await say('pusula','Önce <b>Serik Amca</b> ile geri sayım yapalım.');return}await AyRoket.git(0)}},
    {x:-8.6,z:-3.6,r:1.7,label:'Anıta bak',act:()=>say('pusula','<b>Yuri Gagarin</b>, 12 Nisan 1961’de buradan uzaya çıktı. Uzaya giden <b>ilk insan</b> oydu!')},
-   {x:DURAKBY[0],z:DURAKBY[1],r:2.1,label:'Yolculuğa çık',oto:1,act:otobusSor(['Otobüsle Türkistan’a',()=>otobusle('turkistan')],['Uçakla İstanbul’a',()=>ucakla('istanbul','baykonur')],['Uçakla Semerkant’a',()=>ucakla('semerkant','baykonur')])}];
+   {x:DURAKBY[0],z:DURAKBY[1],r:2.1,label:'Yolculuğa çık',oto:1,act:otobusSor(['🐎 Tanrı Dağları’na',()=>ucakla('tanri','baykonur')],['Otobüsle Türkistan’a',()=>otobusle('turkistan')],['Uçakla İstanbul’a',()=>ucakla('istanbul','baykonur')],['Uçakla Semerkant’a',()=>ucakla('semerkant','baykonur')])}];
   return U3.sahne({city:1,yon:.35,start:[8.6,7.4],at:{gemi:[8.6,7.4],ay:[2.4,-3]},ents:E})};
 
 /* ================= AY YÜZEYİ ================= */
