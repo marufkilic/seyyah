@@ -13,10 +13,12 @@ Object.assign(QUESTS,{
  'tan-foto':{t:'Lily’nin fotoğrafları',i:'📷',learn:['w:lake','w:mountain','w:eagle'],fact:'Isık Göl, Tanrı Dağları’nın arasındadır. Adı “ılık göl” demektir; kışın kolay kolay donmaz.'}});
 Object.assign(FACTS,{
  'b:ahal':{q:'Ahal Teke atı en çok nesiyle tanınır?',a:'Parlayan tüyleriyle',w:['Boynuzuyla','Çizgileriyle'],h:'Türkmenlerin altın gibi parlayan atıdır.'},
- 'b:kuzu':{q:'12 kuzunun 5’i kaçarsa ağılda kaç kuzu kalır?',a:'7',w:['5','8'],h:'12 − 5 = 7'},
- 'w:lake':{q:'“Lake” ne demek?',a:'Göl',w:['Dağ','Çiçek'],h:'Isık Göl bir “lake”tir.'},
- 'w:mountain':{q:'“Mountain” ne demek?',a:'Dağ',w:['Göl','Kartal'],h:'Han Tengri kocaman bir “mountain”dır.'},
- 'w:eagle':{q:'“Eagle” ne demek?',a:'Kartal',w:['At','Dağ'],h:'Bakıt Amca’nın kuşu bir “eagle”dır.'}});
+ 'b:kuzu':{q:'12 kuzunun 5’i kaçarsa ağılda kaç kuzu kalır?',a:'7',w:['5','8'],h:'12 − 5 = 7'}});
+/* şişe postası kelimeleri resimle sorar */
+Object.assign(WORDS,{
+ lake:{tr:'göl',g:'yer',d:c=>{po(c,[-56,-4,-26,-42,0,-10,24,-36,56,-4],'#7f9a8c');el(c,0,16,56,26,'#d9cfa0');el(c,0,15,50,21,'#4fa6cf');for(const [x,y] of [[-20,10],[12,19],[-6,26]])ln(c,[x,y,x+18,y],'rgba(255,255,255,.8)',3)}},
+ mountain:{tr:'dağ',g:'yer',d:c=>{po(c,[-56,42,-14,-20,30,42],'#7d8d99');po(c,[-26,42,16,-46,58,42],'#94a5b1');po(c,[2,-17,16,-46,30,-17,22,-23,16,-13,9,-23],'#d3e6f2')}},
+ eagle:{tr:'kartal',g:'şey',d:c=>{po(c,[-6,-4,-58,-30,-46,-4,-52,4,-36,8,-38,18,-6,14],'#6b4a2f');po(c,[6,-4,58,-30,46,-4,52,4,36,8,38,18,6,14],'#6b4a2f');po(c,[-9,18,9,18,14,42,-14,42],'#4d3421');el(c,0,8,12,20,'#5a3d26');el(c,0,-18,11,11,'#dfe7ea');po(c,[-5,-14,5,-14,0,-3],'#f2a93b');el(c,-4,-20,2,2,'#22313b');el(c,4,-20,2,2,'#22313b')}}});
 Object.assign(CAST,{
  tan_merdan:{name:'Merdan Ağa',skin:'#cf9a6c',hair:'#f4efe2',hs:'afro',top:'#a8323a',pants:'#33302c',skirt:1,mous:1},
  tan_cildiz:{name:'Cıldız',kid:1,skin:'#e6b88c',hair:'#1d1410',hs:'long',top:'#2f8f9f',vest:'#c4433a',pants:'#3a3f4a'},
@@ -145,13 +147,13 @@ const TanFoto={ist(F){return`Please take a photo of the <b>${F.w}</b>.`},
     const L=shuffle([0,1,2]);if(!await begin(id,'tan_lily',this.ist(TNFOTO[L[0]]),{L,s:0,t0:Game.t}))return;await this.iste();if(!TAN.bin)toast('Önce <b>Altın’a</b> bin!',2600)},
   async iste(){const F=TNFOTO[Q.data.L[Q.data.s]];objective(this.ist(F));Q.miss=0;Snd.say(`Please take a photo of the ${F.w}.`);await say('tan_lily',this.ist(F));Q.data.t0=Game.t},
   async cek(i){const F=TNFOTO[i],H=TNFOTO[Q.data.L[Q.data.s]];if(F!==H){Q.miss++;Snd.hint();await say('pusula',`Burası <b>${F.w}</b>, yani ${F.t}. Lily <b>${H.w}</b> istedi. Hangisiydi?`);return}
-    const r=await this.poz(F);Snd.say(F.c);await new Promise(res=>{const p=UI.open({cls:'card',html:`<div class="cd"><img alt="" src="${r}" style="width:800px;height:450px;border:14px solid #fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.3);display:block;margin:0 auto 14px"><h2>${F.c}</h2><p>${F.d}</p><button class="btn f">${g('A')} Devam</button></div>`,onPress(){p.close();res()},onB(){p.close();res()}})});
+    const r=await this.poz(F);if(!r)return;Snd.say(F.c);await new Promise(res=>{const p=UI.open({cls:'card',html:`<div class="cd"><img alt="" src="${r}" style="width:800px;height:450px;border:14px solid #fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.3);display:block;margin:0 auto 14px"><h2>${F.c}</h2><p>${F.d}</p><button class="btn f">${g('A')} Devam</button></div>`,onPress(){p.close();res()},onB(){p.close();res()}})});
     Q.data.s++;if(Q.data.s<3)await this.iste();else{objective('Fotoğrafları <b>Lily’ye</b> götür');toast('Üç fotoğraf da tamam! Lily seni bekliyor.',2600)}},
   poz(F){let u=0,r='';return new Promise(res=>U3.bolum({kam:()=>F.kam.map((v,i)=>i===1||i===4&&F.w!=='mountain'?v+TNYUK(F.kam[0],F.kam[2]):v),ipucu:'<span>📷</span>',durum:()=>({foto:1}),init(){U3.kp=null;Game.fade=1;U3.yav.kok.visible=U3.pus.kok.visible=U3.tnA.kok.visible=false},kapat(){U3.yav.kok.visible=U3.pus.kok.visible=U3.tnA.kok.visible=true;U3.kp=null},
     tik(dt){u+=dt;if(u>1.1&&!r){U3.r.render(U3.sc,U3.cam);const c=document.createElement('canvas');c.width=960;c.height=540;c.getContext('2d').drawImage(U3.r.domElement,0,0,960,540);r=c.toDataURL('image/jpeg',.85);Snd.tone(1800,0,.03,.06,'square');Snd.tone(900,.05,.04,.05,'square');Game.fade=1}if(u>1.5)this.bit(true)}}).then(()=>res(r)))},
   async son(){await say('tan_lily','Wow! <b>Thank you</b>, Yavuz Selim! Hepsi harika olmuş.');while(await choose('tan_lily','“Mountain” hangisiydi?',['Dağ','Göl','Kartal'])!==0){Snd.hint();await say('tan_lily','Hani en yüksek olanı, tepesi <b>karlı</b>…')}Snd.good();await finish('tan-foto')}};
 
-SCN.tanri=()=>{U3.sec('tanri');const dost=()=>!!S.q['tan-dost']&&!(Q&&Q.id==='tan-dost');
+SCN.tanri=()=>{if(TAN.bin){Object.assign(TAN,{bin:0,x:TNAX,z:TNAZ,a:Math.PI/2,h:6,v:0});U3.yav.bacak.forEach(m=>m.rotation.z=0)}U3.sec('tanri');const dost=()=>!!S.q['tan-dost']&&!(Q&&Q.id==='tan-dost');
   const E=[U3.kisiEnt('tan_merdan',()=>TanDost.talk()),U3.kisiEnt('tan_cildiz',()=>TanKuzu.talk(),{r:2.6}),U3.kisiEnt('tan_lily',()=>TanFoto.talk(),{r:2.6}),
    U3.kisiEnt('tan_bakit',()=>talk('tan_bakit','Selamün aleyküm! Bu <b>kartalı</b> yavruyken buldum, yarasını sardım. Şimdi en iyi dostum.','Kırgızlar <b>Manas Destanı’nı</b> da böyle gözü gibi korur. Dünyanın en uzun destanlarındandır.'),{r:2.6}),
    {x:TNAX,z:TNAZ,r:2.3,label:'Altın’a bin',at:1,on:()=>!TAN.bin&&dost(),act:()=>atBin(1)},{x:TNAX,z:TNAZ,r:1.9,label:'Attan in',at:2,on:()=>!!TAN.bin&&!Q,act:()=>atBin(0)},

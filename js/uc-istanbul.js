@@ -340,6 +340,9 @@ U3.olc=function(ms){this.kare++;if(this.q.has('kalite')||document.hidden||UI.top
  Game.draw=function(){const uc=U3.hazir&&(!this.sc||this.sc.uc),n=performance.now(),ms=n-(once||n);once=n;if(document.body.classList.contains('uc')!==!!uc)document.body.classList.toggle('uc',!!uc);if(!uc){$('#yakin').hidden=true;return cz.call(this)}
    $('#perde').style.opacity=this.sc?this.fade:0;U3.ciz(Math.min(.05,ms/1000));U3.olc(ms)};
  Game.use=function(e){if(this.sc.uc){U3.kon=e.kk||null;if(e.kk)U3.yav.a=Math.atan2(e.x-U3.yav.x,e.z-U3.yav.z)}return us.call(this,e)};
+ /* kısa bilgi yazısı görev kartının üstüne binmez */
+ const t0=toast,yaziYeri=()=>{const q=$('#goal'),e=$('#toast');e.style.transition='opacity .25s,transform .25s';e.style.top=(q.hidden?240:Math.max(240,q.offsetTop+q.offsetHeight+16))+'px'};toast=function(m,ms){t0(m,ms);if(m)yaziYeri()};
+ const h1=hud;hud=function(){h1();if($('#toast').classList.contains('show'))yaziYeri()};
  const h0=hud;hud=function(){h0();if(!Game.started||!Game.sc||!Game.sc.uc||Q)return;const q=$('#goal'),Y=U3.yer[U3.simdi],id=siradaki();q.hidden=false;q.innerHTML=`<b>Işıklı yolu izle</b><span>${id&&U3.kisi[VEREN[id]]?CAST[VEREN[id]].name+' seni bekliyor':typeof Y.yolda==='function'?Y.yolda(id):Y.yolda}</span>`};
  const sb=Game.sceneBack;Game.sceneBack=function(){return U3.mod&&!U3.mod.dondu&&!UI.top()?()=>0:sb.call(this)}; // Esc ve sağ tık da bırakır
  const ac=Game.action;Game.action=function(a){const M=U3.mod;if(M&&!UI.top()&&this.sc&&this.sc.uc){if(M.dondu)return;if(a==='A')M.A&&M.A();else if(a==='B')M.bit(false);else if(a==='Y'&&M.yuru)U3.yawH=U3.yav.a+Math.PI;return}return ac.call(this,a)};

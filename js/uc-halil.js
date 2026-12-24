@@ -8,10 +8,10 @@ CITYQ.elhalil=HALSIRA;CITYN.elhalil='EL HALİL';
 VAR.elhalil='El Halil’e geldik. Burası <b>Hz. İbrahim’in</b> şehri. Karşımızdaki büyük yapı <b>Harem-i İbrahim</b>.';
 VAR.nebimusa='Burası <b>Nebi Musa</b>. Kudüs ile Eriha arasında, çölün ortasında.';
 Object.assign(QUESTS,{
- 'kud-kible':{t:'Kıble Mescidi ziyareti',i:'🤲',iy:()=>'🤍 Kıble Mescidi’nde bir dua',learn:['b:kible'],fact:'Kıble Mescidi, Mescid-i Aksâ’nın güneyinde, kıble tarafındadır.'},
+ 'kud-kible':{t:'Kıble Mescidi ziyareti',i:'🤲',iy:()=>'🤍 Kıble Mescidi’nde bir dua',learn:['b:kiblemescidi'],fact:'Kıble Mescidi, Mescid-i Aksâ’nın güneyinde, kıble tarafındadır.'},
  'hal-sofra':{t:'Halil sofrası',i:'🍲',learn:['b:halil'],fact:'El Halil’de kimse aç kalmasın diye yüzyıllardır her gün yemek dağıtılır.'}});
 Object.assign(FACTS,{
- 'b:kible':{q:'Kıble Mescidi nerededir?',a:'Mescid-i Aksâ’da',w:['Medine’de','İstanbul’da'],h:'Mescid-i Aksâ’nın güneyindedir.'},
+ 'b:kiblemescidi':{q:'Kıble Mescidi nerededir?',a:'Mescid-i Aksâ’da',w:['Medine’de','İstanbul’da'],h:'Mescid-i Aksâ’nın güneyindedir.'},
  'b:halil':{q:'El Halil hangi peygamberin şehridir?',a:'Hz. İbrahim',w:['Hz. Nuh','Hz. Yunus'],h:'Halil, “dost” demektir. Hz. İbrahim, Allah’ın dostudur.'}});
 Object.assign(CAST,{
  halid:{name:'İmam Halid',skin:'#d3a075',hair:'#2b1c14',hs:'cap',cap:'#ffffff',top:'#cfd8d2',pants:'#cfd8d2',skirt:1},
