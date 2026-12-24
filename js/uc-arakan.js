@@ -185,8 +185,15 @@ SCN.arakan=()=>{U3.sec('arakan');const koyde=()=>U3.yav.x>-44,kampta=()=>U3.yav.
   return U3.sahne({city:1,yon:Math.PI/2,start:[14.4,1.6],at:{gemi:[14.4,1.6]},ents:E})};
 
 /* ================= PUSULA: tanışma ve “Pusula’ya sor” ================= */
+/* 3D oyunda kedi yoktur: 2D çizimlerin yerine de pirinç bir pusula gelir */
+function pusulaCiz(c,x,y,r,t=0){c.save();c.translate(x,y);const d=(R,k)=>{c.beginPath();c.arc(0,0,R,0,TAU);c.fillStyle=k;c.fill()};c.beginPath();c.arc(0,-r*1.13,r*.15,0,TAU);c.lineWidth=r*.09;c.strokeStyle='#b98226';c.stroke();d(r,'#b98226');d(r*.95,'#f0b94a');d(r*.8,'#fff8e6');
+  c.fillStyle='#2b3a42';for(let i=0;i<16;i++){c.save();c.rotate(i*TAU/16);c.fillRect(-r*.015,-r*.77,r*.03,i%4?r*.07:r*.02);c.restore()}c.font=`bold ${r*.24}px "Trebuchet MS",sans-serif`;c.textAlign='center';c.textBaseline='middle';[['K',0,-1],['D',1,0],['G',0,1],['B',-1,0]].forEach(([h,a,b])=>c.fillText(h,a*r*.62,b*r*.62));
+  c.rotate(.5+Math.sin(t*1.6)*.12);for(const [k,b] of [['#d8443a',-1],['#4d7a94',1]]){c.fillStyle=k;c.beginPath();c.moveTo(0,b*r*.56);c.lineTo(r*.14,0);c.lineTo(-r*.14,0);c.fill()}d(r*.09,'#b98226');c.restore()}
+cat=function(c,x,y,s,o={}){if('moving'in o||s===.6)return;pusulaCiz(c,x,y-46*s,40*s,o.t||0)}; // yürüyen ve güvertedeki kedi hiç çizilmez
+{const p=Art.portrait;Art.portrait=function(c,who){if(!CAST[who].cat)return p.call(this,c,who);c.save();c.beginPath();c.arc(220,220,215,0,TAU);c.fillStyle='#bfe0dc';c.fill();c.restore();pusulaCiz(c,220,238,150)}}
+{const s0=sahne;sahne=function(o){const r=s0(o),b=o.bas;if(b)o.bas=(h,y)=>b.call(o,h,typeof y==='string'?y.replace(' Miyav!',''):y);return r}}
 const PusSor={tm:0,
-  async tanis(){S.pus3=1;Save.write();await talk('pusula','Miyav! Ben <b>Pusula</b>, senin yol arkadaşınım. Boynumdaki pusula hep <b>yolu</b> gösterir.',`Ne yapacağını unutursan ${g('X')} ile <b>bana sor</b>!`)},
-  async sor(){Snd.tone(520,0,.16,.06,'triangle',860);Snd.tone(860,.17,.2,.05,'triangle',560);U3.pus.sev=1.4;const e=$('#goal'),yz=Q?String(Q.obj||'').replace(/<span[^>]*>.*?<\/span>(<br>)?/g,'').trim():'';await say('pusula',yz?`Miyav! Şimdi işimiz şu: ${yz}${/[.!?]$/.test(yz.replace(/<[^>]+>/g,''))?'':'.'}`:`Miyav! ${(e&&!e.hidden&&e.querySelector('span')||{textContent:'Haydi, gezelim'}).textContent}. Yerdeki <b>ışıklı yolu</b> izle!`)}};
+  async tanis(){S.pus3=1;Save.write();await talk('pusula','Merhaba! Ben <b>Pusula</b>. Sana hep <b>yolu</b> gösteririm.',`Ne yapacağını unutursan ${g('X')} ile <b>bana sor</b>!`)},
+  async sor(){Snd.tone(520,0,.16,.06,'triangle',860);Snd.tone(860,.17,.2,.05,'triangle',560);U3.pus.sev=1.4;const e=$('#goal'),yz=Q?String(Q.obj||'').replace(/<span[^>]*>.*?<\/span>(<br>)?/g,'').trim():'';await say('pusula',yz?`Şimdi işimiz şu: ${yz}${/[.!?]$/.test(yz.replace(/<[^>]+>/g,''))?'':'.'}`:`${(e&&!e.hidden&&e.querySelector('span')||{textContent:'Haydi, gezelim'}).textContent}. Yerdeki <b>ışıklı yolu</b> izle!`)}};
 {const s0=U3.sahne;U3.sahne=o=>{const s=s0(o);if(!s.city&&!o.city)return s;const a=s.action,h=s.hints;if(h&&!/Pusula/.test(h))s.hints=h.replace(/(<span>[^<]*(?:<[^>]+>[^<]*<\/[^>]+>)?[^<]*Menü<\/span>)$/,`<span>${g('X')} Pusula</span>$1`);s.action=function(k){if(k==='X'&&!U3.mod&&!UI.top()){PusSor.sor();return true}return a?a.call(this,k):undefined};return s};
  const g0=U3.guncelle;U3.guncelle=function(dt){g0.call(this,dt);if(S.pus3||UI.top()||this.mod||Q||!Game.sc||!Game.sc.city||!Game.started){PusSor.tm=0;return}PusSor.tm+=dt;if(PusSor.tm>1.6)PusSor.tanis()}}

@@ -123,7 +123,8 @@ U3.kur=function(){
   // kişiler
   const koy=(...a)=>this.koy(...a);
   koy('deniz',-8.5,-11.4,.2);koy('ela',12,-5.8,-.3);koy('zeynep',-21.8,-8.8,.5);koy('hasan',-31.6,-14.4,.2);koy('nine',6.6,-22.6,.1);koy('selin',-5.6,-68.2,-.1);koy('emily',14,-13.6,.1);
-  this.yav=koy('yavuz',-12,-2.6,Math.PI);this.pus=koy('pusula',-13,-2,Math.PI);this.yav.kol[1].add(this.poset);this.poset.position.set(0,-.46,.02);this.yav.gov.add(this.sepet);this.sepet.position.set(0,.86,.42);this.simit.forEach(m=>{this.yav.gov.add(m);m.position.set(0,.95,.45)});
+  this.yav=koy('yavuz',-12,-2.6,Math.PI);this.pus=koy('pusula',-13,-2,Math.PI);Object.defineProperty(this.pus.kok,'visible',{get:()=>false,set(){}}); // yol arkadaşı görünmez: Pusula artık yalnız konuşma penceresindeki pusuladır
+  this.yav.kol[1].add(this.poset);this.poset.position.set(0,-.46,.02);this.yav.gov.add(this.sepet);this.sepet.position.set(0,.86,.42);this.simit.forEach(m=>{this.yav.gov.add(m);m.position.set(0,.95,.45)});
   // gezinenler
   this.yolcu=[['k1',-30,-37,1],['k2',22,-39.6,-1],['k3',30,-22.6,-1]].map(([w,x,z,d])=>{const k=koy(w,x,z,0);k.d=d;k.x0=x>0?x-14:x-6;k.x1=x>0?x+8:x+16;return k});
   for(const id of ['deniz','ela','zeynep','hasan','selin','emily'])this.engel.push({x:this.kisi[id].x,z:this.kisi[id].z,r:.55});
@@ -342,7 +343,7 @@ U3.olc=function(ms){this.kare++;if(this.q.has('kalite')||document.hidden||UI.top
  const h0=hud;hud=function(){h0();if(!Game.started||!Game.sc||!Game.sc.uc||Q)return;const q=$('#goal'),Y=U3.yer[U3.simdi],id=siradaki();q.hidden=false;q.innerHTML=`<b>Işıklı yolu izle</b><span>${id&&U3.kisi[VEREN[id]]?CAST[VEREN[id]].name+' seni bekliyor':typeof Y.yolda==='function'?Y.yolda(id):Y.yolda}</span>`};
  const sb=Game.sceneBack;Game.sceneBack=function(){return U3.mod&&!U3.mod.dondu&&!UI.top()?()=>0:sb.call(this)}; // Esc ve sağ tık da bırakır
  const ac=Game.action;Game.action=function(a){const M=U3.mod;if(M&&!UI.top()&&this.sc&&this.sc.uc){if(M.dondu)return;if(a==='A')M.A&&M.A();else if(a==='B')M.bit(false);else if(a==='Y'&&M.yuru)U3.yawH=U3.yav.a+Math.PI;return}return ac.call(this,a)};
- const p0=portrait,bel={};portrait=function(who){if(!U3.hazir||!Game.sc||!Game.sc.uc)return p0(who);const c=document.createElement('canvas');c.width=c.height=440;c.className='por';const x=c.getContext('2d');
+ const p0=portrait,bel={};portrait=function(who){if(!U3.hazir||!Game.sc||!Game.sc.uc||CAST[who].cat)return p0(who);const c=document.createElement('canvas');c.width=c.height=440;c.className='por';const x=c.getContext('2d');
    if(!bel[who]){const k=kisiYap(who),s=new T3.Scene(),cm=new T3.PerspectiveCamera(30,1,.1,20),R=U3.r,ked=k.kedi;s.background=new T3.Color(ked?'#bfe0dc':'#f7dca6');s.add(new T3.HemisphereLight('#ffffff','#e0b083',2),k.kok);const l=new T3.DirectionalLight('#fff2d8',2.2);l.position.set(2,3,4);s.add(l);k.kok.rotation.y=.28;const by=ked?.5:(CAST[who].kid?1.16:1.36);cm.position.set(0,by+.1,ked?2.1:2.35);cm.lookAt(0,by-.03,0);const w=R.domElement.width,h=R.domElement.height,b=Math.min(440,h);R.setViewport(0,0,b,b);R.setScissor(0,0,b,b);R.setScissorTest(true);R.render(s,cm);const o=document.createElement('canvas');o.width=o.height=440;o.getContext('2d').drawImage(R.domElement,0,h-b,b,b,0,0,440,440);if(R.getContext().isContextLost())return p0(who);bel[who]=o;k.kok.traverse(m=>{if(m.geometry)m.geometry.dispose()});golgeler.splice(0,golgeler.length,...golgeler.filter(m=>{let q=m;while(q.parent)q=q.parent;return q!==s}));R.setScissorTest(false);R.setViewport(0,0,w,h)}
    x.save();x.beginPath();x.arc(220,220,215,0,TAU);x.clip();x.drawImage(bel[who],0,0);x.restore();return c};
 }
