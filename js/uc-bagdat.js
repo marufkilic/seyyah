@@ -2,7 +2,7 @@
 /* 3D Bağdat: Dicle'nin doğu kıyısı, Kitapçılar Çarşısı ve Müstansıriye Medresesi'nin avlusu. Yalnız 3D oyunda vardır.
    Irmak kuzeybatıdan güneydoğuya akar: burada +x güneydoğu (akış yönü), -z kuzeydoğudur; ırmak +z yanındadır. */
 const BAGSIRA=['bag-kitap','bag-kufa'],DURAKB=[-36,5.2];
-Object.assign(VEREN,{'bag-kitap':'meryem','bag-kufa':'kasim'});
+Object.assign(VEREN,{'bag-kitap':'bag_meryem','bag-kufa':'kasim'});
 CITYQ.bagdat=BAGSIRA;CITYN.bagdat='BAĞDAT';
 if(U3.q.get('eski')!=='1')PORTS.bagdat={n:'Bağdat',u:'Irak',p:[44.4,33.3],hi:'IQ',ok:1,hava:1,y:'Dicle Irmağı’nın kıyısında. Uçakla gideriz.'};
 VAR.bagdat='Bağdat’a geldik! Dicle Irmağı ne kadar geniş. Burası <b>kitapların</b> şehri!';
@@ -15,7 +15,7 @@ Object.assign(FACTS,{
  'b:sifir':{q:'El-Harizmî neyi anlatan kitaplar yazdı?',a:'Sayıları',w:['Yemekleri','Gemileri'],h:'“Algoritma” sözü el-Harizmî’nin adından gelir.'},
  'b:dicle':{q:'Bağdat’ın içinden hangi ırmak geçer?',a:'Dicle',w:['Thames','Nil'],h:'Dicle, Türkiye’de doğar ve Irak’a akar.'}});
 Object.assign(CAST,{
- meryem:{name:'Meryem Hanım',skin:'#e8bd92',hair:'#2f7f7a',hs:'scarf',top:'#2f7f7a',pants:'#1f5a57',skirt:1,glasses:1},
+ bag_meryem:{name:'Meryem Hanım',skin:'#e8bd92',hair:'#2f7f7a',hs:'scarf',top:'#2f7f7a',pants:'#1f5a57',skirt:1,glasses:1},
  kasim:{name:'Kasım Dayı',skin:'#c68f62',hair:'#efe9dc',hs:'cap',cap:'#efe9dc',top:'#e6dcc2',vest:'#6d4a2c',pants:'#cbbd98',mous:1},
  b1:{name:'Zehra Nine',skin:'#dcaa7e',hair:'#7a4a86',hs:'scarf',top:'#7a4a86',pants:'#573462',skirt:1,glasses:1},
  b2:{name:'Ali Dede',skin:'#c08a5e',hair:'#fff',hs:'cap',cap:'#fff',top:'#d8cba6',pants:'#b9a97e',skirt:1,mous:1},
@@ -125,7 +125,7 @@ kur(sc){const y=new Yigin(),u=new Yigin(),T=new Dokulu(),S3=new Dokulu(),E=new D
   this.kitB=RAF.map(r=>{const m=ucanKitap(r[2]);m.visible=false;sc.add(m);return m});
   if(!this.elKB){this.elKB=RAF.map(r=>{const m=ucanKitap(r[2]);m.kn[0].rotation.z=-.25;m.kn[1].rotation.z=.25;m.rotation.x=.45;m.position.set(0,.98,.46);m.visible=false;this.yav.gov.add(m);return m})}
   this.kufa=kufaYap();sc.add(this.kufa);{const v=new Yigin();v.sil(.045,.045,2.5,P.woodL,0,-1.2,0,{k:8});v.kutu(.34,.62,.06,P.woodL,0,-1.6,0);this.kurekB=v.ag(1);sc.add(this.kurekB)}
-  const K=(id,x,z,a)=>{this.koy(id,x,z,a);this.engel.push({x,z,r:.5})};K('meryem',12.6,3.6,-.2);K('kasim',26.4,11.6,-.9);for(const q of ISK)this.koy(q.k,q.x+.4,q.z+(q.k==='b3'?.5:.7),Math.PI);
+  const K=(id,x,z,a)=>{this.koy(id,x,z,a);this.engel.push({x,z,r:.5})};K('bag_meryem',12.6,3.6,-.2);K('kasim',26.4,11.6,-.9);for(const q of ISK)this.koy(q.k,q.x+.4,q.z+(q.k==='b3'?.5:.7),Math.PI);
   this.bagli=Array.from({length:16},(_,i)=>i%3?{d:i%2?1:-1,x:-38+R()*76,z:[8.6,9.8,5.8][i%3]+R()*.6,v:.8+R()*.5,k:0}:{d:i%2?1:-1,z:-38+R()*36,x:-20.9+(i%2?1.7:-1.7),v:.7+R()*.4,k:0,s:1});this.yer.bagdat.kal=new Kalabalik(sc,16,BAGHALK)},
 adim(dt,t,can){if(Q&&Q.id==='bag-kitap'&&can)Kitap3.tik(dt,t)},
 oynat(dt,t){const K=this.kisi,y=this.yav,c=this.pus,M=this.mod,H=this.yer.bagdat.kal,su=M&&M.kayik;
@@ -146,17 +146,17 @@ hedef(){const K=this.kisi,y=this.yav;if(Q&&!BAGSIRA.includes(Q.id))return{x:DURA
 {const s=U3.sec;U3.sec=function(id){s.call(this,id);if(this.elKB)this.elKB.forEach(m=>m.visible=false)}}
 
 /* ---- Uçan kitaplar: yakala, sorusunu oku, doğru rafa koy ---- */
-const Kitap3={async talk(){const id='bag-kitap';if(Q&&Q.id===id)return say('meryem',Q.data.s?'Kitapları <b>medresenin avlusundaki</b> raflara koyalım.':'Kitaplar kanat çırpıyor! Üstlerine koş, yakala.');
-    if(!S.q[id])await talk('meryem','Çok eskiden Bağdat’ta <b>Beytü’l-Hikme</b> vardı, yani <b>Bilgelik Evi</b>. İçi kitap doluydu!','Rüzgâr benim kitaplarımı da uçurdu. Yakalamama yardım eder misin?');else await say('meryem','Rüzgâr kitapları yine uçurdu! Yakalayalım mı?');
-    if(await begin(id,'meryem','Uçan kitapları yakala: <b>0 / 5</b>',{k:KYER.map((q,i)=>({x:q[0],z:q[1],kac:i%2?1:0,vx:0,vz:0,h:0,al:0}))}))toast('Kitapların üstüne koş!')},
+const Kitap3={async talk(){const id='bag-kitap';if(Q&&Q.id===id)return say('bag_meryem',Q.data.s?'Kitapları <b>medresenin avlusundaki</b> raflara koyalım.':'Kitaplar kanat çırpıyor! Üstlerine koş, yakala.');
+    if(!S.q[id])await talk('bag_meryem','Çok eskiden Bağdat’ta <b>Beytü’l-Hikme</b> vardı, yani <b>Bilgelik Evi</b>. İçi kitap doluydu!','Rüzgâr benim kitaplarımı da uçurdu. Yakalamama yardım eder misin?');else await say('bag_meryem','Rüzgâr kitapları yine uçurdu! Yakalayalım mı?');
+    if(await begin(id,'bag_meryem','Uçan kitapları yakala: <b>0 / 5</b>',{k:KYER.map((q,i)=>({x:q[0],z:q[1],kac:i%2?1:0,vx:0,vz:0,h:0,al:0}))}))toast('Kitapların üstüne koş!')},
   tik(dt){const D=Q.data,y=U3.yav;if(D.s)return;for(const c of D.k){if(c.al)continue;const dx=c.x-y.x,dz=c.z-y.z,d=Math.hypot(dx,dz);
       if(d<1.05&&c.h<.9){c.al=1;Snd.pick();const n=D.k.filter(q=>q.al).length;if(n<5)objective(`Uçan kitapları yakala: <b>${n} / 5</b>`);else{Snd.good();D.s=shuffle([0,1,2,3,4]);D.n=0;this.yaz();toast('Beş kitap da elinde! Şimdi <b>avludaki raflara</b>.',4200)}return}
       if(d<3&&c.kac>0&&c.h<=0){c.kac--;const a=Math.atan2(dz,dx)+(Math.random()-.5)*1.2;c.vx=Math.cos(a)*4.4;c.vz=Math.sin(a)*4.4;c.vy=3.6;Snd.tone(520,0,.16,.04,'triangle',820)}
       if(c.vy!==undefined){c.h+=c.vy*dt;c.vy-=7*dt;const nx=c.x+c.vx*dt,nz=c.z+c.vz*dt;if(U3.serbest(nx,c.z))c.x=nx;else c.vx*=-1;if(U3.serbest(c.x,nz))c.z=nz;else c.vz*=-1;if(c.h<=0){c.h=0;c.vy=undefined}}}},
   yaz(){const D=Q.data;D.t0=Game.t;D.yan=0;objective(`${kac(D.n,5)}<br><b>“${RAF[D.s[D.n]][6]}”</b><br>Bu kitap hangi rafa?`)},
   async raf(i){const D=Q&&Q.id==='bag-kitap'&&Q.data;if(!D||!D.s)return say('pusula',`Bu raf <b>${RAF[i][0]}</b> rafı. ${RAF[i][7]}`);const r=RAF[D.s[D.n]];
-    if(D.s[D.n]!==i){Q.miss++;D.yan=1;Snd.hint();return say('meryem',`Burası <b>${RAF[i][0]}</b> rafı. Kitap ise şunu soruyor: “${r[6]}”`)}
-    Snd.good();D.n++;if(D.n<5){this.yaz();toast(r[7],4600);return}await say('meryem',`${r[7]} Bütün kitaplar yerinde. <b>Şükran!</b> Teşekkür ederim!`);await finish('bag-kitap')}};
+    if(D.s[D.n]!==i){Q.miss++;D.yan=1;Snd.hint();return say('bag_meryem',`Burası <b>${RAF[i][0]}</b> rafı. Kitap ise şunu soruyor: “${r[6]}”`)}
+    Snd.good();D.n++;if(D.n<5){this.yaz();toast(r[7],4600);return}await say('bag_meryem',`${r[7]} Bütün kitaplar yerinde. <b>Şükran!</b> Teşekkür ederim!`);await finish('bag-kitap')}};
 
 /* ---- Kufa ile Dicle: dört komşuya hurma götür ---- */
 const Kufa3={async talk(){const id='bag-kufa';if(!S.q[id])await talk('kasim','Bu yuvarlak kayığın adı <b>kufa</b>. Sepet gibi örülür, suda döne döne gider!','Komşularımıza <b>hurma ikram</b> edeceğiz. Dümene geçer misin?');else await say('kasim','Komşulara yine hurma götürelim mi?');if(!await begin(id,'kasim','Komşulara hurma götür'))return;if(await this.oyna())await finish(id);else await sonra('kasim')},
@@ -175,7 +175,7 @@ const Kufa3={async talk(){const id='bag-kufa';if(!S.q[id])await talk('kasim','Bu
         const e=ISK.findIndex(i=>Math.hypot(i.hx-y.x,i.hz-y.z)<2.7);if(e===L[n])this.var();else if(e>=0&&uy!==e){uy=e;Snd.hint();toast(`Bu bayrak <b>${ISK[e].ad}</b>. Biz <b>${q().ad}</b> bayrağı arıyoruz.`,2800)}},
       kapat(){[y.x,y.z,y.a,U3.yaw]=g0;U3.pus.x=y.x-1;U3.pus.z=y.z-.6;U3.kp=null;U3.son=null;U3.izT=0;U3.kon=null;Game.path=null;Game.fade=1}})}};
 
-SCN.bagdat=()=>{U3.sec('bagdat');const E=[U3.kisiEnt('meryem',()=>Kitap3.talk()),U3.kisiEnt('kasim',()=>Kufa3.talk())];
+SCN.bagdat=()=>{U3.sec('bagdat');const E=[U3.kisiEnt('bag_meryem',()=>Kitap3.talk()),U3.kisiEnt('kasim',()=>Kufa3.talk())];
   RAF.forEach((r,i)=>{const N=yk(r[3],r[4],r[5])(0,1.1);E.push({x:N[0],z:N[1],r:2,raf:i,label:()=>Q&&Q.id==='bag-kitap'&&Q.data.s?`${r[0]} rafına koy`:`${r[0]} rafına bak`,act:()=>Kitap3.raf(i)})});
   E.push({x:9.6,z:-9.4,r:1.7,label:'Sayılara bak',act:()=>say('pusula','<b>El-Harizmî</b> Bağdat’ta sayıları ve <b>sıfırı</b> anlattı. “Algoritma” sözü onun adından gelir!')},{x:18,z:2.4,r:2.1,label:'Medreseye bak',act:()=>say('pusula','Müstansıriye Medresesi <b>800 yaşında</b>! Kocaman bir kütüphanesi vardı.')},{x:-21,z:-40,r:2.4,label:'Çarşıya bak',act:()=>say('pusula','Bağdatlılar cuma günleri buraya <b>kitap</b> bakmaya gelir.')},{x:-6.6,z:3.2,r:1.5,label:'Çaya bak',act:()=>say('pusula','Irak’ta çay, bizimki gibi <b>ince belli</b> küçük bardakta içilir.')},{x:-20,z:12.4,r:2,label:'Dicle’ye bak',act:()=>say('pusula','Bu ırmak <b>Dicle</b>! Türkiye’de doğar, buraya kadar akar.')},
    {x:DURAKB[0],z:DURAKB[1],r:2.4,label:'Yolculuğa çık',oto:1,act:otobusSor(['Uçakla Kudüs’e',()=>ucakla('kudus','bagdat')],['Uçakla Şam’a',()=>ucakla('sam','bagdat')],['Uçakla İstanbul’a',()=>ucakla('istanbul','bagdat')],['Uçakla Semerkant’a',()=>ucakla('semerkant','bagdat')],['Uçakla Medine’ye',()=>ucakla('medine','bagdat')])});

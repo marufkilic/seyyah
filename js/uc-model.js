@@ -19,10 +19,11 @@ class Yigin{
     return this}
   kutu(w,h,d,renk,x,y,z,o){return this.ekle(new T3.BoxGeometry(w,h,d),renk,x,y+h/2,z,o)}
   sil(r1,r2,h,renk,x,y,z,o={}){return this.ekle(new T3.CylinderGeometry(r1,r2,h,o.k||14,1,!!o.acik,o.a0||0,o.a1||Math.PI*2),renk,x,y+h/2,z,o)}
-  top(r,renk,x,y,z,o={}){return this.ekle(new T3.SphereGeometry(r,o.k||16,o.k2||12,o.f0||0,o.f1||Math.PI*2,o.t0||0,o.t1||Math.PI),renk,x,y,z,o)}
+  top(r,renk,x,y,z,o={}){return this.ekle(new T3.SphereGeometry(r,o.k||(r<.03?8:r<.1?12:16),o.k2||(r<.03?6:r<.1?8:12),o.f0||0,o.f1||Math.PI*2,o.t0||0,o.t1||Math.PI),renk,x,y,z,o)}
   hal(r,t,renk,x,y,z,o={}){return this.ekle(new T3.TorusGeometry(r,t,8,o.k||18,o.a||Math.PI*2),renk,x,y,z,o)}
   kap(r,h,renk,x,y,z,o){return this.ekle(new T3.CapsuleGeometry(r,h,4,10),renk,x,y,z,o)}
-  geo(){const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new T3.Float32BufferAttribute(this.n,3));g.setAttribute('color',new T3.Float32BufferAttribute(this.c,3));return g}
+  geo(){const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(this.p,3));const N=this.n.length/3,n=new Int8Array(N*4),c=new Uint16Array(N*4);for(let i=0;i<N;i++){for(let k=0;k<3;k++){n[i*4+k]=Math.round(this.n[i*3+k]*127);c[i*4+k]=Math.round(Math.min(1,this.c[i*3+k])*65535)}c[i*4+3]=65535}
+    g.setAttribute('normal',new T3.BufferAttribute(n,4,true));g.setAttribute('color',new T3.BufferAttribute(c,4,true));return g} // 36 yerine 24 bayt: televizyon belleği
   ag(golge=3,mat=MAT){const m=new T3.Mesh(this.geo(),mat);m.castShadow=!!(golge&1);m.receiveShadow=!!(golge&2);return m}
 }
 const MAT=new T3.MeshLambertMaterial({vertexColors:true}),MATC=new T3.MeshLambertMaterial({vertexColors:true,side:T3.DoubleSide});
@@ -71,7 +72,7 @@ function kisiYap(who){
   ps.boy=(1.42+.5)*s;golgeEkle(kok,.36);return ps}
 const golgeler=[];
 const golgeMat=new T3.MeshBasicMaterial({color:'#14232d',transparent:true,opacity:.26,depthWrite:false});
-function golgeEkle(k,r){const m=new T3.Mesh(new T3.CircleGeometry(r,18),golgeMat);m.rotation.x=-Math.PI/2;m.position.y=.03;m.visible=false;k.add(m);golgeler.push(m)}
+function golgeEkle(k,r){const m=new T3.Mesh(new T3.CircleGeometry(r,18),golgeMat);m.rotation.x=-Math.PI/2;m.position.y=.03;m.visible=U3.sev>=3;k.add(m);golgeler.push(m)}
 /* yürüme, nefes, el sallama */
 function oynat(k,t,yuru,faz,o={}){
   const s=Math.sin(faz)*yuru;

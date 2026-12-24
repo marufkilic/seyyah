@@ -73,7 +73,7 @@ hedef(){const K=this.kisi,y=this.yav;if(Q&&Q.id==='med-emin'&&Q.data.k){const d=
   if(Q&&!MEDSIRA.includes(Q.id))return{x:DURAK3[0],z:DURAK3[1],hale:1};const id=Q?Q.id:medSira();if(!id)return{x:DURAK3[0],z:DURAK3[1],hale:1};const k=K[VEREN[id]];return{x:k.x,z:k.z,k,un:1}}};
 SCN.medine=()=>{U3.sec('medine');const E=[],k=(id,act,o)=>E.push(U3.kisiEnt(id,act,o)),yk=()=>!!(Q&&Q.id==='med-emin');
   k('osman',()=>Ravza.talk());k('salim',()=>Deve.talk());k('hamza',()=>yk()?say('hamza',Q.data.al?'Keseyi gösterme, “Nasıl bir şeydi?” diye sor.':'Hurma ağaçlarının oraya bir bak.'):Kese.talk0());
-  for(const w of ['m1','m2','m3'])k(w,async()=>{await Kese.sor(w);if(yk()&&Q.data.al)(Q.data.so=Q.data.so||[]).push(w)});
+  for(const w of ['m1','m2','m3'])k(w,async()=>{await Kese.sor(w);if(yk()&&Q.data.al&&w!==Q.data.k[0])(Q.data.so=Q.data.so||[]).push(w)});
   E.push({x:-35.8,z:-20,r:2,label:'Mescide gir',kapi:1,act:()=>Ravza.talk()},{x:12.6,z:26,r:2.2,label:'Deveye bin',deve:1,act:()=>Deve.talk()},{x:KESE3[0],z:KESE3[1],r:1.7,label:'Buna bak',kese:1,on:()=>yk()&&!Q.data.al,act:()=>Kese.al()},
    {x:15.5,z:-10.8,r:2,label:'Kubbeye bak',act:()=>say('pusula','İşte <b>Yeşil Kubbe</b>! Altında Peygamberimizin (s.a.s.) kabri var. Buradan geçerken salavat getiririz.')},
    {x:ZEMM[0],z:ZEMM[1]+1.5,r:1.6,label:'Zemzem iç',act:()=>zemzemIc('Bu su ta <b>Mekke’den</b> gelir.')},
@@ -136,7 +136,7 @@ U3.icDis=function(ic){this.pus.kok.visible=!ic;this.gok.visible=this.bulut.visib
 
 {const eski={R:Ravza.oyna,D:Deve.oyna},uc=()=>U3.hazir&&Game.sc&&Game.sc.uc;
 /* başka bir yerde geçen bölüm: oraya geç, oyna, aynı yere dön */
-const yerde=async(yer,kur,m)=>{const y=U3.yav,g3=[y.x,y.z,y.a,U3.yaw],d=U3.simdi;U3.sec(yer);U3.kp=null;kur();Game.fade=1;const ok=await U3.bolum(m);U3.sec(d);U3.icDis(false);[y.x,y.z,y.a,U3.yaw]=g3;U3.pus.x=y.x+1;U3.pus.z=y.z+.6;U3.kp=null;U3.son=null;U3.izT=0;y.kok.rotation.x=0;Game.fade=1;hud();return ok};
+const yerde=async(yer,kur,m)=>{const y=U3.yav,g3=[y.x,y.z,y.a,U3.yaw],d=U3.simdi;await U3.yukle(yer);U3.sec(yer);U3.kp=null;kur();Game.fade=1;const ok=await U3.bolum(m);U3.sec(d);U3.icDis(false);[y.x,y.z,y.a,U3.yaw]=g3;U3.pus.x=y.x+1;U3.pus.z=y.z+.6;U3.kp=null;U3.son=null;U3.izT=0;y.kok.rotation.x=0;y.bacak.forEach(b=>b.rotation.y=0);Game.fade=1;hud();return ok};
 U3.yerde=yerde;
 
 /* ---- Ravza: ev ile minber arasını gösteren kısa film, beş sütunda salavat, cennet bahçesinde Allah'a dua, altın şebekenin önünde üç selam ---- */

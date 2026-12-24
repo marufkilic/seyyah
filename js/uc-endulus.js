@@ -111,7 +111,7 @@ const Kemer3={async talk(){const id='end-kemer';if(!S.q[id])await talk('e_usta',
       init(){y.x=KEMX+3.6;y.z=KEMZ+1.6;y.a=-2.4;U3.pus.x=KEMX+4.4;U3.pus.z=KEMZ+2.4;this.yaz()},kapat(){[y.x,y.z,y.a]=es;U3.kp=null},
       yaz(){bas3(`${kac(K.n%7,7)}<br>${K.n>6?'Üst kemer: ':''}Sıradaki taş hangisi?`)},
       tikla(p){const v=q=>{const w=q.position.clone().project(U3.cam);return Math.hypot((w.x+1)*960-p.x,(1-w.y)*540-p.y)},d=U3.yer.endulus&&U3.sec2.map(v);K.s=d[0]<d[1]?0:1;this.A()},
-      A(){if(bek>0||K.n>13)return;if(K.s!==dogru()){Snd.hint();toast(`Son taş <b>${dogru()?'kırmızıydı':'beyazdı'}</b>. Renkler sırayla gider.`,2200);return}K.x=K.s?1.05:-1.05;K.n++;K.u=0;bek=.42;Snd.tone(210+K.n*22,0,.14,.09,'triangle',150);if(K.n===7){Snd.good();toast('Alt kemer bitti! Şimdi <b>üst kemer</b>.',2200)}if(K.n===14){Snd.good();bas3(kac(7,7)+'<br>Kemer <b>tamam</b>!');setTimeout(()=>{if(U3.mod===this)this.bit(true)},1500)}else this.yaz()},
+      A(){if(bek>0||K.n>13)return;if(K.s!==dogru()){Snd.hint();toast(K.n%7?`Son taş <b>${dogru()?'kırmızıydı':'beyazdı'}</b>. Renkler sırayla gider.`:`Kemer <b>${dogru()?'beyaz':'kırmızı'}</b> taşla başlar.`,2200);return}K.x=K.s?1.05:-1.05;K.n++;K.u=0;bek=.42;Snd.tone(210+K.n*22,0,.14,.09,'triangle',150);if(K.n===7){Snd.good();toast('Alt kemer bitti! Şimdi <b>üst kemer</b>.',2200)}if(K.n===14){Snd.good();bas3(kac(7,7)+'<br>Kemer <b>tamam</b>!');setTimeout(()=>{if(U3.mod===this)this.bit(true)},1500)}else this.yaz()},
       tik(dt){K.u+=dt;bek-=dt;const a=Input.x>.4?1:Input.x<-.4?-1:0;if(a&&a!==tut){const s=a>0?1:0;if(s!==K.s){K.s=s;Snd.move()}}tut=a}})}};
 
 /* ---- İbn Firnas: kanatla süzül, sonra kuyruğu ekle ---- */
@@ -134,7 +134,7 @@ const AVLU=[0,-7],TB=[-9,15.4],TK=1.6;
 /* su kanalı: tür 0 düz, 1 dirsek; yönler 0 doğu, 1 güney, 2 batı, 3 kuzey */
 const ELKAN=[[0,1],[1,1],[0,3],[1,2],[1,0],[0,1],[0,0],[1,0],[1,1],[1,1],[1,3],[1,0]];
 const EYAZI='وَلَا غَالِبَ إِلَّا ٱللّٰه',ENOK=[[-10.6,-3.2],[12.2,-5.6],[0,-12.4]];
-U3.yer.elhamra={sinir:[-20,-18,40,43],alan:[[-18,16,5.4,23],[-2,2,-1.6,6],[-12.6,12.6,-13.6,-.4]],sira:()=>ELHSIRA.some(k=>!S.q[k])?enAz(ELHSIRA):ELHSIRA[0],yolda:'Elhamra’yı gez',sis:'#f6dfc0',hava:{gok:['#fdd9a4','#c4dbe6','#5a9fd2'],yarim:['#fff3e6','#dca878',1.7],gunes:['#ffe6b8',2.5],bulut:1},
+U3.yer.elhamra={sinir:[-20,-18,40,43],alan:[[-18,16,5.4,23],[-2,2,-1.6,6],[-12.6,12.6,-13.6,-.4]],sira:()=>ELHSIRA.some(k=>!S.q[k])?enAz(ELHSIRA):null,yolda:'Kurtuba’ya dönmek için otobüse bin',sis:'#f6dfc0',hava:{gok:['#fdd9a4','#c4dbe6','#5a9fd2'],yarim:['#fff3e6','#dca878',1.7],gunes:['#ffe6b8',2.5],bulut:1},
 kur(sc){const y=new Yigin(),u=new Yigin(),R=seeded(77),[AX,AZ]=AVLU;
   this.zemin(-240,240,-240,240,new T3.MeshLambertMaterial({color:'#a9ab6c'}),-.1);this.zemin(-19,17,4.6,24.4,tasYer('#b89a72',['#e2c79a','#d8bb8c','#e9d2aa'],[8,5],4),-.01);this.zemin(-14.6,14.6,-15.4,.8,tasYer('#c9bfa9',['#f3ecdc','#ece3cf','#f8f3e6'],[8,5],6),0);this.zemin(-2.4,2.4,0,5,tasYer('#c9bfa9',['#f3ecdc','#ece3cf'],[1,1],6),.004);
   // dış duvar ve kuleler
@@ -178,7 +178,7 @@ oynat(dt,t){const M=this.mod,k=M&&M.su3,bit=!!S.q['end-su'],ak=k?k.ak:bit,H=this
   this.kan.forEach((o,i)=>{const r=k?k.r[i]:bit?COZUM[i]:ELKAN[i][1],h=-r*Math.PI/2;o.rotation.y=k?o.rotation.y+(h-o.rotation.y)*(1-Math.pow(.0001,dt)):h;o.su.visible=k?k.isl.includes(i):bit&&COZYOL.includes(i)});this.imlec.visible=!!k&&!k.ak;if(k)this.imlec.position.set(TB[0]+(k.c%4-1.5)*TK,Math.sin(t*5)*.03,TB[1]+((k.c>>2)-1)*TK);
   [[7.4,-9.4,-.8],[-7.6,-9.8,.9],[8.6,-3.8,-2]].forEach((q,i)=>H.koy(i,q[0],q[1],q[2]));for(let i=3;i<6;i++){const L=30,yon=i%2?1:-1,q=((t*.9+i*9)%L+L)%L;H.koy(i,yon>0?-14+q:16-q,yon>0?12.4:20,yon*Math.PI/2)}if(k)for(let i=3;i<6;i++)H.koy(i,-300,0,0);H.bitir();
   if(ak&&!M&&t>(this.susT||0)){this.susT=t+3;const d=Math.hypot(this.yav.x,this.yav.z+7);if(d<12)ugultu(900,1400,3.4,.025*(1-d/12))}},
-hedef(){const K=this.kisi;if(Q&&!ELHSIRA.includes(Q.id))return{x:DURAKEL[0],z:DURAKEL[1],hale:1};const k=K[VEREN[Q?Q.id:U3.yer.elhamra.sira()]];return{x:k.x,z:k.z,k,un:1}}};
+hedef(){const K=this.kisi;if(Q?!ELHSIRA.includes(Q.id):!U3.yer.elhamra.sira())return{x:DURAKEL[0],z:DURAKEL[1],hale:1};const k=K[VEREN[Q?Q.id:U3.yer.elhamra.sira()]];return{x:k.x,z:k.z,k,un:1}}};
 /* su nereye kadar gider: [ıslak kareler, bitti mi] */
 const suAk=r=>{let x=0,z=1,from=2;const isl=[];for(let n=0;n<14;n++){if(x<0||x>3||z<0||z>2)break;const i=z*4+x;if(isl.includes(i))break;const D=(ELKAN[i][0]?[0,1]:[0,2]).map(d=>(d+r[i])%4);if(!D.includes(from))break;isl.push(i);const o=D[0]===from?D[1]:D[0];if(i===7&&o===0)return[isl,true];x+=[1,0,-1,0][o];z+=[0,1,0,-1][o];from=(o+2)%4}return[isl,false]};
 /* çözüm: batıdan girer, aşağı iner, yukarı çıkar, doğudan çıkar */

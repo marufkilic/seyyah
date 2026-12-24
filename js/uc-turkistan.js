@@ -182,6 +182,3 @@ SCN.turkistan=()=>{U3.sec('turkistan');const dis=()=>U3.yav.x<40,ice=()=>U3.yav.
    {x:14.8,z:-3.2,r:1.5,label:'Otağa bak',on:dis,act:()=>say('pusula','Kazaklar bu eve <b>kiyiz üy</b> der. “Keçe ev” demek.')},
    {x:DURAKTU[0],z:DURAKTU[1],r:2.1,label:'Yolculuğa çık',oto:1,on:dis,act:otobusSor(['Uçakla İstanbul’a',()=>ucakla('istanbul','turkistan')],['Uçakla Semerkant’a',()=>ucakla('semerkant','turkistan')],['Uçakla Kaşgar’a',()=>ucakla('kasgar','turkistan')],['Uçakla Arakan’a',()=>ucakla('arakan','turkistan')])}];
   return U3.sahne({city:1,yon:.75,start:[13.4,9.4],at:{gemi:[13.4,9.4]},ents:E})};
-
-/* ================= BAŞLAT ================= */
-if(U3.q.get('eski')!=='1')try{U3.kur();U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1)}catch(e){console.error(e);U3.hazir=false;document.body.innerHTML='<p style="color:#fff;font-size:28px;padding:60px">Bu tarayıcı 3D görüntüyü açamadı. Oyunun normal hâli çalışır: <a style="color:#f2a93b" href="./">oyunu aç</a></p>'}

@@ -120,7 +120,7 @@ kur(sc){
   {const R=seeded(17),D=['#eadfc8','#dccdb0','#f3ead8','#d6c3a2'];for(let i=0;i<54;i++){const a=i/54*TAU+R()*.08,r=70+R()*34,x=Math.cos(a)*r+8,z=Math.sin(a)*r*.86,h=9+R()*17;apartman(z2,x,z,8+R()*7,h,8+R()*5,D[i%4],-a+Math.PI/2)}for(let i=0;i<17;i++){const a=i/17*TAU+.1,r=150+R()*40;dag(z2,Math.cos(a)*r,Math.sin(a)*r,90+R()*50,30+R()*34,80+R()*40,['#b9926c','#c49f78','#ab8560'][i%3],30+i)}sc.add(z2.ag(0))}
   // kuyu maketi beş adımda büyür
   this.kuyu3=[1,2,3,4,5].map(n=>{const v=new Yigin(),h=Math.min(3,n)*.3;for(let j=0;j<Math.min(3,n);j++)for(let i=0;i<10;i++){const a=(i+(j%2)*.5)*TAU/10;v.kutu(.46,.27,.26,(i+j)%2?'#cdbb9c':'#a8967a',Math.sin(a)*.72,j*.3,Math.cos(a)*.72,{r:[0,a,0]})}v.sil(.62,.62,.04,n>=5?'#4aa3c4':'#4a3a2c',0,h-.12,0,{k:14});if(n>=4){for(const k of [-.72,.72])v.kutu(.12,1.5,.12,P.woodD,k,h,0);const c=new T3.ConeGeometry(1,1,4,1);c.rotateY(Math.PI/4);v.ekle(c,P.brick,0,h+1.8,0,{s:[1.35,.7,.95]})}if(n>=5){v.sil(.015,.015,.8,'#e6d2a6',0,h+.65,0,{k:5});v.sil(.16,.13,.26,P.wood,0,h+.4,0,{k:9})}const m=v.ag(3);m.position.set(63.4,0,1.2);sc.add(m);return m});
-  {const v=new Yigin();v.sil(.12,.09,.3,'#dff1f8',0,-.15,0,{k:12});v.sil(.112,.112,.02,'#6fbfe0',0,.12,0,{k:12});this.bardak3=v.ag(1);this.yav.gov.add(this.bardak3);this.bardak3.position.set(0,.95,.45);this.bardak3.visible=false}
+  {const v=new Yigin();v.sil(.12,.09,.3,'#dff1f8',0,-.15,0,{k:12});v.sil(.112,.112,.02,'#6fbfe0',0,.12,0,{k:12});if(this.bardak3)this.yav.gov.remove(this.bardak3);this.bardak3=v.ag(1);this.yav.gov.add(this.bardak3);this.bardak3.position.set(0,.95,.45);this.bardak3.visible=false}
   // kişiler
   const E=(id,x,z,a)=>{this.koy(id,x,z,a);this.engel.push({x,z,r:.5})};
   E('abdullah',19.5,-2.6,Math.PI/2);E('hatice',38.9,17.2,Math.PI*.75);E('meryem',16.4,20.6,-.5);E('zeyd',59.8,-2,-.6);E('bilal',.8,21.4,Math.PI);E('halime',13.6,-21.8,.3);
@@ -166,7 +166,7 @@ Tavaf.oyna=function(){if(!uc())return eski.T.call(this);const y=U3.yav;let f=0,n
     A(){if(!bas&&!bitti){bas=1;el3();goster()}},
     tik(dt){const [ix,iy]=yon3();if(!bas&&!bitti&&Math.hypot(ix,iy)>.4)this.A();v=lerp(v,bas?(Input.aHeld||iy<-.35||Input.dev==='mouse'&&Input.mouse.down?9:6.4):0,1-Math.pow(.08,dt));ro=clamp(ro+ix*dt*2.6*(bas?1:0),11.1,15.4);f+=v*dt/ro;y.x=Math.cos(f)*ro;y.z=-Math.sin(f)*ro;
       if(bas||bitti){y.a+=aci(y.a,Math.atan2(-Math.sin(f),-Math.cos(f)))*(1-Math.pow(.002,dt))}
-      if(bas&&f>=(n+1)*TAU){n++;el3();if(n===7){bas=0;bitti=1;bas3(`${kac(7,7)}<br>Tavaf bitti! Ne güzel döndün.`);setTimeout(async()=>{while(await choose('abdullah','Kaç şavt döndük? Sayabildin mi?',['5 şavt','6 şavt','7 şavt'])!==2){Snd.hint();await say('abdullah','Birlikte sayalım: 1, 2, 3, 4, 5, 6, <b>7</b>!')}Snd.good();this.bit(true)},1900)}else goster()}},
+      if(bas&&f>=(n+1)*TAU){n++;el3();if(n===7){bas=0;bitti=1;bas3(`${kac(7,7)}<br>Tavaf bitti! Ne güzel döndün.`);this.dondu=1;setTimeout(async()=>{while(await choose('abdullah','Kaç şavt döndük? Sayabildin mi?',['5 şavt','6 şavt','7 şavt'])!==2){Snd.hint();await say('abdullah','Birlikte sayalım: 1, 2, 3, 4, 5, 6, <b>7</b>!')}Snd.good();this.bit(true)},1900)}else goster()}},
     /* kamera dıştan ve biraz yukarıdan bakar: Kâbe hep görünür */
     kam(){const a=f-.66,r=ro+6.4;return[Math.cos(a)*r,5.4,-Math.sin(a)*r,Math.cos(f+.42)*(ro-5.2),3.3,-Math.sin(f+.42)*(ro-5.2)]},
     kapat(){U3.yaw=Math.PI/2;y.x=17.6;y.z=.4;y.a=-Math.PI/2;U3.pus.x=18.6;U3.pus.z=1.4;U3.kp=null}})};
@@ -177,7 +177,7 @@ Say.oyna=function(){if(!uc())return eski.S.call(this);const y=U3.yav,A=18.6,B=-2
     init(){y.x=41;y.z=18.4;y.a=Math.PI;U3.yaw=0;U3.kp=null;U3.pus.x=40;U3.pus.z=19;goster()},
     ileri:()=>bitti||sor?[0,0]:[clamp((41.1-y.x)*.4,-.5,.5),kuz()?-1:1],hedef:()=>bitti?null:{x:41.1,z:kuz()?B:A,hale:1},tikla:p=>U3.yere(p),
     tik(dt,t){if(bitti||sor)return;if(yesilde()&&!yes&&n<2){yes=1;toast('Yeşil ışıkların arasında adımlar <b>hızlanır</b>.',3000)}
-      if(kuz()?y.z<=B+1:y.z>=A-1){n++;Snd.good();U3.yawH=kuz()?0:Math.PI;Game.path=null;if(n===7){bitti=1;bas3(`${kac(7,7)}<br>Yedi kez tamam! Sa’y Merve’de biter.`);Snd.lamp();setTimeout(()=>this.bit(true),2200);return}goster();
+      if(kuz()?y.z<=B+1:y.z>=A-1){n++;Snd.good();U3.yawH=kuz()?0:Math.PI;Game.path=null;if(n===7){bitti=1;bas3(`${kac(7,7)}<br>Yedi kez tamam! Sa’y Merve’de biter.`);Snd.lamp();{this.dondu=1;setTimeout(()=>this.bit(true),2200)};return}goster();
         if(n===4){sor=1;(async()=>{while(await choose('hatice','Şimdi Safa’dayız. Kaç kez yürüdük?',['3','4','5'])!==1){Snd.hint();await say('hatice','Say bakalım: Merve bir, Safa iki, Merve üç, Safa…')}Snd.good();sor=0;goster()})()}}
       else if(Input.aHeld&&!Input.x&&!Input.y&&U3.yawH===null){U3.yaw+=aci(U3.yaw,kuz()?0:Math.PI)*(1-Math.pow(.2,dt))}},
     kapat(){if(bitti){y.x=40.4;y.z=15.6;y.a=0;U3.yaw=Math.PI;U3.pus.x=41.4;U3.pus.z=15;U3.kp=null}}})};
@@ -218,7 +218,7 @@ Tas.oyna=function(){if(!uc())return eski.A.call(this);const y=U3.yav,sc=U3.sc,X=
     tik(dt,t){bek-=dt;if(!at&&n<7){if(Input.dev==='mouse')nisan(Input.mouse);else{az=clamp(az+Input.x*4.6*dt,-6,6);ay=clamp(ay-Input.y*4.6*dt,.3,8)}}
       nis.visible=!at&&n<7;nis.position.set(X-.1,ay,CM.z+az);
       if(at){at.t+=dt/.6;const a=Math.min(1,at.t);at.m.position.set(lerp(y.x+.5,X,a),lerp(1.5,at.h,a)+Math.sin(a*Math.PI)*1.7,lerp(y.z+.3,CM.z+at.z,a));at.m.rotation.x=t*8;
-        if(at.t>=1){const ok=Math.abs(at.z)<2.65&&at.h<6.6;if(ok){n++;at.m.position.set(X-.5-(n%3)*.3,.72,CM.z-1.5+n*.4);U3.dua(AR.tekbir,TEKBIR,'tekbir',1500);Snd.tone(180,0,.09,.07,'triangle');goster(n===7?'Hepsi tamam!':'“Sana uymayacağım!”');bek=.8;if(n===7)setTimeout(()=>this.bit(true),2300);else{az=(rnd(2)?1:-1)*(2.9+Math.random()*1.8);ay=1.2+Math.random()*4.5}}
+        if(at.t>=1){const ok=Math.abs(at.z)<2.65&&at.h<6.6;if(ok){n++;at.m.position.set(X-.5-(n%3)*.3,.72,CM.z-1.5+n*.4);U3.dua(AR.tekbir,TEKBIR,'tekbir',1500);Snd.tone(180,0,.09,.07,'triangle');goster(n===7?'Hepsi tamam!':'“Sana uymayacağım!”');bek=.8;if(n===7){this.dondu=1;setTimeout(()=>this.bit(true),2300)}else{az=(rnd(2)?1:-1)*(2.9+Math.random()*1.8);ay=1.2+Math.random()*4.5}}
           else{at.m.position.y=.13;Snd.hint();const y2=[];if(Math.abs(at.z)>=2.65)y2.push(at.z<0?'sağa →':'sola ←');if(at.h>=6.6)y2.push('aşağı ↓');goster(`Olsun, yerine bir tane daha atarız. Biraz <b>${y2.join(' ve ')}</b>`);bek=.3}at=null}}},
     durum:()=>({n,az,ay,at}),
     kam:()=>[CM.x-15.4,3.7,CM.z+2.6,CM.x,2.7,CM.z],kapat(){sc.remove(nis);T.forEach(m=>sc.remove(m));U3.yaw=-Math.PI/2;U3.kp=null}})};
@@ -230,7 +230,7 @@ Gayret.oyna=function(){if(!uc())return eski.G.call(this);const y=U3.yav,sa=U3.ki
     init(){const p=D.nok(0);U3.pus.x=p[0]+.6;U3.pus.z=p[2]+.8;U3.kp=null;goster();D.durak.forEach(m=>m.material.color.set('#f2a93b'))},
     tik(dt){const [ix,iy]=yon3(),w=!dur&&!son&&(Input.aHeld||iy<-.3||Input.dev==='mouse'&&Input.mouse.down)?1:0;v=lerp(v,w*(6.4-s/tot*1.4),1-Math.pow(.03,dt));s=Math.min(tot,s+v*dt);koy(y,s);koy(sa,s-1.9);sa.yv=v>.6?1:0;sa.faz=(sa.faz||0)+v*dt*2.2;U3.pus.x=lerp(U3.pus.x,D.nok(Math.max(0,s-1))[0],.2);U3.pus.z=lerp(U3.pus.z,D.nok(Math.max(0,s-1))[2],.2);
       if(!dur&&n<4&&s>=DR[n]){dur=1;v=0;(async()=>{const G=Sr[n],dg=rnd(2),op=dg?[G[2],G[1]]:[G[1],G[2]];while(await choose('salih',G[0],op)!==(dg?1:0)){Snd.hint();await say('salih','Bu kolay olanı. Peki Allah’ın sevdiği ve gayret isteyen hangisi?')}Snd.good();D.durak[n].material.color.set('#5fc47f');n++;goster(G[3]);dur=0})()}
-      if(s>=tot-.05&&!son){son=1;goster('Hira’ya vardık! Gayret ettin ve başardın.');Snd.lamp();setTimeout(()=>this.bit(true),2600)}},
+      if(s>=tot-.05&&!son){son=1;goster('Hira’ya vardık! Gayret ettin ve başardın.');Snd.lamp();{this.dondu=1;setTimeout(()=>this.bit(true),2600)}}},
     kam(){const k=s/tot,C=D.C,p=D.nok(s),a=Math.atan2(p[0]-C[0],p[2]-C[1]),r=Math.hypot(p[0]-C[0],p[2]-C[1]),b=a-Math.min(.75,6.2/(r+3))*Math.min(1,s/14),R=r+4.4+k*1.5+Math.max(0,1-s/16)*6,q=D.nok(Math.min(tot,s+2.5));return[C[0]+Math.sin(b)*R,p[1]+3.4,C[1]+Math.cos(b)*R,q[0],p[1]+1.4,q[2]]},
     kapat(){if(!son)this.in()},in(){sa.x=1.6;sa.z=-14.6;sa.a=sa.a0;sa.yv=0;y.x=2.6;y.z=-11.4;y.a=Math.PI;U3.yaw=0;U3.pus.x=3.6;U3.pus.z=-11;U3.kp=null;U3.son=null}})};
 const t0=Gayret.talk;Gayret.talk=async function(){try{await t0.call(this)}finally{const M=U3.mod;if(M&&M.dondu){U3.mod=null;M.in();Game.fade=1;hud()}}}}

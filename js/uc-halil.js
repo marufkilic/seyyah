@@ -3,7 +3,7 @@
    Peygamberler ve kabirleri çizilmez; yalnız yapı ve kapı görünür. Kesin olmayan bilgi "inanılır" diye söylenir. */
 KUDSIRA.splice(1,0,'kud-kible');
 const HALSIRA=['hal-sofra'],DURAKH=[15,14.4],DURAKN=[9,10.4];
-Object.assign(VEREN,{'kud-kible':'halid','hal-sofra':'salih'});
+Object.assign(VEREN,{'kud-kible':'halid','hal-sofra':'hal_salih'});
 CITYQ.elhalil=HALSIRA;CITYN.elhalil='EL HALİL';
 VAR.elhalil='El Halil’e geldik. Burası <b>Hz. İbrahim’in</b> şehri. Karşımızdaki büyük yapı <b>Harem-i İbrahim</b>.';
 VAR.nebimusa='Burası <b>Nebi Musa</b>. Kudüs ile Eriha arasında, çölün ortasında.';
@@ -15,13 +15,13 @@ Object.assign(FACTS,{
  'b:halil':{q:'El Halil hangi peygamberin şehridir?',a:'Hz. İbrahim',w:['Hz. Nuh','Hz. Yunus'],h:'Halil, “dost” demektir. Hz. İbrahim, Allah’ın dostudur.'}});
 Object.assign(CAST,{
  halid:{name:'İmam Halid',skin:'#d3a075',hair:'#2b1c14',hs:'cap',cap:'#ffffff',top:'#cfd8d2',pants:'#cfd8d2',skirt:1},
- salih:{name:'Aşçı Salih',skin:'#cf9a6c',hair:'#d9d4c8',hs:'chef',top:'#f4efe2',apron:'#c4433a',pants:'#4c4a44',mous:1},
+ hal_salih:{name:'Aşçı Salih',skin:'#cf9a6c',hair:'#d9d4c8',hs:'chef',top:'#f4efe2',apron:'#c4433a',pants:'#4c4a44',mous:1},
  h0:{name:'Halime Nine',skin:'#d9aa80',hair:'#e9e2d2',hs:'scarf',top:'#6f3f5c',pants:'#6f3f5c',skirt:1},
  h1:{name:'Zeyd',kid:1,skin:'#d3a075',hair:'#241812',hs:'short',top:'#d9973a',pants:'#5b5246'},
  h2:{name:'Yakup Dede',skin:'#cf9a6c',hair:'#e9e4d8',hs:'cap',cap:'#f4efe2',top:'#6b5a44',pants:'#4c4a44',mous:1,glasses:1},
  h3:{name:'Nur',kid:1,skin:'#e8bd92',hair:'#3a2418',hs:'long',top:'#3f8f8a',pants:'#2f5f6f',skirt:1},
  h4:{name:'Bir yolcu',skin:'#a9744c',hair:'#2b1c14',hs:'short',top:'#4f6f9a',pants:'#3a4d63'}});
-const otobusle=async k=>{Game.enter(k,'gemi');await arrive(k)};
+const otobusle=async k=>{await U3.yukle(k);Game.enter(k,'gemi');await arrive(k)};
 
 /* ================= KIBLE MESCİDİ'NİN İÇİ ================= */
 const KDUR=[[-1.2,7.4],[0,1.2],[0,10.2]];
@@ -60,7 +60,7 @@ const Kible3={async talk(){const id='kud-kible';if(S.q[id])await say('halid','Ho
 /* ================= EL HALİL ================= */
 const HKISI=[['h0',-3,9.6],['h1',1.2,9.2],['h2',5.4,9.6],['h3',9.6,6.4],['h4',-1,14.6]],KAZAN=[-13.2,5.2];
 const HTES=['Allah razı olsun yavrum.','Mis gibi kokuyor! Teşekkür ederim.','Sağ ol evladım. Ellerin dert görmesin.','Sıcacık! Sağ ol.','Uzaktan geldim, çok acıkmıştım. Sağ ol!'];
-U3.yer.elhalil={sinir:[-24,-6,49,28],alan:[[-21,21,-1.2,17.6]],sira:()=>enAz(HALSIRA),yolda:'El Halil’i gez',sis:'#efe0c2',hava:U3.yer.kudus.hava,
+U3.yer.elhalil={sinir:[-24,-6,49,28],alan:[[-21,21,-1.2,17.6]],sira:()=>HALSIRA.every(k=>S.q[k])?null:enAz(HALSIRA),yolda:'Kudüs’e dönmek için otobüse bin',sis:'#efe0c2',hava:U3.yer.kudus.hava,
 kur(sc){const y=new Yigin(),u=new Yigin(),T=new Dokulu(),R=seeded(77);this.zemin(-200,200,-200,200,new T3.MeshLambertMaterial({color:'#c2b284'}),-.08);
   this.zemin(-26,26,-4,21,new T3.MeshLambertMaterial({map:doku(512,512,(c,w)=>{const Q2=seeded(8);c.fillStyle='#bfae88';c.fillRect(0,0,w,w);for(let j=0;j<8;j++)for(let i=0;i<8;i++){c.fillStyle=['#e6d9b8','#ddcea8','#ecdfc2','#d8c8a0'][Math.floor(Q2()*4)];c.fillRect(i*64+2,j*64+2,60,60)}},[6,3])}));
   // Harem-i İbrahim: iri taşlı, dört köşe, iki minareli
@@ -78,15 +78,15 @@ kur(sc){const y=new Yigin(),u=new Yigin(),T=new Dokulu(),R=seeded(77);this.zemin
   for(let i=0;i<5;i++){y.sil(.08,.12,2.7,'#6b4a2c',-8+i*3,0,18.8,{k:7});for(let k=0;k<4;k++){y.top(.62,'#7f9f4a',-8.9+i*3+k*.75,2.8,18.8,{k:8,k2:6,s:[1,.45,.9]});if(k%2)for(let j=0;j<6;j++)y.top(.1,'#5a3a6f',-8.9+i*3+k*.75+(j%2)*.14,2.45-(j>>1)*.15,18.4,{k:6,k2:5})}}
   for(const [x,z] of [[-8,2],[8,2],[-19,15.6]]){fener(y,x,z);this.engel.push({x,z,r:.35})}for(const [x,z] of [[-4.4,-1],[4.4,-1]]){saksi(y,x,z);this.engel.push({x,z,r:.5})}otobus3(sc,14,17.6,Math.PI,'KUDÜS');this.kutuE(10,18,16.4,19,4);
   for(let i=0;i<70;i++){const a=R()*TAU,r=38+R()*46,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<28&&z>-26&&z<25)continue;const w=5+R()*4,h=4+R()*5;u.kutu(w,h,w,[KT,'#d6c39a','#ebdfc3','#cbb78c'][i%4],x,0,z,{g:.2});for(let k=-1;k<2;k++)u.kutu(.8,1.1,w+.1,'#6b5b43',x+k*w*.28,h*.45,z)}dag(u,-90,-90,140,24,80,'#b9ad7c',3);dag(u,100,-70,120,22,100,'#c2b487',4);dag(u,10,140,180,20,70,'#bcae80',9);
-  sc.add(T.ag(new T3.MeshLambertMaterial({map:doku(512,512,(c,w,h)=>c.drawImage(tasDoku().image,0,0),[.6,.6])}),3),y.ag(3),u.ag(0));this.koy('salih',KAZAN[0]+.2,KAZAN[1]+2.4,Math.PI/2);this.engel.push({x:KAZAN[0]+.2,z:KAZAN[1]+2.4,r:.5});HKISI.forEach(([id,x,z])=>{this.koy(id,x,z,0);this.engel.push({x,z,r:.45})})},
+  sc.add(T.ag(new T3.MeshLambertMaterial({map:doku(512,512,(c,w,h)=>c.drawImage(tasDoku().image,0,0),[.6,.6])}),3),y.ag(3),u.ag(0));this.koy('hal_salih',KAZAN[0]+.2,KAZAN[1]+2.4,Math.PI/2);this.engel.push({x:KAZAN[0]+.2,z:KAZAN[1]+2.4,r:.5});HKISI.forEach(([id,x,z])=>{this.koy(id,x,z,0);this.engel.push({x,z,r:.45})})},
 oynat(dt,t){const D=Q&&Q.id==='hal-sofra'?Q.data:null,b=!D&&S.q['hal-sofra'];this.kaseB.forEach((m,i)=>m.visible=!!(b||D&&D.v[i]));this.elKase.visible=!!(D&&D.el);if(D&&D.el)this.yav.kol.forEach((k,i)=>{k.rotation.x=-1.1;k.rotation.z=i?-.12:.12});this.buhar.forEach(m=>{const f=(t*.35+m.f)%1;m.position.y=1.7+f*1.7;m.scale.setScalar(.6+f*1.3);m.material.opacity=.34*(1-f)});this.haremB.visible=!UI.top();this.haremB.boy(.8)},
-hedef(){const K=this.kisi,y=this.yav;if(Q&&Q.id!=='hal-sofra')return{x:DURAKH[0],z:DURAKH[1],hale:1};if(Q){if(!Q.data.el)return{x:KAZAN[0],z:KAZAN[1],hale:1};const i=HKISI.map((q,j)=>[Math.hypot(q[1]-y.x,q[2]-y.z),j]).filter(q=>!Q.data.v[q[1]]).sort((a,b)=>a[0]-b[0])[0][1],k=K[HKISI[i][0]];return{x:k.x,z:k.z,k,un:1}}const k=K[VEREN[enAz(HALSIRA)]];return{x:k.x,z:k.z,k,un:1}}};
-const Sofra3={async talk(){const id='hal-sofra';if(Q&&Q.id===id)return say('salih',Q.data.el?'Sıcakken <b>götür</b> evladım!':'Kazandan bir <b>kâse</b> al evladım.');
-    if(!S.q[id])await talk('salih','Hoş geldin! Hz. İbrahim <b>misafiri çok severdi</b>. Biz de yüzyıllardır burada herkese yemek veririz.','Bu şehirde <b>kimse aç yatmasın</b>. Çorbaları dağıtır mısın?');else await say('salih','Çorba yine hazır. Dağıtalım mı?');if(await begin(id,'salih','Kazandan bir <b>kâse</b> al',{v:[0,0,0,0,0],el:0}))this.yaz()},
+hedef(){const K=this.kisi,y=this.yav;if(Q&&Q.id!=='hal-sofra')return{x:DURAKH[0],z:DURAKH[1],hale:1};if(Q){if(!Q.data.el)return{x:KAZAN[0],z:KAZAN[1],hale:1};const i=HKISI.map((q,j)=>[Math.hypot(q[1]-y.x,q[2]-y.z),j]).filter(q=>!Q.data.v[q[1]]).sort((a,b)=>a[0]-b[0])[0][1],k=K[HKISI[i][0]];return{x:k.x,z:k.z,k,un:1}}if(HALSIRA.every(k=>S.q[k]))return{x:DURAKH[0],z:DURAKH[1],hale:1};const k=K[VEREN[enAz(HALSIRA)]];return{x:k.x,z:k.z,k,un:1}}};
+const Sofra3={async talk(){const id='hal-sofra';if(Q&&Q.id===id)return say('hal_salih',Q.data.el?'Sıcakken <b>götür</b> evladım!':'Kazandan bir <b>kâse</b> al evladım.');
+    if(!S.q[id])await talk('hal_salih','Hoş geldin! Hz. İbrahim <b>misafiri çok severdi</b>. Biz de yüzyıllardır burada herkese yemek veririz.','Bu şehirde <b>kimse aç yatmasın</b>. Çorbaları dağıtır mısın?');else await say('hal_salih','Çorba yine hazır. Dağıtalım mı?');if(await begin(id,'hal_salih','Kazandan bir <b>kâse</b> al',{v:[0,0,0,0,0],el:0}))this.yaz()},
   yaz(){const D=Q.data;objective(`${kac(D.v.filter(q=>q).length,5)}<br>${D.el?'Çorbayı bir <b>misafire</b> götür':'Kazandan bir <b>kâse</b> al'}`)},
   async ver(i){const D=Q&&Q.id==='hal-sofra'?Q.data:null,id=HKISI[i][0];if(!D||D.v[i])return say(id,D?'Çok güzel olmuş, <b>elhamdülillah</b>.':'Selâmün aleyküm! El Halil’e hoş geldin.');if(!D.el)return say(id,'Selâmün aleyküm! Çorba <b>kazanda</b> mı?');
-    D.v[i]=1;D.el=0;Snd.good();await say(id,HTES[i]);if(D.v.every(q=>q)){await say('salih','Herkes doydu, elhamdülillah! <b>Paylaşınca</b> sofra büyür.');await finish('hal-sofra')}else this.yaz()}};
-SCN.elhalil=()=>{U3.sec('elhalil');const E=[U3.kisiEnt('salih',()=>Sofra3.talk())];HKISI.forEach(([id],i)=>E.push(U3.kisiEnt(id,()=>Sofra3.ver(i),{mis:i,r:2.3,label:()=>Q&&Q.id==='hal-sofra'&&Q.data.el&&!Q.data.v[i]?'Çorbayı ver':CAST[id].name+' ile konuş'})));
+    D.v[i]=1;D.el=0;Snd.good();await say(id,HTES[i]);if(D.v.every(q=>q)){await say('hal_salih','Herkes doydu, elhamdülillah! <b>Paylaşınca</b> sofra büyür.');await finish('hal-sofra')}else this.yaz()}};
+SCN.elhalil=()=>{U3.sec('elhalil');const E=[U3.kisiEnt('hal_salih',()=>Sofra3.talk())];HKISI.forEach(([id],i)=>E.push(U3.kisiEnt(id,()=>Sofra3.ver(i),{mis:i,r:2.3,label:()=>Q&&Q.id==='hal-sofra'&&Q.data.el&&!Q.data.v[i]?'Çorbayı ver':CAST[id].name+' ile konuş'})));
   E.push({x:KAZAN[0],z:KAZAN[1],r:1.9,label:'Kâse al',kaz:1,on:()=>!!(Q&&Q.id==='hal-sofra'&&!Q.data.el),act:()=>{Q.data.el=1;Snd.pick();Sofra3.yaz()}},
    {x:0,z:-1,r:2.2,label:'Kapıya yaklaş',har:1,act:async()=>{await talk('pusula','Burası <b>Harem-i İbrahim</b>. <b>Hz. İbrahim</b>, oğlu <b>Hz. İshak</b> ve torunu <b>Hz. Yakub’un</b> kabirlerinin burada olduğuna inanılır.','Hz. İbrahim’in öbür oğlu <b>Hz. İsmail’in</b> kabri ise Mekke’de, Kâbe’nin yanında diye anlatılır.');await say('pusula','Müslümanlar bugün buranın her yerine <b>giremiyor</b>. Biz de kapıdan dua edelim: Allah’ın selamı onlara olsun.')}},
    {x:17.8,z:5.4,r:1.7,label:'Camlara bak',act:()=>say('pusula','<b>El Halil camı</b>! Ustalar, erimiş camı üfleyerek şişe yapar.')},

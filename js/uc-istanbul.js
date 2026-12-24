@@ -142,7 +142,7 @@ U3.sec=function(id){if(this.simdi===id)return;const Y=this.yer[id],{yavuz,pusula
   [this.yarim,this.gunes,this.gunes.target,this.gok,this.bulut,this.iz,this.unlem,this.hale,this.tik,yavuz.kok,pusula.kok].forEach(o=>this.sc.add(o))};
 
 U3.boyut=function(){const q=[1,.78,.62,.5][this.sev],k=clamp(Stage.k*(devicePixelRatio||1),.5,1.25)*q,w=Math.round(W*k),h=Math.round(H*k);if(this.r.domElement.width!==w){this.r.setPixelRatio(1);this.r.setSize(w,h,false)}};
-U3.seviye=function(n){this.sev=clamp(n,0,3);const g=this.gunes;if(n>=1&&g.shadow.mapSize.x>1024){g.shadow.mapSize.set(1024,1024);if(g.shadow.map){g.shadow.map.dispose();g.shadow.map=null}}if(n>=3){g.castShadow=false;golgeler.forEach(m=>m.visible=true)}this.boyut()};
+U3.seviye=function(n){this.sev=clamp(n,0,3);const g=this.gunes;if(n>=1&&g.shadow.mapSize.x>1024){g.shadow.mapSize.set(1024,1024);if(g.shadow.map){g.shadow.map.dispose();g.shadow.map=null}}g.castShadow=n<3;golgeler.forEach(m=>m.visible=n>=3);this.r.shadowMap.autoUpdate=true;this.boyut()};
 
 /* ================= YÜRÜME ALANI VE YOL ================= */
 U3.sinir=[-42,-88,85,89]; // ızgaranın köşesi ve boyu
@@ -329,7 +329,10 @@ U3.ciz=function(dt){
   if(this.sev===2)this.r.shadowMap.autoUpdate=!(this.kare&1);this.r.render(this.sc,this.cam)};
 /* yavaş televizyonda görüntüyü kendiliğinden hafiflet */
 U3.olc=function(ms){this.kare++;if(this.q.has('kalite')||document.hidden||UI.top()&&/full/.test(UI.top().el.className)){this.n=this.sure=0;return}
-  if(this.kare<8)return;this.n=(this.n||0)+1;this.sure+=Math.min(ms,1000);if(this.sure<1600||this.n<6)return;const o=this.sure/this.n;this.fps=1000/o;this.n=this.sure=0;if(o>26&&this.sev<3)this.seviye(this.sev+(o>60?3:o>40?2:1))};
+  if(ms>250&&(this.takil=(this.takil||0)+1)<4){this.n=this.sure=0;return}if(ms<=250)this.takil=0; // şehir kurulurken ya da sekme dönünce olan tek takılma sayılmaz
+  if(this.kare<8)return;this.n=(this.n||0)+1;this.sure+=Math.min(ms,1000);if(this.sure<1600||this.n<6)return;const o=this.sure/this.n;this.fps=1000/o;this.n=this.sure=0;const e=this.once3;this.once3=null;
+  if(e&&o<40&&o>e.o*.9){this.sabit=1;this.seviye(e.s);return} // düşürmek hızlandırmadı: ekran zaten 30 kareyle sınırlı, güzel görüntü kalsın
+  if(o>(this.sabit?40:26)&&this.sev<3){this.once3={s:this.sev,o};this.seviye(this.sev+(o>60?3:o>40?2:1))}};
 
 /* ================= BAĞLANTI ================= */
 {const cz=Game.draw,us=Game.use;let once=0;
@@ -340,7 +343,7 @@ U3.olc=function(ms){this.kare++;if(this.q.has('kalite')||document.hidden||UI.top
  const sb=Game.sceneBack;Game.sceneBack=function(){return U3.mod&&!U3.mod.dondu&&!UI.top()?()=>0:sb.call(this)}; // Esc ve sağ tık da bırakır
  const ac=Game.action;Game.action=function(a){const M=U3.mod;if(M&&!UI.top()&&this.sc&&this.sc.uc){if(M.dondu)return;if(a==='A')M.A&&M.A();else if(a==='B')M.bit(false);else if(a==='Y'&&M.yuru)U3.yawH=U3.yav.a+Math.PI;return}return ac.call(this,a)};
  const p0=portrait,bel={};portrait=function(who){if(!U3.hazir||!Game.sc||!Game.sc.uc)return p0(who);const c=document.createElement('canvas');c.width=c.height=440;c.className='por';const x=c.getContext('2d');
-   if(!bel[who]){const k=kisiYap(who),s=new T3.Scene(),cm=new T3.PerspectiveCamera(30,1,.1,20),R=U3.r,ked=k.kedi;s.background=new T3.Color(ked?'#bfe0dc':'#f7dca6');s.add(new T3.HemisphereLight('#ffffff','#e0b083',2),k.kok);const l=new T3.DirectionalLight('#fff2d8',2.2);l.position.set(2,3,4);s.add(l);k.kok.rotation.y=.28;const by=ked?.5:(CAST[who].kid?1.16:1.36);cm.position.set(0,by+.1,ked?2.1:2.35);cm.lookAt(0,by-.03,0);const w=R.domElement.width,h=R.domElement.height,b=Math.min(440,h);R.setViewport(0,0,b,b);R.setScissor(0,0,b,b);R.setScissorTest(true);R.render(s,cm);const o=document.createElement('canvas');o.width=o.height=440;o.getContext('2d').drawImage(R.domElement,0,h-b,b,b,0,0,440,440);bel[who]=o;R.setScissorTest(false);R.setViewport(0,0,w,h)}
+   if(!bel[who]){const k=kisiYap(who),s=new T3.Scene(),cm=new T3.PerspectiveCamera(30,1,.1,20),R=U3.r,ked=k.kedi;s.background=new T3.Color(ked?'#bfe0dc':'#f7dca6');s.add(new T3.HemisphereLight('#ffffff','#e0b083',2),k.kok);const l=new T3.DirectionalLight('#fff2d8',2.2);l.position.set(2,3,4);s.add(l);k.kok.rotation.y=.28;const by=ked?.5:(CAST[who].kid?1.16:1.36);cm.position.set(0,by+.1,ked?2.1:2.35);cm.lookAt(0,by-.03,0);const w=R.domElement.width,h=R.domElement.height,b=Math.min(440,h);R.setViewport(0,0,b,b);R.setScissor(0,0,b,b);R.setScissorTest(true);R.render(s,cm);const o=document.createElement('canvas');o.width=o.height=440;o.getContext('2d').drawImage(R.domElement,0,h-b,b,b,0,0,440,440);if(R.getContext().isContextLost())return p0(who);bel[who]=o;k.kok.traverse(m=>{if(m.geometry)m.geometry.dispose()});golgeler.splice(0,golgeler.length,...golgeler.filter(m=>{let q=m;while(q.parent)q=q.parent;return q!==s}));R.setScissorTest(false);R.setViewport(0,0,w,h)}
    x.save();x.beginPath();x.arc(220,220,215,0,TAU);x.clip();x.drawImage(bel[who],0,0);x.restore();return c};
 }
 {const t=document.createElement('div');t.id='yakin';t.hidden=true;$('#stage').insertBefore(t,$('#hud'));const p=document.createElement('div');p.id='perde';$('#stage').insertBefore(p,$('#hud'));}

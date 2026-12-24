@@ -1,0 +1,47 @@
+'use strict';
+/* En son yüklenir: gezilen şehirleri bellekten bırakır, takılmaya karşı korur, oyunu başlatır.
+   Yeni şehir dosyaları bundan önce eklenir. */
+
+/* ---------- Yükleniyor yazısı ve kendiliğinden yeniden açma ---------- */
+{const d=document.createElement('div');d.id='yukle';d.hidden=true;d.style.cssText='position:absolute;left:50%;bottom:150px;transform:translateX(-50%);background:rgba(18,42,52,.94);color:#fff;border-radius:40px;padding:16px 44px;font-size:38px;pointer-events:none';d.textContent='Yükleniyor…';$('#stage').appendChild(d)}
+/* kurulmamış yere girmeden önce yazıyı göster ve ekranın çizilmesini bekle */
+U3.yukle=async function(id){if(!this.hazir||!this.yer[id]||this.yer[id].sc||this.simdi===id)return;this.yukL=1;$('#yukle').hidden=false;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))};
+U3.yenile=function(){if(this.yen)return;this.yen=1;const k='seyyahYenile',n=+sessionStorage.getItem(k)||0;const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;z-index:50;background:#0f2832;color:#fff;font-size:44px;display:flex;align-items:center;justify-content:center;text-align:center';
+  d.innerHTML=n<2?'Oyun biraz yoruldu.<br>Kaldığın yerden yeniden açılıyor…':'Oyun açılamadı.<br>Tarayıcıyı kapatıp yeniden açar mısın?';$('#stage').appendChild(d);if(n<2){sessionStorage.setItem(k,n+1);setTimeout(()=>location.reload(),2500)}};
+
+/* ---------- Eski şehirleri bırak: İstanbul, bulunulan yer ve bir önceki kalır ---------- */
+{const AT=['sc','engel','duvar','agac','kisi','fr','ozelYer','cit'],L=[],kok=o=>{while(o.parent)o=o.parent;return o};
+ /* Yavuz Selim'in ya da Pusula'nın üstünde duran eşya şehirle gitmez */
+ const kalsin=v=>v.isMaterial||v.isTexture||(Array.isArray(v)?v.length>0&&v.every(q=>q&&q.isObject3D&&kok(q)===U3.sc):v.isObject3D&&kok(v)===U3.sc);
+ U3.birak=function(id){const Y=this.yer[id];if(!Y||!Y.sc||id===this.simdi||id==='istanbul')return;const sc=Y.sc;
+  sc.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.isInstancedMesh)o.dispose();for(const m of o.material?[].concat(o.material):[]){if(m===MAT||m===MATC||m===golgeMat)continue;for(const k in m)if(m[k]&&m[k].isTexture)m[k].dispose();m.dispose()}});
+  golgeler.splice(0,golgeler.length,...golgeler.filter(m=>kok(m)!==sc));
+  for(const k in Y.oz){const v=Y.oz[k];if(v&&(typeof v==='object'||typeof v==='function')&&this[k]===v&&!kalsin(v))delete this[k]}
+  for(const k of AT)delete Y[k];for(const k of Object.keys(Y))if(Y.asil&&!Y.asil.includes(k))delete Y[k];delete Y.oz};
+ const s=U3.sec;U3.sec=function(id){const d=this.simdi,Y=this.yer[id];if(!Y.sc&&!Y.asil){Y.asil=[];Y.asil=Object.keys(Y).concat('yuk','alan','sinir')}s.call(this,id);this.yukL=0;if(d===id)return;this.kon=null;this.n=this.sure=this.kare=0;this.once3=null;
+  for(const q of [d,id]){const i=L.indexOf(q);if(i>=0)L.splice(i,1);if(q!=='istanbul')L.unshift(q)}
+  while(L.length>2)this.birak(L.pop())}}
+
+/* ---------- Şehirden menüyle çıkınca müzik ve yarım bölüm kalmasın ---------- */
+{const cikis=()=>{if(!U3.hazir)return;U3.mod=null;Ney.sus(1)};
+ const e=Game.enter;Game.enter=function(id,at){if(!UCS.includes(id))cikis();return e.call(this,id,at)};
+ const o=Title.open;Title.open=function(m){if(U3.hazir){cikis();U3.sec('istanbul');U3.kp=null}return o.call(this,m)}}
+
+/* ---------- Basılı tutulan çubuk yeni açılan pencerede seçim kaydırmasın ---------- */
+{const o=UI.open;UI.open=function(p){if(Input._rep.d)Input._rep.t=Infinity;return o.call(this,p)}}
+
+/* ---------- Uçuş bitince, şehir kurulurken yazı görünsün ---------- */
+{const c=Game.draw;Game.draw=function(){c.call(this);const id=this.sc&&this.sc.id,u=(id==='ucus'||id==='yolculuk')&&S.port===Voy.to&&U3.hazir&&U3.yer[Voy.to]&&!U3.yer[Voy.to].sc,e=$('#yukle'),h=!(u||U3.yukL);if(e.hidden!==h)e.hidden=h}}
+
+/* ---------- Tek bir hata oyunu dondurmasın ---------- */
+{const l=Game.loop;let n=0;Game.loop=function(t){try{l(t);n=0}catch(e){if(n++<3)console.error(e);if(n>120)U3.yenile();requestAnimationFrame(Game.loop)}}}
+
+/* ================= BAŞLAT ================= */
+if(U3.q.get('eski')!=='1')try{
+  const yok=UCS.filter(id=>!SCN[id]||id!=='istanbul'&&!(U3.yer[id]&&U3.yer[id].kur));if(yok.length)throw new Error('eksik şehir: '+yok);
+  U3.kur();U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1);
+  let z=0;const cv=U3.r.domElement;cv.addEventListener('webglcontextlost',()=>{clearTimeout(z);z=setTimeout(()=>U3.yenile(),5000)});cv.addEventListener('webglcontextrestored',()=>clearTimeout(z));
+  setTimeout(()=>sessionStorage.removeItem('seyyahYenile'),60000);
+  /* internetsiz de açılsın: 3D dosyaları ilk ziyarette saklanır */
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.ready.then(()=>new Promise(r=>setTimeout(r,6000))).then(async()=>{if(!navigator.serviceWorker.controller)return;for(const u of [location.pathname,...[...document.scripts].map(s=>s.src).filter(Boolean)])if(!await caches.match(u,{ignoreSearch:true}))await fetch(u)}).catch(()=>{}))
+}catch(e){console.error(e);U3.hazir=false;if(!document.getElementById('inmedi'))document.body.innerHTML='<p style="color:#fff;font-size:28px;padding:60px">Bu tarayıcı 3D görüntüyü açamadı. <a style="color:#f2a93b" href="./deneme3d.html">Yeniden dene</a> ya da oyunun normal hâlini oyna: <a style="color:#f2a93b" href="./">oyunu aç</a></p>'}

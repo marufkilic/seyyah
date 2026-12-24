@@ -107,7 +107,7 @@ oynat(dt,t){const M=this.mod,F=M&&M.film?M:null,C=M&&M.cati?M.cati:null,P2=M&&M.
   this.tas.forEach((m,i)=>{m.visible=!!(D&&D.e===i&&kmp&&!F);if(m.visible){const y=this.yav;m.position.set(y.x+Math.sin(y.a)*.42,.62,y.z+Math.cos(y.a)*.42);m.rotation.y=y.a}});
   // duman
   const du=!!(F&&F.duman);this.isl.forEach((s,i)=>{s.visible=du;s.material.opacity=.6+Math.sin(t*3+i*2)*.12});this.dum.forEach(m=>{m.visible=du;if(du){const f=(t*.07+m.i/18*3)%1,k=m.i%4;m.position.set(74+k*5+f*14,2+f*34,-34+k*20+f*8);m.scale.setScalar(3+f*9);m.material.opacity=.75*(1-f)}})},
-hedef(){const K=this.kisi,y=this.yav,D=Q&&Q.id==='ara-kamp'?Q.data:null;if(y.x<-44){if(D){if(D.v.every(q=>q))return{x:K.a_rahimK.x,z:K.a_rahimK.z,k:K.a_rahimK,un:1};if(D.e<0&&D.s>=0)return{x:-56,z:3.9,hale:1};const i=D.s>=0?D.s:KAMPQ.findIndex((_,j)=>!D.v[j]),k=K[KAMPQ[i][0]];return{x:k.x,z:k.z,k,un:1}}return{x:-46.6,z:2.6,hale:1}}
+hedef(){const K=this.kisi,y=this.yav,D=Q&&Q.id==='ara-kamp'?Q.data:null;if(y.x<-44){if(D){if(D.v.every(q=>q))return{x:K.a_rahimK.x,z:K.a_rahimK.z,k:K.a_rahimK,un:1};if(D.e<0&&D.s>=0)return{x:-56,z:3.9,hale:1};const i=D.s>=0?D.s:D.e>=0?D.e:KAMPQ.findIndex((_,j)=>!D.v[j]),k=K[KAMPQ[i][0]];return{x:k.x,z:k.z,k,un:1}}return{x:-46.6,z:2.6,hale:1}}
   if(Q?!ARASIRA.includes(Q.id):araBitti())return{x:DURAKAR[0],z:DURAKAR[1],hale:1};const k=K[VEREN[Q?Q.id:enAz(ARASIRA)]];return{x:k.x,z:k.z,k,un:1}}};
 const karsiya=k=>{const y=U3.yav;ugultu(300,500,1.4,.05);Game.fade=1;[y.x,y.z,y.a]=k?[-48.2,2.4,-Math.PI/2]:[-14,2.4,Math.PI/2];U3.pus.x=y.x+(k?1:-1);U3.pus.z=3;U3.yaw=k?Math.PI/2:-Math.PI/2;U3.yawH=null;U3.kp=null;hud()};
 

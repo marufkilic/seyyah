@@ -174,7 +174,7 @@ const Fener3={async film(){const ok=await KasFilm.oyna();U3.kd=ok?1:0;if(!ok)Ney
   async son(){if(Q.data.v.some(q=>!q))return say('k_aygU','Sokak hâlâ karanlık. <b>Fenerleri</b> yakalım.');await say('k_ayg','Bak, sokağımız <b>aydınlandı</b>! Dilimiz yaşıyor.');
     const c=await choose('k_ayg','Bir zulüm görünce ne yaparız?',['Anlatır, dua eder, yardım ederiz','Başımızı çeviririz']);await say('k_ayg',c?'Başımızı çevirirsek zulüm <b>sürer</b>. Anlatır, dua eder, yardım ederiz.':'Evet! Peygamberimiz (s.a.s.) <b>mazlumun yanında</b> olmayı öğretti.');await say('yavuz','<b>Söz!</b> Doğu Türkistan’ı herkese anlatacağım.');dutarCal(.06);await finish('kas-fener');U3.kd=0;Ney.sus(2)}};
 
-SCN.kasgar=()=>{U3.kd=0;U3.sec('kasgar');const gun=()=>!U3.kd,E=[U3.kisiEnt('k_ayg',()=>Fener3.talk()),U3.kisiEnt('k_ipek',()=>Ipek3.talk(),{on:gun}),{...U3.kisiEnt('k_kitap',()=>Sozluk3.talk(),{on:gun}),r:3.6},
+SCN.kasgar=()=>{U3.sec('kasgar');U3.kd=Q&&Q.id==='kas-fener'?1:0;const gun=()=>!U3.kd,E=[U3.kisiEnt('k_ayg',()=>Fener3.talk()),U3.kisiEnt('k_ipek',()=>Ipek3.talk(),{on:gun}),{...U3.kisiEnt('k_kitap',()=>Sozluk3.talk(),{on:gun}),r:3.6},
    {...U3.kisiEnt('k_firin',()=>talk('k_firin','Bu ekmeğin adı <b>nan</b>. Tandırda pişer, çıtır çıtır olur.','Buyur, bir tane de sana! Ekmek <b>paylaşınca</b> güzel.'),{on:gun}),r:3.6},
    U3.kisiEnt('k_at',()=>say('k_at','Kaşgar’da her pazar büyük bir <b>hayvan pazarı</b> kurulur. Atımı sev, çok uysaldır!'),{on:gun}),
    U3.kisiEnt('k_dil',()=>say('k_dil','Başımdaki <b>doppa</b>. Uygur takkesi! Annem işledi.'),{on:gun}),
