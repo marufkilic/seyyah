@@ -1,5 +1,5 @@
 'use strict';
-/* 3D Medine: Mescid-i Nebevî avlusu, Ravza'nın içi, hurma bahçesi ve çöl. Metinler ve kurallar sehirler.js ile aynıdır.
+/* 3D Medine: Mescid-i Nebevî avlusu, Ravza'nın içi ve altın şebeke, hurma bahçesi ve çöl. Metinler ve kurallar sehirler.js ile aynıdır.
    Peygamberler çizilmez, kabir gösterilmez; salavat asla bilgisayara okutulmaz; ibadetin karşılığı altın değildir.
    Yönler gerçektir: +x doğu, -z kuzey. Kıble güneydedir; Yeşil Kubbe yapının güneydoğusunda, minber Ravza'nın batısındadır. */
 const MEDSIRA=['med-ravza','med-deve','med-emin'];
@@ -81,49 +81,78 @@ SCN.medine=()=>{U3.sec('medine');const E=[],k=(id,act,o)=>E.push(U3.kisiEnt(id,a
 const medineyeGit=async()=>{Game.enter('medine','gemi');await arrive('medine')};
 
 /* ================= RAVZA'NIN İÇİ ================= */
+/* Muvâcehe: Hücre-i Saadet'in kıble yüzündeki altın şebeke. Batıdan doğuya üç yuvarlak pencere; içeride yalnız yeşil örtü görünür, kabir çizilmez */
+const MUV=[[18,4.6,.46],[22.4,3.6,.33],[26.2,3.4,.33]],MUVZ=4.5,DUAY=[3,3];
+const SELAMLAR=[['اَلسَّلَامُ عَلَيْكَ يَا رَسُولَ اللّٰهِ','Esselâmü aleyke yâ Resûlallah','Peygamber Efendimiz (s.a.s.)'],['اَلسَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ','Esselâmü aleyke yâ Ebâ Bekir','Hz. Ebû Bekir (r.a.)'],['اَلسَّلَامُ عَلَيْكَ يَا عُمَرُ','Esselâmü aleyke yâ Ömer','Hz. Ömer (r.a.)']];
+const DUALAR=[['Annem ve babam için','Allah’ım, annemi ve babamı koru. Âmin.'],['Bütün çocuklar için','Allah’ım, dünyadaki bütün çocukları koru. Âmin.'],['Hastalar için','Allah’ım, hastalara şifa ver. Âmin.']];
+/* gerçek delikli kafes: çapraz çubuklar, düğümlerde çiçek; delik=[x,y,r] boş bırakılır */
+function kafes3(y,w,h,q,renk,cicek,delik){const nx=Math.round(w/q),ny=Math.round(h/q),a=w/nx,b=h/ny,L=Math.hypot(a,b),A=Math.atan2(b,a),bos=(x,z,k)=>delik&&Math.hypot(x-delik[0],z-delik[1])<delik[2]+k;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=-w/2+(i+.5)*a,z=(j+.5)*b;if(bos(x,z,.02))continue;for(const k of [-1,1])y.ekle(new T3.BoxGeometry(L,q*.13,.05),renk,x,z,k*.012,{r:[0,0,k*A]});y.ekle(new T3.CylinderGeometry(q*.19,q*.19,.1,6),cicek,x,z,0,{r:[Math.PI/2,0,0]})}}
 const RAV=[[-9,4.6],[-3,-3],[3,4.6],[9,-3],[9,4.6]];
-U3.yer.ravza={sinir:[-16,-12,33,23],alan:[[-13.6,13.2,-8.4,7.6]],sira:medSira,yolda:()=>'',hedef:()=>null,sis:'#e8dcc0',
-kur(sc){this.duvar.push([-40,-16.8,-40,40,30],[13.6,40,-40,40,30],[-40,40,9.3,40,30],[-40,40,-40,-10.8,30]);const y=new Yigin(),u=new Yigin(),H=7.6,SX=[-12,-6,0,6,12],SZ=[-6,0,6];sc.fog.near=60;
+U3.yer.ravza={sinir:[-16,-12,47,23],alan:[[-13.6,13.2,-8.4,7.6],[12.6,28.6,3.6,7.6]],sira:medSira,yolda:()=>'',hedef:()=>null,sis:'#e8dcc0',
+kur(sc){this.duvar.push([-40,-16.8,-40,40,30],[13.6,60,-40,2.7,30],[29.6,60,-40,40,30],[-40,60,9.3,40,30],[-40,40,-40,-10.8,30]);const y=new Yigin(),u=new Yigin(),H=7.6,SX=[-12,-6,0,6,12],SZ=[-6,0,6];sc.fog.near=60;
   // yeşil halı: kemer desenli saflar
   this.zemin(-18,18,-12,12,new T3.MeshLambertMaterial({map:doku(1536,1024,(c,W2,H2)=>{c.fillStyle='#2c7450';c.fillRect(0,0,W2,H2);for(let j=0;j<8;j++)for(let i=0;i<20;i++){const X=i*W2/20+6,Y=j*H2/8+8,w=W2/20-12,h=H2/8-16;rr(c,X,Y,w,h,[6,6,w/2,w/2],'#3c8d63');c.strokeStyle='#d9b85c';c.lineWidth=3;c.stroke();star(c,X+w/2,Y+h*.55,13,8,.6,0,'#d9b85c')}})}));
   // sütunlar: beyaz mermer, altın kuşak
   for(const x of SX)for(const z of SZ){const q=new Yigin();q.kutu(1.05,.5,1.05,'#c9a24a',0,0,0);q.sil(.36,.4,3.5,'#f5efdf',0,.5,0,{k:14});for(const h of [1.7,1.86,2.02])q.sil(.4,.4,.09,'#3f8f6a',0,h,0,{k:14});q.sil(.58,.38,.55,'#c9a24a',0,3.9,0,{k:12});q.kutu(1.1,.2,1.1,'#e9d08a',0,4.4,0);const m=q.ag(3,MAT.clone());m.position.set(x,0,z);sc.add(m);this.agac.push({m,x,z,s:.75});this.engel.push({x,z,r:.5})}
   for(const z of SZ)for(let i=0;i<4;i++)cizgiKemer(y,-9+i*6,z,0,5.2,4.6);for(const x of SX)for(const z of [-3,3])cizgiKemer(y,x,z,Math.PI/2,5.2,4.6);
   // kubbeli tavan
-  {const s=new T3.Shape();s.moveTo(-3,-3);s.lineTo(3,-3);s.lineTo(3,3);s.lineTo(-3,3);s.closePath();const d=new T3.Path();d.absarc(0,0,2.3,0,TAU,true);s.holes.push(d);const pl=new T3.ShapeGeometry(s,28);for(let i=-3;i<3;i++)for(let j=-2;j<2;j++){const x=i*6+3,z=j*6+3;u.ekle(pl,'#efe6cf',x,H,z,{r:[Math.PI/2,0,0]});u.hal(2.3,.12,'#c9a24a',x,H-.03,z,{r:[Math.PI/2,0,0],k:28});u.top(2.32,(i+j)%2?'#dfe9dc':'#e9e2c8',x,H,z,{k:24,k2:8,t1:Math.PI/2,s:[1,.72,1]});for(let k=0;k<12;k++){const a=k*TAU/12;u.top(.1,'#c9a24a',x+Math.sin(a)*1.75,H+1.02,z+Math.cos(a)*1.75,{k:6,k2:5});u.top(.07,'#3f8f6a',x+Math.sin(a+.26)*1.15,H+1.4,z+Math.cos(a+.26)*1.15,{k:6,k2:5})}u.top(.24,'#c9a24a',x,H+1.62,z,{k:10,k2:6})}const m=u.ag(0,MATC);sc.add(m)}
-  for(const z of SZ)y.kutu(34,1.2,.5,'#efe6cf',0,H-1.0,z);for(const x of [-18,...SX,18])y.kutu(.5,1.2,24,'#efe6cf',x,H-1.0,0);
+  {const s=new T3.Shape();s.moveTo(-3,-3);s.lineTo(3,-3);s.lineTo(3,3);s.lineTo(-3,3);s.closePath();const d=new T3.Path();d.absarc(0,0,2.3,0,TAU,true);s.holes.push(d);const pl=new T3.ShapeGeometry(s,28);for(let i=-3;i<5;i++)for(let j=-2;j<2;j++){if(i>2&&j<0)continue;const x=i*6+3,z=j*6+3;u.ekle(pl,'#efe6cf',x,H,z,{r:[Math.PI/2,0,0]});u.hal(2.3,.12,'#c9a24a',x,H-.03,z,{r:[Math.PI/2,0,0],k:28});u.top(2.32,(i+j)%2?'#dfe9dc':'#e9e2c8',x,H,z,{k:24,k2:8,t1:Math.PI/2,s:[1,.72,1]});for(let k=0;k<12;k++){const a=k*TAU/12;u.top(.1,'#c9a24a',x+Math.sin(a)*1.75,H+1.02,z+Math.cos(a)*1.75,{k:6,k2:5});u.top(.07,'#3f8f6a',x+Math.sin(a+.26)*1.15,H+1.4,z+Math.cos(a+.26)*1.15,{k:6,k2:5})}u.top(.24,'#c9a24a',x,H+1.62,z,{k:10,k2:6})}const m=u.ag(0,MATC);sc.add(m)}
+  for(const z of SZ)y.kutu(34,1.2,.5,'#efe6cf',0,H-1.0,z);y.kutu(13,1.2,.5,'#efe6cf',24,H-1,6);for(const x of [24,30])y.kutu(.5,1.2,8,'#efe6cf',x,H-1,6);for(const x of [-18,...SX,18])y.kutu(.5,1.2,24,'#efe6cf',x,H-1.0,0);
   // kıble duvarı (güney): pencereler ve mihrap
-  y.kutu(36,H,.4,'#e9dfc6',0,0,10.2,{g:.1});y.kutu(36,1.5,.5,'#3f8f6a',0,0,10.15);y.kutu(36,.14,.56,'#c9a24a',0,1.5,10.15);for(const x of [-15,-9,3,9,15]){y.kutu(1.9,2.6,.5,'#c9a24a',x,2.6,10.15);y.kutu(1.55,2.3,.54,'#cfeaf0',x,2.75,10.15);for(const k of [-.4,0,.4])y.kutu(.07,2.3,.58,'#c9a24a',x+k,2.75,10.15);y.kutu(1.55,.07,.58,'#c9a24a',x,3.9,10.15)}
+  y.kutu(49,H,.4,'#e9dfc6',6.5,0,10.2,{g:.1});y.kutu(49,1.5,.5,'#3f8f6a',6.5,0,10.15);y.kutu(49,.14,.56,'#c9a24a',6.5,1.5,10.15);for(const x of [-15,-9,3,9,15,21,27]){y.kutu(1.9,2.6,.5,'#c9a24a',x,2.6,10.15);y.kutu(1.55,2.3,.54,'#cfeaf0',x,2.75,10.15);for(const k of [-.4,0,.4])y.kutu(.07,2.3,.58,'#c9a24a',x+k,2.75,10.15);y.kutu(1.55,.07,.58,'#c9a24a',x,3.9,10.15)}
   {y.it(-3,0,9.9,Math.PI);y.kutu(3.6,5.6,.5,'#c9a24a',0,0,0);y.kutu(3.2,5.2,.56,'#f5efdf',0,.1,0);y.ekle(kemerGeo(2.9,4.7,1.9,2.6,.3),'#a8483c',0,.1,.24);y.kutu(1.9,2.7,.2,'#2f6b4c',0,.1,.22);y.sil(.95,.95,.2,'#2f6b4c',0,2.7,.22,{r:[Math.PI/2,0,0],k:22});for(const k of [-1.2,1.2]){y.sil(.13,.15,2.6,'#3f8f6a',k,.1,.5,{k:10});y.top(.19,'#c9a24a',k,2.85,.5,{k:10,k2:7})}for(let i=0;i<5;i++)y.ekle(new T3.CylinderGeometry(.18,.18,.1,8),'#c9a24a',-1.2+i*.6,4.95,.32,{r:[Math.PI/2,0,0]});y.cik();this.engel.push({k:[-5,-1,8.6,11]})}
   // minber: Ravza'nın batı ucunda, basamakları kuzeye iner
   {y.it(-14.9,0,5.4);for(let i=0;i<7;i++)y.kutu(1.5,.36*(i+1),.62,'#f5efdf',0,0,-2+i*.62);for(const k of [-.8,.8]){for(let i=0;i<7;i++)y.kutu(.12,.36*(i+1)+.75,.64,i%2?'#c9a24a':'#e9d08a',k,0,-2+i*.62)}for(const a of [-.75,.75])for(const b of [2.3,3.6])y.sil(.09,.1,5,'#c9a24a',a,0,b,{k:8});y.kutu(1.75,2.5,1.5,'#f5efdf',0,0,2.95);y.kutu(1.9,.3,1.7,'#c9a24a',0,4.7,2.95);const c=new T3.ConeGeometry(1,1,8);y.ekle(c,'#3f8f6a',0,5.7,2.95,{s:[1.1,1.5,1.1]});y.top(.16,P.saf,0,6.5,2.95,{k:8,k2:6});for(const k of [-.75,.75])y.sil(.08,.1,3.1,'#c9a24a',k,0,-2.4,{k:8});y.kutu(1.75,.3,.3,'#c9a24a',0,3,-2.4);y.cik();this.engel.push({k:[-16.2,-13.6,2.6,9.4]})}
-  // doğuda yeşil ve altın kafes
-  {const m=new T3.Mesh(new T3.PlaneGeometry(20.6,5),new T3.MeshLambertMaterial({map:doku(1280,320,(c,W2,H2)=>{c.fillStyle='#1f5940';c.fillRect(0,0,W2,H2);for(let j=0;j<7;j++)for(let i=0;i<28;i++)star(c,(i+.5)*W2/28,(j+.5)*H2/7,20,8,.62,0,'#c9a24a');for(let j=0;j<7;j++)for(let i=0;i<28;i++)star(c,(i+.5)*W2/28,(j+.5)*H2/7,9,8,.62,0,'#1f5940')})}));m.rotation.y=-Math.PI/2;m.position.set(14.4,2.6,0);sc.add(m);y.kutu(.4,7.6,24,'#e9dfc6',15,0,0);for(let i=0;i<5;i++){y.kutu(.36,5.3,.36,'#c9a24a',14.3,0,-10+i*5)}for(const h of [0,5.05])y.kutu(.4,.3,20.6,'#e9d08a',14.3,h,0)}
+  // doğuda Hücre-i Saadet: batı yüzü yeşil kafes, kıble yüzü altın şebeke; ikisinin ardında yeşil örtü
+  {this.zemin(14.1,31,2.1,12,new T3.MeshLambertMaterial({map:doku(512,512,(c,W2)=>{c.fillStyle='#e9dfc8';c.fillRect(0,0,W2,W2);for(const [x,z] of [[0,0],[256,256]]){c.fillStyle='#f4ecd9';c.fillRect(x,z,256,256)}c.strokeStyle='#c9a24a';c.lineWidth=5;c.strokeRect(0,0,256,256);c.strokeRect(256,256,256,256)},[4,2.4])}),.006);
+  const A='#e2b23c',AK='#b98a2a',AA='#f6d676',Y1='#1d5a41',ORT='#16452f';y.kutu(15.6,H,.2,ORT,22.6,0,1.25);y.kutu(.2,H,13,ORT,15,0,-5.2);for(let i=0;i<30;i++)y.kap(.1,4.6,i%2?'#1c5239':'#123a28',14.9+i*.52,2.5,1.38);y.kutu(15.4,.34,.06,A,22.6,3.5,1.5);
+  y.kutu(16,H-4.9,1,'#efe6cf',22.4,4.9,1.72);y.kutu(1,H-4.9,13.6,'#efe6cf',14.7,4.9,-4.6);y.kutu(16.1,.24,1.14,A,22.4,4.9,1.72);y.kutu(1.14,.24,13.7,A,14.7,4.9,-4.6);y.kutu(16.02,.7,1.04,Y1,22.4,5.3,1.72);for(let i=0;i<31;i++)y.ekle(new T3.CylinderGeometry(.17,.17,.08,8),A,14.9+i*.52,5.65,2.26,{r:[Math.PI/2,0,0]});
+  // batı yüzü (Ravza'ya bakar)
+  for(let i=0;i<4;i++){const z=-9.2+i*3.1;y.it(14.35,0,z,-Math.PI/2);y.kutu(2.9,.9,.2,Y1,0,0,0);for(const k of [-.95,0,.95])y.kutu(.8,.55,.24,'#2a7355',k,.17,0);y.kutu(2.95,.1,.26,A,0,.9,0);y.cik();const v=new Yigin();kafes3(v,2.8,3.8,.36,'#2f7f5c',A);const m=v.ag(1);m.position.set(14.35,1,z);m.rotation.y=-Math.PI/2;sc.add(m)}for(let i=0;i<5;i++){const z=-10.75+i*3.1;y.sil(.17,.17,4.9,AK,14.3,0,z,{k:10});for(const h of [.05,1.02,4.6])y.sil(.23,.23,.16,AA,14.3,h,z,{k:10})}
+  // kıble yüzü: altın şebeke
+  const yuz=(x,w,r,i)=>{const v=new Yigin(),DY=1.12;kafes3(v,w-.34,3.9,.3,A,AA,r?[0,DY-.0,r+.3]:null);if(r){v.ekle(new T3.RingGeometry(r,r+.42,40),A,0,DY,.06);v.hal(r+.02,.07,AA,0,DY,.1,{k:36});v.hal(r+.42,.05,AK,0,DY,.08,{k:36});const n=r>.4?16:12;for(let k=0;k<n;k++){const a=k*TAU/n;v.top(.055,AA,Math.sin(a)*(r+.22),DY+Math.cos(a)*(r+.22),.09,{k:8,k2:6})}v.ekle(new T3.CircleGeometry(r+.28,32),'#0d2a1e',0,DY,-.2);}
+    const m=v.ag(1);m.position.set(x,1,2.2);sc.add(m);y.kutu(w-.2,.94,.22,AK,x,0,2.2);const u2=Math.max(1,Math.round(w/1.2));for(let k=0;k<u2;k++){const X=x+(k-(u2-1)/2)*(w-.4)/u2;y.kutu((w-.4)/u2-.14,.62,.28,Y1,X,.16,2.2);y.ekle(new T3.CylinderGeometry(.19,.19,.32,8),A,X,.47,2.2,{r:[Math.PI/2,0,0]})}y.kutu(w-.1,.12,.32,AA,x,.94,2.2);
+    if(r){for(const k of [-1,1])y.kutu(.09,2.7,.13,AA,x+k*(w/2-.42),1.05,2.24);const g2=kemerTasi(w/2-.42,0,Math.PI);y.it(x,3.05,2.24,0,1);y.ekle(new T3.TorusGeometry(w/2-.42,.075,8,30,Math.PI),AA,0,-.0,0,{s:[1,.72,1]});y.cik();const l=yaziLevha(SELAMLAR[i][2],i?2.5:3.3,.44,'#1d5a41','#ffe9a8',i?74:66);l.position.set(x,2.98,2.4);sc.add(l)}};
+  yuz(15.15,1.1);MUV.forEach(([x,w,r],i)=>yuz(x,w,r,i));yuz(28.8,1.8);for(const x of [14.55,15.7,20.45,24.35,27.95,29.75]){y.sil(.2,.22,4.9,A,x,0,2.28,{k:12});for(const h of [0,1,2.9,4.55])y.sil(.29,.29,.2,AA,x,h,2.28,{k:12})}
+  // doğu kapısı ve küçük kandiller
+  y.kutu(.4,H,9,'#e9dfc6',30.2,0,6,{g:.1});y.kutu(.3,4,2.9,'#c9a24a',30,0,6);y.kutu(.34,3.7,2.5,'#dff0ee',29.98,0,6);for(const z of [5.2,6,6.8])y.kutu(.4,3.7,.08,'#c9a24a',29.95,0,z);
+  const mk=new T3.MeshBasicMaterial({color:'#ffe9a8'});for(const x of [16.3,20.3,24.3,28.1]){y.sil(.015,.015,3.3,AK,x,4.3,5.6,{k:5});y.sil(.24,.17,.08,A,x,4.25,5.6,{k:10});const k=new T3.Mesh(new T3.SphereGeometry(.19,12,9),mk);k.position.set(x,4.08,5.6);sc.add(k)}
+  this.selamY=MUV.map(q=>{const m=new T3.Mesh(new T3.CircleGeometry(1.15,32),new T3.MeshBasicMaterial({color:'#ffd873',transparent:true,opacity:0,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(q[0],.03,MUVZ);sc.add(m);return m})}
   // batı ve kuzey: süren revaklar
   y.kutu(.4,H,24,'#e0d4b8',-17.6,0,0,{g:.12});y.kutu(36,H,.4,'#e0d4b8',0,0,-11.6,{g:.12});for(let i=0;i<6;i++){y.kutu(2.4,3.6,.3,'#8a7a5c',-15+i*6,0,-11.45);y.sil(1.2,1.2,.3,'#8a7a5c',-15+i*6,3.6,-11.45,{r:[Math.PI/2,0,0],k:20})}
   const g3=y.ag(2);sc.add(g3);
   // sessizce oturan ziyaretçiler
-  {const v=new Yigin(),L=[[-7.2,-6.4,0],[-4.6,-6.6,1],[-1.6,7.2,2],[5.6,-7,3],[1.8,-7.2,4],[11.4,-7,5],[6.4,7.2,0],[-10.8,-7,2]],mt=new T3.MeshLambertMaterial({vertexColors:true});for(const [x,z,i] of L){const m=new T3.Mesh(haciGeo(HACI[i]),mt);m.position.set(x,-.36,z);m.castShadow=true;sc.add(m);this.engel.push({x,z,r:.45})}}
+  {const v=new Yigin(),L=[[-7.2,-6.4,0],[-4.6,-6.6,1],[-1.6,7.2,2],[5.6,-7,3],[1.8,-7.2,4],[11.4,-7,5],[6.4,7.2,0],[-10.8,-7,2]],mt=new T3.MeshLambertMaterial({vertexColors:true});for(const [x,z,i] of L){const m=new T3.Mesh(haciGeo(HACI[i]),mt);m.position.set(x,-.36,z);m.castShadow=true;sc.add(m);this.engel.push({x,z,r:.45})}for(const [x,i] of [[15.2,2],[28.2,0]]){const m=new T3.Mesh(haciGeo(HACI[i]),mt);m.position.set(x,0,3.6);m.rotation.y=Math.PI;m.castShadow=true;sc.add(m);this.engel.push({x,z:3.6,r:.5})}}
   // kandiller
   this.kandil3=RAV.map(([x,z])=>{const k=new T3.Group(),v=new Yigin();v.sil(.015,.015,3.6,'#b98a35',0,.35,0,{k:5});v.sil(.36,.26,.09,'#c9a24a',0,.28,0,{k:12});v.sil(.1,.2,.12,'#c9a24a',0,-.42,0,{k:12});for(let i=0;i<6;i++){const a=i*TAU/6;v.sil(.012,.012,.62,'#c9a24a',Math.sin(a)*.31,-.33,Math.cos(a)*.31,{k:4})}k.add(v.ag(1));k.cam=new T3.Mesh(new T3.SphereGeometry(.28,16,12),new T3.MeshBasicMaterial({color:'#8fa09a'}));k.cam.scale.y=1.15;k.add(k.cam);
     k.hl=new T3.Sprite(new T3.SpriteMaterial({map:doku(128,128,c=>{const q=c.createRadialGradient(64,64,4,64,64,64);q.addColorStop(0,'rgba(255,236,170,.95)');q.addColorStop(.35,'rgba(255,214,120,.4)');q.addColorStop(1,'rgba(255,200,90,0)');c.fillStyle=q;c.fillRect(0,0,128,128)}),transparent:true,depthWrite:false,blending:T3.AdditiveBlending,fog:false}));k.add(k.hl);k.yer=new T3.Mesh(new T3.CircleGeometry(2.6,32),new T3.MeshBasicMaterial({color:'#ffd873',transparent:true,opacity:0,depthWrite:false}));k.yer.rotation.x=-Math.PI/2;k.yer.position.y=-2.97;k.add(k.yer);k.position.set(x,3,z);sc.add(k);return k})},
-oynat(dt,t){this.pus.kok.visible=false;this.gok.visible=this.bulut.visible=false}};
+oynat(dt,t){this.pus.kok.visible=false;this.gok.visible=this.bulut.visible=false;const M=this.mod,e=M&&M.eller||0;if(e>.01)this.yav.kol.forEach((k,i)=>{k.rotation.x=lerp(k.rotation.x,-1.35,e);k.rotation.z=lerp(k.rotation.z,i?.1:-.1,e)})}};
 U3.icDis=function(ic){this.pus.kok.visible=!ic;this.gok.visible=this.bulut.visible=!ic;this.yarim.intensity=1.55;this.gunes.intensity=2.5;this.gok.material.color.set('#ffffff')};
 
 {const eski={R:Ravza.oyna,D:Deve.oyna},uc=()=>U3.hazir&&Game.sc&&Game.sc.uc;
 /* başka bir yerde geçen bölüm: oraya geç, oyna, aynı yere dön */
 const yerde=async(yer,kur,m)=>{const y=U3.yav,g3=[y.x,y.z,y.a,U3.yaw],d=U3.simdi;U3.sec(yer);U3.kp=null;kur();Game.fade=1;const ok=await U3.bolum(m);U3.sec(d);U3.icDis(false);[y.x,y.z,y.a,U3.yaw]=g3;U3.pus.x=y.x+1;U3.pus.z=y.z+.6;U3.kp=null;U3.son=null;U3.izT=0;y.kok.rotation.x=0;Game.fade=1;hud();return ok};
 
-/* ---- Ravza: sakin yürüyüş, beş kandil, beş salavat ---- */
-Ravza.oyna=function(){if(!uc())return eski.R.call(this);const y=U3.yav,on=[0,0,0,0,0];let n=0,son=0,isik=0,ip=0;const goster=q=>bas3(`${kac(n,5)}<br>${q}`),en=()=>RAV.map((p,i)=>({i,d:Math.hypot(p[0]-y.x,p[1]-y.z)})).filter(q=>!on[q.i]).sort((a,b)=>a.d-b.d)[0];
-  return yerde('ravza',()=>{y.x=-9.4;y.z=-2.6;y.a=Math.PI/2;U3.yaw=-Math.PI/2;U3.icDis(true)},{yuru:1,D:5.6,Y:2.75,hiz:()=>3.5,ipucu:`<span>${g('MOVE')} Yavaşça yürü</span><span>${g('A')} Salavat getir</span>`,
-    init(){goster('Bir kandilin altına yürü')},
-    hedef:()=>{const e=!son&&en();return e?{x:RAV[e.i][0],z:RAV[e.i][1],hale:1}:null},
-    tikla(p){const e=en();if(e&&e.d<1.9)this.A();else U3.yere(p)},
-    A(){if(son)return;const e=en();if(!e||e.d>1.9){goster('Sönük bir kandilin altında dur');return}on[e.i]=.01;n++;ip=0;U3.dua(SALAVAT[0],SALAVAT[1],'salavat',2800);goster(n===5?'Bütün kandiller yandı':'Kandil yandı. Sıradakine yürü');if(n===5)son=.01},
-    durum:()=>({n,on}),
-    tik(dt,t){const e=en();if(!son&&e&&e.d<1.9){if(!ip){ip=1;goster(`${g('A')} ile <b>salavat</b> getir`)}}else if(ip&&!son){ip=0;goster('Bir kandilin altına yürü')}
-      on.forEach((q,i)=>{if(q)on[i]=lerp(q,1,1-Math.pow(.12,dt));const k=U3.kandil3[i],a=on[i];k.rotation.z=Math.sin(t*.8+i)*.02;k.cam.material.color.set('#8fa09a').lerp(_c2.set('#ffe9a8'),a);k.hl.scale.setScalar(.01+a*(4.4+Math.sin(t*3+i)*.15));k.yer.material.opacity=a*.26});
+/* ---- Ravza: beş kandilde salavat, cennet bahçesinde Allah'a dua, altın şebekenin önünde üç selam ---- */
+if(U3.q.get('eski')!=='1')QUESTS['med-ravza'].iy=()=>'🤍 Beş salavat, bir dua, üç selam';
+Ravza.oyna=function(){if(!uc())return eski.R.call(this);const y=U3.yav,on=[0,0,0,0,0],se=[0,0,0];let n=0,k=0,ph='kandil',son=0,isik=0,ip=-1,dur=0;const goster=q=>bas3(q),en=()=>RAV.map((p,i)=>({i,d:Math.hypot(p[0]-y.x,p[1]-y.z)})).filter(q=>!on[q.i]).sort((a,b)=>a.d-b.d)[0];
+  // sıradaki yer: [x,z,yakınlık,uzaktayken,yakındayken]
+  const yer=()=>{if(son)return null;if(ph==='kandil'){const e=en();return e&&[...RAV[e.i],1.9,`${kac(n,5)}<br>${n?'Sıradaki kandile yürü':'Bir kandilin altına yürü'}`,`${kac(n,5)}<br>${g('A')} ile <b>salavat</b> getir`]}
+    if(ph==='dua')return[...DUAY,1.5,'Burası <b>cennet bahçesi</b>.<br>Işıklı yere yürü',`${g('A')} ile Allah’a <b>dua</b> et`];return[MUV[k][0],MUVZ,1.3,`${kac(k,3)}<br>${k?'Bir adım sağa geç':'<b>Altın şebekeye</b> yürü'}`,`${kac(k,3)}<br>${g('A')}: ${['Peygamber Efendimize (s.a.s.)','Hz. Ebû Bekir’e','Hz. Ömer’e'][k]} <b>selam</b> ver`]};
+  const uzak=q=>Math.hypot(q[0]-y.x,q[1]-y.z);
+  return yerde('ravza',()=>{y.x=-9.4;y.z=-2.6;y.a=Math.PI/2;U3.yaw=-Math.PI/2;U3.icDis(true)},{yuru:1,D:5.6,Y:2.75,eller:0,hiz:()=>dur>0||son?.01:3.5,ipucu:`<span>${g('MOVE')} Yavaşça yürü</span><span>${g('A')} Salavat, dua, selam</span>`,
+    init(){ip=-1},
+    hedef:()=>{const q=dur>0?null:yer();return q?{x:q[0],z:q[1],hale:1}:null},
+    tikla(p){const q=yer();if(q&&uzak(q)<q[2])this.A();else U3.yere(p)},
+    async A(){const q=yer();if(!q||dur>0)return;if(uzak(q)>q[2]){toast(ph==='kandil'?'Sönük bir kandilin altında dur.':'Işıklı yere yürü.',1600);return}Game.path=null;ip=-1;
+      if(ph==='kandil'){on[en().i]=.01;n++;U3.dua(SALAVAT[0],SALAVAT[1],'salavat',2800);if(n===5)ph='dua';return}
+      if(ph==='dua'){dur=1e9;y.x=DUAY[0];y.z=DUAY[1];y.a=0;let ty=-.5;this.kam=()=>[DUAY[0]-1.7,2.2,DUAY[1]+4,DUAY[0],ty,DUAY[1]];this.el=1;U3.kp=null;Game.fade=.6;const c=await choose('osman','Dua, <b>Allah’a</b> edilir. Ellerini aç. Kimin için dua edelim?',DUALAR.map(v=>v[0]));if(U3.mod!==this)return;ty=1.05;U3.dua('اٰمِينَ',DUALAR[c][1],null,3400);goster('Kıbleye döndük, dua ediyoruz');dur=3.4;ph='selam';return}
+      const [ar,tr]=SELAMLAR[k],X=MUV[k][0];y.x=X;y.z=MUVZ;y.a=Math.PI;this.kam=()=>[X+.9,2.35,9,X,1.75,2.2];U3.dua(ar,tr,null,2900);se[k]=.01;k++;dur=2.7;goster(`${kac(k,3)}<br>${SELAMLAR[k-1][2]}`);if(k===3)son=.01},
+    durum:()=>({n,on,k,ph,dur}),
+    kapat(){this.el=this.eller=0},
+    tik(dt,t){this.eller=lerp(this.eller,this.el?1:0,1-Math.pow(.02,dt));if(dur>0&&dur<1e8){dur-=dt;if(dur<=0&&!son){this.kam=null;this.el=0;U3.kp=null;Game.fade=.5;U3.yaw=ph==='selam'&&k?0:-Math.PI/2;if(ph==='selam'&&!k)toast('Şimdi Peygamberimize (s.a.s.) <b>selam</b> verelim.',3200)}}
+      const q=dur>0?null:yer();if(q){const v=uzak(q)<q[2]?1:0,a=ph+k+n+v;if(a!==ip){ip=a;goster(q[3+v])}}
+      on.forEach((q,i)=>{if(q)on[i]=lerp(q,1,1-Math.pow(.12,dt));const k=U3.kandil3[i],a=on[i];k.visible=k.position.distanceTo(U3.cam.position)>2.1;k.rotation.z=Math.sin(t*.8+i)*.02;k.cam.material.color.set('#8fa09a').lerp(_c2.set('#ffe9a8'),a);k.hl.scale.setScalar(.01+a*(4.4+Math.sin(t*3+i)*.15));k.yer.material.opacity=a*.26});se.forEach((q,i)=>{if(q)se[i]=lerp(q,1,1-Math.pow(.12,dt));U3.selamY[i].material.opacity=se[i]*.4});
       isik=lerp(isik,n/5,1-Math.pow(.2,dt));U3.yarim.intensity=1.5+isik*1;U3.gunes.intensity=.7+isik*.7;if(son){son+=dt;if(son>3.6){son=-1e9;this.bit(true)}}}})};
 
 /* ---- Deve turu: çölde serbestçe dolaş, on hurma topla ---- */

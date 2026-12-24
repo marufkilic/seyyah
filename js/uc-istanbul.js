@@ -232,7 +232,7 @@ U3.guncelle=function(dt){
     else if(Game.path){const e=Game.goal;Game.path=null;Game.goal=null;if(e&&this.uzak(e)<e.r+.6)return Game.use(e)}}
   let hiz=6;if(M&&M.hiz)hiz=M.hiz();if(Y.once){const q=Y.once.call(this,vx,vz,t);if(q){hiz=q[0];if(q[1])vx=vz=0}}
   const n=Math.hypot(vx,vz),ox=y.x,oz=y.z;
-  if(n>.05){const h=hiz*dt,X=y.x+vx*h,Z=y.z+vz*h;if(this.serbest(X,Z)){y.x=X;y.z=Z}else if(this.serbest(X,y.z))y.x=X;else if(this.serbest(y.x,Z))y.z=Z;else{const s=.75*h;for(const k of [1,-1]){const X2=y.x-vz*s*k,Z2=y.z+vx*s*k;if(this.serbest(X2,Z2)&&this.serbest(X2+vx*.5,Z2+vz*.5)){y.x=X2;y.z=Z2;break}}}
+  if(n>.05){const h=hiz*dt,X=y.x+vx*h,Z=y.z+vz*h;if(this.serbest(X,Z)){y.x=X;y.z=Z}else if(this.serbest(X,y.z))y.x=X;else if(this.serbest(y.x,Z))y.z=Z;else{/* önü kapalıysa en yakın açık yana doğru kay */const s=.75*h;kay:for(const q of [s,.35,.7,1.05])for(const k of [1,-1]){const X2=y.x-vz*s*k,Z2=y.z+vx*s*k,X3=y.x-vz*q*k,Z3=y.z+vx*q*k;if(this.serbest(X2,Z2)&&this.serbest(X3,Z3)&&this.serbest(X3+vx*.5,Z3+vz*.5)){y.x=X2;y.z=Z2;break kay}}}
     y.a+=aci(y.a,Math.atan2(vx,vz))*(1-Math.pow(.0002,dt))}
   if(M&&!UI.top())M.tik(dt,t);
   if(!(M&&!M.yuru)&&!this.serbest(y.x,y.z)){for(let k=1;k<30;k++){let ok=0;for(let a=0;a<8;a++){const X=y.x+Math.cos(a*.785)*k*.2,Z=y.z+Math.sin(a*.785)*k*.2;if(this.serbest(X,Z)){y.x=X;y.z=Z;ok=1;break}}if(ok)break}}
