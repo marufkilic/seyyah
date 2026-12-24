@@ -149,7 +149,7 @@ U3.seviye=function(n){this.sev=clamp(n,0,3);const g=this.gunes;if(n>=1&&g.shadow
 U3.sinir=[-42,-88,85,89]; // ızgaranın köşesi ve boyu
 U3.serbest=function(x,z,gecit){
   const M=this.mod&&this.mod.alan;if(M&&!gecit&&(x<M[0]||x>M[1]||z<M[2]||z>M[3]))return false;
-  let ic=false;for(const a of this.alan)if(x>=a[0]&&x<=a[1]&&z>=a[2]&&z<=a[3]){ic=true;break}
+  let ic=false;for(const a of this.alan)if(x>a[0]-.002&&x<a[1]+.002&&z>a[2]-.002&&z<a[3]+.002){ic=true;break}
   if(!ic&&this.ozelYer)ic=this.ozelYer(x,z,gecit);
   if(!ic||this.cit&&this.cit(x,z))return false;
   for(const e of this.engel){if(e.k){if(x>e.k[0]-.3&&x<e.k[1]+.3&&z>e.k[2]-.3&&z<e.k[3]+.3)return false}else if((x-e.x)**2+(z-e.z)**2<(e.r+.3)**2)return false}

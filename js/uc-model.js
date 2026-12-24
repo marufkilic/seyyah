@@ -31,8 +31,8 @@ const doku=(w,h,fn,tekrar)=>{const c=document.createElement('canvas');c.width=w;
 const yaziLevha=(txt,w,h,zem,renk,px=90)=>new T3.Mesh(new T3.PlaneGeometry(w,h),new T3.MeshLambertMaterial({map:doku(Math.round(160*w/h),160,(c,W2,H2)=>{c.fillStyle=zem;c.fillRect(0,0,W2,H2);c.fillStyle=renk;c.font=`bold ${px}px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText(txt,W2/2,H2/2+4,W2-30)})}));
 
 /* ---------- Kişi: oyuncak gibi büyük başlı; yüzü +z'ye bakar ---------- */
-function kisiYap(who){
-  const p=CAST[who],kok=new T3.Group(),gov=new T3.Group();kok.add(gov);
+function kisiYap(who,giy){
+  const p=who==='yavuz'?{...CAST[who],...KIY[giy||Kiy.su()].p}:CAST[who],E=p.ek||{},kok=new T3.Group(),gov=new T3.Group();kok.add(gov);
   if(p.cat)return kediYap();
   const ps={kok,gov,kol:[],bacak:[],kid:!!p.kid};
   // gövde
@@ -43,12 +43,12 @@ function kisiYap(who){
   if(p.apron)b.sil(.232,p.skirt?.4:.295,.6,p.apron,0,.4,0,{a0:-.75,a1:1.5,acik:1});
   if(p.scarf)b.hal(.17,.065,p.scarf,0,1.1,.01,{r:[Math.PI/2,0,0]});
   if(p.bag){b.hal(.33,.022,'#6d4526',0,.86,0,{r:[.1,0,.72],s:[.82,1,1.05]});b.kutu(.26,.24,.13,'#7a4a29',-.24,.44,-.17,{r:[0,.7,0]});b.kutu(.27,.11,.14,'#8f5b36',-.24,.58,-.17,{r:[0,.7,0]})}
-  gov.add(b.ag(3,MATC));
-  if(p.scarf){const s=new Yigin();s.kutu(.13,.42,.035,p.scarf,0,-.42,0,{g:.15});const m=s.ag(1);m.position.set(.08,1.1,-.19);m.rotation.x=.35;gov.add(m);ps.atki=m}
+  if(E.gov)E.gov(b);ps.govM=b.ag(3,MATC);gov.add(ps.govM);
+  if(p.scarf&&!p.duz){const s=new Yigin();s.kutu(.13,.42,.035,p.scarf,0,-.42,0,{g:.15});if(E.atki)E.atki(s);const m=s.ag(1);m.position.set(.08,1.1,-.19);m.rotation.x=.35;gov.add(m);ps.atki=m}
   // kollar ve bacaklar
   for(const k of [-1,1]){
-    const a=new Yigin();a.kap(.078,.3,p.top,0,-.19,0);a.top(.082,p.skin,0,-.43,.01);const m=a.ag(1);m.position.set(k*.27,1.03,0);m.rotation.z=k*.16;gov.add(m);ps.kol.push(m);
-    const l=new Yigin();l.kap(.095,.26,p.pants,0,-.2,0);l.top(.115,'#3b2a22',0,-.42,.05,{s:[1,.68,1.45]});const n=l.ag(1);n.position.set(k*.125,.5,0);kok.add(n);ps.bacak.push(n)}
+    const a=new Yigin();a.kap(.078,.3,p.kolR||p.top,0,-.19,0);a.top(.082,p.skin,0,-.43,.01);if(E.kol)E.kol(a,k);const m=a.ag(1);m.position.set(k*.27,1.03,0);m.rotation.z=k*.16;gov.add(m);ps.kol.push(m);
+    const l=new Yigin();l.kap(.095,.26,p.pants,0,-.2,0);l.top(.115,p.pab||'#3b2a22',0,-.42,.05,{s:[1,.68,1.45]});const n=l.ag(1);n.position.set(k*.125,.5,0);kok.add(n);ps.bacak.push(n)}
   // baş
   const h=new Yigin(),H0=p.hair,on=Math.PI/2;
   h.top(.36,p.skin,0,0,0,{k:22,k2:16,s:[1,.98,.96]});
@@ -67,7 +67,7 @@ function kisiYap(who){
   h.top(.036,p.skin,0,-.045,.36);
   if(p.mous)for(const k of [-1,1])h.top(.075,H0,k*.058,-.105,.33,{s:[1.15,.5,.5],r:[0,0,k*-.25]});
   h.hal(p.uz?.06:.075,.014,'#8a3b2c',0,p.uz?-.2:p.mous?-.14:-.1,p.uz?.315:.325,{a:Math.PI*.8,r:[.25,0,Math.PI*(p.uz?.1:1.1)]}); // uz: üzgün yüz
-  const bas=h.ag(1);bas.position.y=1.42;gov.add(bas);ps.bas=bas;
+  if(E.bas)E.bas(h,tepe);const bas=h.ag(1);bas.position.y=1.42;gov.add(bas);ps.bas=bas;
   const s=p.kid?.82:1;kok.scale.setScalar(s);if(p.kid)bas.scale.setScalar(1.12);
   ps.boy=(1.42+.5)*s;golgeEkle(kok,.36);return ps}
 const golgeler=[];
