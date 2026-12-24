@@ -45,7 +45,8 @@ const SOZ3=[['ETMEK','Ekmek',-8.6,11.9,'<b>Etmek</b>, bugün <b>ekmek</b> dediğ
 /* fenerler: [x, z, Uygurca, Türkçe, yanlış seçenek] */
 const FEN3=[[14,1.9,'ana','Anne','Ağaç'],[8.6,7.4,'nan','Ekmek','Deniz'],[-4.4,5.4,'yultuz','Yıldız','Balık'],[-11.4,8.4,'kitab','Kitap','Ayakkabı'],[1.2,-6.4,'dost','Arkadaş','Kuş']];
 
-U3.yer.kasgar={sinir:[-38,-16,76,38],alan:[[-14.6,14.9,-10.8,17.3],[-19,-14,-1.7,1.7],[-32.6,-18,-8.4,8.4],[14.4,33.6,-2.2,2.4]],sira:()=>U3.kd?'kas-fener':enAz(KASSIRA),yolda:'Kaşgar’ı gez',sis:'#f2dfbe',hava:{gok:['#fce2b2','#b9d9e6','#5b9fd4'],yarim:['#eef4ff','#d9b184',1.6],gunes:['#fff0cc',2.4],bulut:1},
+const kasBitti=()=>KASSIRA.every(k=>S.q[k])&&!S.q['ara-cati'];
+U3.yer.kasgar={sinir:[-38,-16,76,38],alan:[[-14.6,14.9,-10.8,17.3],[-19,-14,-1.7,1.7],[-32.6,-18,-8.4,8.4],[14.4,33.6,-2.2,2.4]],sira:()=>U3.kd?'kas-fener':kasBitti()?null:enAz(KASSIRA),get yolda(){return kasBitti()?'Arakan’a gitmek için durağa git':'Kaşgar’ı gez'},sis:'#f2dfbe',hava:{gok:['#fce2b2','#b9d9e6','#5b9fd4'],yarim:['#eef4ff','#d9b184',1.6],gunes:['#fff0cc',2.4],bulut:1},
 kur(sc){const y=new Yigin(),u=new Yigin(),R=seeded(83);U3.kd=0;
   this.zemin(-300,300,-300,300,new T3.MeshLambertMaterial({color:'#d2b684'}),-.1);this.zemin(-15,16,-13,20,tasYer('#b59a72',['#dcc49a','#d2b98c','#e4cfa8'],[7,7],3),0);this.zemin(-34,-17,-10,10,tasYer('#b59a72',['#e2cfa6','#d9c497','#eadab6'],[4,5],8),.002);this.zemin(-18,-14,-2,2,tasYer('#a98e66',['#d2b98c','#dcc49a'],[1,1],8),.006);this.zemin(15,38,-3.6,3.8,tasYer('#a88c66',['#cfb386','#c5a87a','#d9c096'],[6,2],4),.002);
   // Îdgâh Camii: sarı tuğla cephe, büyük kapı, iki minare (doğuya bakar)
@@ -119,7 +120,7 @@ oynat(dt,t){const M=this.mod,F=M&&M.film,I=M&&M.ipek,K=this.kisi,H=this.halk3,D=
   // sözlük halkaları
   const Z=M&&M.soz;this.sozH.forEach((m,i)=>{m.visible=!!Z&&!Z.v[i];m.scale.setScalar(1+Math.sin(t*4+i)*.05)});
   if(!M&&!this.kd&&t>(this.susT||0)){this.susT=t+6.4;const d=Math.hypot(this.yav.x-21,this.yav.z+2);if(d<11)dutarCal(.035*(1-d/12))}},
-hedef(){const K=this.kisi,D=Q&&Q.id==='kas-fener'?Q.data:null,y=this.yav;if(Q&&!KASSIRA.includes(Q.id))return{x:DURAKKS[0],z:DURAKKS[1],hale:1};if(D){const L=FEN3.map((q,i)=>[Math.hypot(q[0]-y.x,q[1]-y.z),i]).filter(q=>!D.v[q[1]]).sort((a,b)=>a[0]-b[0]);if(L.length){const q=FEN3[L[0][1]];return{x:q[0],z:q[1]+.9,hale:1}}}const k=K[VEREN[Q?Q.id:enAz(KASSIRA)]];return{x:k.x,z:k.z,k,un:1}}};
+hedef(){const K=this.kisi,D=Q&&Q.id==='kas-fener'?Q.data:null,y=this.yav;if(Q?!KASSIRA.includes(Q.id):!this.kd&&kasBitti())return{x:DURAKKS[0],z:DURAKKS[1],hale:1};if(D){const L=FEN3.map((q,i)=>[Math.hypot(q[0]-y.x,q[1]-y.z),i]).filter(q=>!D.v[q[1]]).sort((a,b)=>a[0]-b[0]);if(L.length){const q=FEN3[L[0][1]];return{x:q[0],z:q[1]+.9,hale:1}}}const k=K[VEREN[Q?Q.id:enAz(KASSIRA)]];return{x:k.x,z:k.z,k,un:1}}};
 
 /* ---- atlas ipeği: beyaz kalacak yeri bağla, sonra boyaya batır ---- */
 const Ipek3={async talk(){const id='kas-ipek';if(!S.q[id])await talk('k_ipek','Hoş geldin! Ben <b>atlas ipeği</b> yaparım. Kızlar ondan rengârenk elbiseler giyer.','Sırrı şu: İpi <b>bağladığın yer boya almaz</b>. Denemek ister misin?');else await say('k_ipek','Yeni bir ipek boyayalım mı?');
@@ -181,8 +182,6 @@ SCN.kasgar=()=>{U3.kd=0;U3.sec('kasgar');const gun=()=>!U3.kd,E=[U3.kisiEnt('k_a
    {x:17.2,z:-2.2,r:1.1,label:'Bayrağa bak',act:()=>say('pusula','Bu <b>gök bayrak</b>. 1933’te Kaşgar’da kurulan Doğu Türkistan Cumhuriyeti’nin bayrağıydı.')},
    {x:-31.8,z:0,r:2.4,label:'Camiye bak',on:gun,act:()=>talk('pusula','Burası <b>Îdgâh Camii</b>. Yaklaşık <b>600 yıl</b> önce yapıldı.','Bayramlarda <b>binlerce</b> kişi burada saf tutardı.')},
    ...FEN3.map((q,i)=>({x:q[0],z:q[1],r:1.7,label:'Feneri yak',fen:i,on:()=>!!(Q&&Q.id==='kas-fener'&&!Q.data.v[i]),act:()=>Fener3.yak(i)})),
-   {x:DURAKKS[0],z:DURAKKS[1],r:2.1,label:'Yolculuğa çık',oto:1,act:otobusSor(['Uçakla İstanbul’a',()=>ucakla('istanbul','kasgar')],['Uçakla Semerkant’a',()=>ucakla('semerkant','kasgar')],['Uçakla Endülüs’e',()=>ucakla('endulus','kasgar')])}];
+   {x:DURAKKS[0],z:DURAKKS[1],r:2.1,label:'Yolculuğa çık',oto:1,act:otobusSor(['Uçakla Arakan’a',()=>ucakla('arakan','kasgar')],['Uçakla İstanbul’a',()=>ucakla('istanbul','kasgar')],['Uçakla Semerkant’a',()=>ucakla('semerkant','kasgar')],['Uçakla Endülüs’e',()=>ucakla('endulus','kasgar')])}];
   return U3.sahne({city:1,yon:Math.PI/2,start:[8.6,-3.4],at:{gemi:[8.6,-3.4]},ents:E})};
 {const s=U3.sec;U3.sec=function(id){if(id!=='kasgar')this.kd=0;s.call(this,id)}}
-/* ================= BAŞLAT ================= */
-if(U3.q.get('eski')!=='1')try{U3.kur();U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1)}catch(e){console.error(e);U3.hazir=false;document.body.innerHTML='<p style="color:#fff;font-size:28px;padding:60px">Bu tarayıcı 3D görüntüyü açamadı. Oyunun normal hâli çalışır: <a style="color:#f2a93b" href="./">oyunu aç</a></p>'}

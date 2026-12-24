@@ -83,7 +83,7 @@ function oynat(k,t,yuru,faz,o={}){
 
 function kediYap(){
   const kok=new T3.Group(),gov=new T3.Group();kok.add(gov);const A='#f0913a',B='#fff1dc',D='#c4661f',b=new Yigin();
-  b.kap(.15,.3,A,0,.32,0,{r:[Math.PI/2,0,0]});b.top(.13,B,0,.26,.04,{s:[.9,.75,1.6]});for(const z of [-.14,0,.13])b.hal(.142,.02,D,0,.33,z,{a:Math.PI});b.hal(.12,.03,P.teal,0,.4,.22,{r:[.4,0,0]});b.top(.035,P.saf,0,.3,.33);gov.add(b.ag(1));
+  b.kap(.15,.3,A,0,.32,0,{r:[Math.PI/2,0,0]});b.top(.13,B,0,.26,.04,{s:[.9,.75,1.6]});for(const z of [-.14,0,.13])b.hal(.142,.02,D,0,.33,z,{a:Math.PI});b.hal(.12,.03,P.teal,0,.4,.22,{r:[.4,0,0]});b.sil(.075,.075,.03,'#e8b23a',0,.285,.325,{r:[Math.PI/2,0,0],k:16});b.sil(.056,.056,.036,'#fffaf0',0,.285,.327,{r:[Math.PI/2,0,0],k:14});b.kutu(.014,.045,.01,'#d9483f',0,.285,.362);b.kutu(.014,.045,.01,'#2b3a42',0,.24,.362);gov.add(b.ag(1));
   const h=new Yigin();h.top(.21,A,0,0,0,{s:[1.08,.95,.95]});h.top(.1,B,0,-.07,.14,{s:[1.15,.75,.8]});for(const k of [-1,1]){h.ekle(new T3.ConeGeometry(.08,.16,4),A,k*.12,.2,-.01,{r:[0,.78,k*-.25]});h.ekle(new T3.ConeGeometry(.045,.1,4),'#f3b7a2',k*.12,.19,.03,{r:[0,.78,k*-.25]});h.top(.036,'#23351f',k*.085,.03,.183,{s:[.8,1.2,.5]});h.top(.012,'#ffffff',k*.085+.012,.05,.202);h.kutu(.1,.006,.006,'#7a4a29',k*.17,-.055,.17,{r:[0,k*-.5,k*.12]})}
   h.top(.02,'#d2604a',0,-.03,.225);for(const x of [-.05,0,.05])h.kutu(.018,.09,.02,D,x,.1,.165,{r:[-.5,0,0]});const bas=h.ag(1);bas.position.set(0,.52,.28);gov.add(bas);
   const q=new Yigin(),yol=new T3.CatmullRomCurve3([[0,0,0],[0,.1,-.13],[0,.3,-.17],[0,.42,-.1]].map(v=>new T3.Vector3(...v)));q.ekle(new T3.TubeGeometry(yol,10,.042,7),A);q.top(.048,D,0,.42,-.1);const kuy=q.ag(1);kuy.position.set(0,.36,-.27);gov.add(kuy);
