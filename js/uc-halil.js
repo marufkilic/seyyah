@@ -107,4 +107,3 @@ SCN.nebimusa=()=>{U3.sec('nebimusa');U3.nebG=0;return U3.sahne({city:'kudus',yon
   {x:DURAKN[0],z:DURAKN[1],r:2.2,label:'Otobüse bin',oto:1,act:otobusSor(['Kudüs’e dön',()=>otobusle('kudus')],['El Halil’e git',()=>otobusle('elhalil')])}]})};
 U3.yer.nebimusa.yolda=()=>U3.nebG?'Kudüs’e dönmek için otobüse bin':'Işıklı kapıya yürü';
 {const s=U3.sec;U3.sec=function(id){s.call(this,id);if(this.elKase)this.elKase.visible=false}}
-{const b=Menu.book;Menu.book=function(...a){b.apply(this,a);const p=UI.top(),h=p&&[...p.el.querySelectorAll('h3')].find(q=>q.textContent==='Tokyo, Bağdat ve Kudüs');if(!h)return;h.nextElementSibling.insertAdjacentHTML('beforeend',HALSIRA.map(id=>`<div class="sl ${S.q[id]?'has':''}"><span>${S.q[id]?QUESTS[id].i:'·'}</span><em>${QUESTS[id].t}</em></div>`).join(''))}}
