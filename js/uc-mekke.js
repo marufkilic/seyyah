@@ -58,7 +58,7 @@ class Kalabalik{
     this.m=HACI.map((p,t)=>{const geo=haciGeo(p),f=new Float32Array(say[t]);for(let i=0;i<f.length;i++)f[i]=(i*2.399+t)%TAU;geo.setAttribute('aFaz',new T3.InstancedBufferAttribute(f,1));const mat=new T3.MeshLambertMaterial({vertexColors:true}),kod='float yr=sin(uZaman*7.5+aFaz);if(position.y<.2)transformed.z+=yr*sign(position.x)*.17;if(abs(position.x)>.22&&position.y<1.&&position.y>.5)transformed.z-=yr*sign(position.x)*.16*(1.05-position.y)*2.;transformed.y+=abs(cos(uZaman*7.5+aFaz))*.05;';
       mat.onBeforeCompile=s=>{s.uniforms.uZaman=uZaman;s.vertexShader='uniform float uZaman;\nattribute float aFaz;\n'+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=vec3(position);'+kod)};mat.customProgramCacheKey=()=>'haci';
       const m=new T3.InstancedMesh(geo,mat,say[t]);m.castShadow=true;m.frustumCulled=false;sc.add(m);return m})}
-  koy(i,x,z,a,h=0){const c=U3.cam.position,s=Math.hypot(x-c.x,z-c.z)<(U3.mod&&U3.mod.tavaf?5.4:3.6)?0:.94+(i%5)*.03;_m.compose(_v.set(x,h,z),_q.setFromEuler(_e.set(0,a,0)),new T3.Vector3(s,s,s));this.m[i%6].setMatrixAt((i/6)|0,_m)}
+  koy(i,x,z,a,h=0){const c=U3.cam.position,s=Math.hypot(x-c.x,z-c.z)<(U3.mod&&U3.mod.tavaf?5.4:4.6)?0:.94+(i%5)*.03;_m.compose(_v.set(x,h,z),_q.setFromEuler(_e.set(0,a,0)),new T3.Vector3(s,s,s));this.m[i%6].setMatrixAt((i/6)|0,_m)}
   bitir(){const az=U3.sev>1?.6:1;for(const m of this.m){m.count=Math.ceil(m.instanceMatrix.count*az);m.instanceMatrix.needsUpdate=true}}
 }
 /* yazılı balon: her uzaklıkta aynı boyda okunur */
@@ -72,7 +72,7 @@ const MSIRA=['mek-tavaf','mek-say','mek-zemzem','mek-sadaka','mek-namaz','mek-be
 Object.assign(VEREN,{'mek-tavaf':'abdullah','mek-say':'hatice','mek-zemzem':'meryem','mek-sadaka':'zeyd','mek-namaz':'bilal','mek-bes':'halime','mek-tas':'omer','mek-besmele':'yusuf','mek-gayret':'salih','mek-mualla':'hamza'});
 const CM={x:28,z:-1}; // büyük cemrenin yeri
 const MYER={'mek-tas':'mina','mek-besmele':'mina','mek-gayret':'mina','mek-mualla':'mualla'},MAD={mekke:'Mekke’ye',mina:'Mina’ya',mualla:'Cennetü’l-Muallâ’ya'};
-const mYer=id=>MYER[id]||'mekke',mSira=()=>enAz(MSIRA),mYolda=id=>`${MAD[mYer(id)]} gitmek için otobüse bin`;
+const mYer=id=>MYER[id]||'mekke',mSira=()=>MSIRA.every(k=>S.q[k])&&!S.q['med-ravza']?null:enAz(MSIRA),mYolda=id=>`${id?MAD[mYer(id)]:'Medine’ye'} gitmek için otobüse bin`; // Mekke bitince yol Medine'yi gösterir
 const mHedef=(dur,ozel)=>function(){const y=this.yav,yk=(x,z)=>Math.hypot(y.x-x,y.z-z);if(!Q||!MSIRA.includes(Q.id)){const id=Q?null:mSira(),k=id&&this.kisi[VEREN[id]];return k?{x:k.x,z:k.z,k,un:1}:{x:dur[0],z:dur[1],hale:1}}if(mYer(Q.id)!==this.simdi)return{x:dur[0],z:dur[1],hale:1};return ozel.call(this,Q.data,yk)};
 const otobusSor=(...L)=>async()=>{const k=await choose('pusula','Nereye gidelim?',L.map(q=>q[0]),{back:true});if(k>=0)await L[k][1]()};
 
@@ -99,7 +99,7 @@ kur(sc){
   dag(y,41.1,32.5,12,4.6,9,'#9b8469',3);dag(y,44,29.5,5,2.2,4,'#ab947a',5);dag(y,41.1,-36.6,12,4.4,9,'#9b8469',8);dag(y,38.4,-33.4,5,2.1,4,'#ab947a',9);
   for(const [t,z,r] of [['Safa',27.6,Math.PI],['Merve',-31.7,0]]){const l=yaziLevha(t,3,.95,P.teal,'#fff',110);l.position.set(41.1,4.6,z);l.rotation.y=r;sc.add(l);y.kutu(3.2,1.1,.12,'#d9cfba',41.1,4.05,z+(r?.1:-.1));for(const k of [-1.3,1.3])y.sil(.06,.06,4.2,'#d9cfba',41.1+k,0,z+(r?.1:-.1),{k:7})}
   // otobüs meydanı
-  otobus3(sc,60,8.8,Math.PI,'MİNA - MUALLÂ');otobus3(sc,52,-9.4,0,'CİDDE LİMANI');this.kutuE(56,64,7.4,10.4);this.kutuE(48,56,-11,-8);
+  otobus3(sc,60,8.8,Math.PI,'MİNA - MEDİNE');otobus3(sc,52,-9.4,0,'CİDDE LİMANI');this.kutuE(56,64,7.4,10.4);this.kutuE(48,56,-11,-8);
   for(const [x,z] of [[50,8.5],[64,-8],[49.6,-6.2]]){palmiye3(y,x,z,1.15);this.engel.push({x,z,r:.45})}for(const [x,z] of [[47.5,5.6],[47.5,-5.6],[64.4,4.6]]){fener(y,x,z);this.engel.push({x,z,r:.35})}bank(y,54.5,9.6,Math.PI);this.engel.push({k:[53.5,55.5,9.2,10]});saksi(y,58.2,-9.8);this.engel.push({x:58.2,z:-9.8,r:.5});
   // sadaka kutusu ve kuyu maketi
   y.sil(.09,.12,.75,P.woodD,62.2,0,-2.8,{k:8});y.kutu(1,.95,.75,'#2f7f63',62.2,.72,-2.8,{g:.12});y.kutu(.5,.08,.3,'#173f32',62.2,1.64,-2.8);{const l=yaziLevha('SADAKA',.9,.3,'#2f7f63','#fff',96);l.position.set(62.2,1.2,-2.41);sc.add(l)}this.engel.push({x:62.2,z:-2.8,r:.7},{x:63.4,z:1.2,r:1.2});
@@ -136,9 +136,9 @@ SCN.mekke=()=>{U3.sec('mekke');const E=[],k=(id,act,o)=>E.push(U3.kisiEnt(id,act
   E.push({x:62.2,z:-1.8,r:1.6,label:'Sadaka kutusu',kutu:1,act:()=>Sadaka.kutu()},{x:61.9,z:1.2,r:1.5,label:'Kuyu maketine bak',act:()=>say('zeyd',(S.sad||0)>=5?'Köydeki kuyu tamam! Maketi de suyla doldurduk.':`Köydeki kuyunun maketi. Her iyilikle biraz büyüyor: <b>${S.sad||0} / 5</b>`)},
    {x:19.5,z:20.9,r:1.7,label:'Zemzem doldur',zem:1,act:()=>Zemzem.doldur()},{x:-3,z:21,r:1.6,label:'Abdest al',act:()=>Namaz.talk()},{x:16.5,z:-22.4,r:1.5,label:'Levhaya bak',act:()=>Bes.talk()},
    {x:18.4,z:.9,r:1.5,label:'Tavaf yap',act:()=>Tavaf.talk()},
-   {x:60,z:6.6,r:2.6,label:'Otobüse bin',oto:1,act:otobusSor(['Mina: şeytan taşlama',()=>Game.enter('mina')],['Cennetü’l-Muallâ',()=>Game.enter('mualla')])},
+   {x:60,z:6.6,r:2.6,label:'Otobüse bin',oto:1,act:otobusSor(['Mina: şeytan taşlama',()=>Game.enter('mina')],['Cennetü’l-Muallâ',()=>Game.enter('mualla')],['Medine’ye git',()=>medineyeGit()])},
    {x:52,z:-7.2,r:2.6,label:'Limana dön',liman:1,act:otobusSor(['İstanbul’a git',()=>Game.enter('istanbul','gemi')],['Gemiye bin',()=>Game.enter('gemi','iskele')])});
-  return U3.sahne({city:1,yon:Math.PI/2,start:[56,.6],at:{gemi:[56,.6],mina:[58,4.6]},ents:E})};
+  return U3.sahne({city:1,yon:Math.PI/2,start:[56,.6],at:{gemi:[56,.6],mina:[58,4.6],medine:[58,4.6]},ents:E})};
 
 /* ================= DÜNYANIN İÇİNDE OYNANAN BÖLÜMLER ================= */
 {const d=document.createElement('div');d.className='dua ust';d.id='dua3';d.style.top='190px';$('#stage').insertBefore(d,$('#ui'))}
@@ -283,6 +283,3 @@ hedef:mHedef([-14,-4],d=>d.s?{x:13.4,z:1.8,hale:1}:{x:-7.4,z:0,hale:1})};
 SCN.mualla=()=>{U3.sec('mualla');const E=[U3.kisiEnt('hamza',()=>Mualla.talk())];
   E.push({x:-7,z:.2,r:1.6,label:'Selam ver',kapi:1,act:()=>Mualla.selam()},{x:13.4,z:2.6,r:1.7,label:'Sessizce ziyaret et',kabir:1,act:()=>Mualla.kabir()},{x:-14,z:-4.2,r:2.4,label:'Otobüse bin',oto:1,act:otobusSor(['Mekke’ye dön',()=>Game.enter('mekke','mina')],['Mina: şeytan taşlama',()=>Game.enter('mina')])});
   return U3.sahne({city:'mekke',yon:-Math.PI/2,start:[-16.4,1.6],at:{gemi:[-16.4,1.6]},ents:E,action(a){if(a==='Y'){U3.yawH=U3.yav.a+Math.PI;return true}return a==='A'&&!Game.near},hints:`<span>${g('MOVE')} Sessizce yürü</span><span>${g('A')} Konuş</span><span>${g('Y')} Kamerayı düzelt</span><span>${g('START')} Menü</span>`})};
-
-/* ================= BAŞLAT ================= */
-if(U3.q.get('eski')!=='1')try{U3.kur();U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1)}catch(e){console.error(e);U3.hazir=false;document.body.innerHTML='<p style="color:#fff;font-size:28px;padding:60px">Bu tarayıcı 3D görüntüyü açamadı. Oyunun normal hâli çalışır: <a style="color:#f2a93b" href="./">oyunu aç</a></p>'}
