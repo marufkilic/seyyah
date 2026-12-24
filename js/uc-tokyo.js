@@ -26,8 +26,8 @@ function dukkanT(y,isik,x,z,w,ry,tente){y.it(x,0,z,ry);isik.it(x,0,z,ry);y.kutu(
 const kadranT=()=>doku(512,512,c=>{c.fillStyle='#fffaf0';c.fillRect(0,0,512,512);const X=256;for(let i=0;i<60;i++){const a=i*TAU/60,q=i%5?226:210;ln(c,[X+Math.sin(a)*q,X-Math.cos(a)*q,X+Math.sin(a)*242,X-Math.cos(a)*242],'#22313b',i%5?4:10)}c.font='bold 58px '+FONT;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#22313b';for(let i=1;i<=12;i++){const a=i*TAU/12;c.fillText(i,X+Math.sin(a)*172,X-Math.cos(a)*172+4)}});
 
 /* ================= TOKYO ================= */
-const tokSira=()=>enAz(TOKSIRA);
-U3.yer.tokyo={sinir:[-46,-27,92,36],alan:[[-43,43,-8.2,8.2],[-7,.6,-24,-8]],sira:tokSira,yolda:'Ginza’yı gez',sis:'#a583a6',hava:{gok:['#ffb48c','#b480b4','#3f467f'],yarim:['#e2d8ff','#c4949f',1.85],gunes:['#ffc79c',1.35],bulut:0},
+const tokSira=()=>TOKSIRA.every(k=>S.q[k])&&!S.q['bag-kitap']?null:enAz(TOKSIRA); // Tokyo bitince yol Bağdat'ı gösterir
+U3.yer.tokyo={sinir:[-46,-27,92,36],alan:[[-43,43,-8.2,8.2],[-7,.6,-24,-8]],sira:tokSira,yolda:'Bağdat’a uçmak için durağa git',sis:'#a583a6',hava:{gok:['#ffb48c','#b480b4','#3f467f'],yarim:['#e2d8ff','#c4949f',1.85],gunes:['#ffc79c',1.35],bulut:0},
 kur(sc){const y=new Yigin(),is=new Yigin(),u=new Yigin(),D=[0,1,2,3].map(()=>new Dokulu()),R=seeded(9);sc.fog.near=60;sc.fog.far=300;
   this.zemin(-200,200,-200,200,new T3.MeshLambertMaterial({color:'#6f6a80'}),-.1);
   // cadde, kaldırımlar ve yaya geçitleri
@@ -79,11 +79,11 @@ oynat(dt,t){const K=this.yer.tokyo.kal,y=this.yav,M=this.mod;this.tokyolu.forEac
   // eğilerek selam
   if(this.egil&&t<this.egil[1]+1.3){const e=Math.sin(clamp((t-this.egil[1])/1.2,0,1)*Math.PI)*.62;y.gov.rotation.x=e;this.egil[0].gov.rotation.x=e}},
 hedef(){const K=this.kisi,y=this.yav;if(Q&&Q.id==='tok-selam'&&Q.data.b){const k=['t1','t2','t3'].filter(w=>!Q.data.b.includes(w)).map(w=>K[w]).sort((a,b)=>Math.hypot(a.x-y.x,a.z-y.z)-Math.hypot(b.x-y.x,b.z-y.z))[0];return k?{x:k.x,z:k.z,k,un:1}:null}
-  if(Q&&!TOKSIRA.includes(Q.id))return{x:DURAKT[0],z:DURAKT[1],hale:1};const k=K[VEREN[Q?Q.id:tokSira()]];return{x:k.x,z:k.z,k,un:1}}};
+  if(Q&&!TOKSIRA.includes(Q.id))return{x:DURAKT[0],z:DURAKT[1],hale:1};const id=Q?Q.id:tokSira();if(!id)return{x:DURAKT[0],z:DURAKT[1],hale:1};const k=K[VEREN[id]];return{x:k.x,z:k.z,k,un:1}}};
 SCN.tokyo=()=>{U3.sec('tokyo');const E=[],egil=async(w,f)=>{U3.egil=[U3.kisi[w],Game.t];await wait(750);return f()};E.push(U3.kisiEnt('yuki',()=>egil('yuki',()=>Selam.talk())),U3.kisiEnt('kenji',()=>egil('kenji',()=>Saatci.talk())));
   for(const w of ['t1','t2','t3'])E.push(U3.kisiEnt(w,()=>egil(w,()=>Selam.kisi(w)),{label:'Selam ver'}));
   E.push({x:4.6,z:-9,r:2,label:'Saat kulesine bak',act:()=>say('pusula','Saat kulesi! Bizim saatimizle <b>aynı</b> zamanı gösterir. Bakıp okuyabilir misin?')},{x:-41,z:0,r:2.2,label:'Tokyo Kulesi’ne bak',act:()=>say('pusula','Tokyo Kulesi! Boyu <b>333 metre</b>. Uçaklar kolay görsün diye turuncu ve beyaz boyanmış.')},{x:-8.6,z:2.8,r:1.6,label:'Levhaya bak',act:()=>say('pusula','Hafta sonu öğleden sonra arabalar bu caddeye giremez. Cadde <b>yürüyenlerin</b> olur!')},
-   {x:DURAKT[0],z:DURAKT[1],r:2.2,label:'Yolculuğa çık',oto:1,act:otobusSor(['Uçakla İstanbul’a',()=>ucakla('istanbul','tokyo')],['Uçakla Semerkant’a',()=>ucakla('semerkant','tokyo')])});
+   {x:DURAKT[0],z:DURAKT[1],r:2.2,label:'Yolculuğa çık',oto:1,act:otobusSor(['Uçakla Bağdat’a',()=>ucakla('bagdat','tokyo')],['Uçakla İstanbul’a',()=>ucakla('istanbul','tokyo')],['Uçakla Semerkant’a',()=>ucakla('semerkant','tokyo')])});
   return U3.sahne({city:1,yon:Math.PI/2,start:[31.6,1],at:{gemi:[31.6,1]},ents:E})};
 
 /* ---- Saat kulesi: kolları çevir, söylenen saati ayarla ---- */
@@ -97,6 +97,3 @@ SCN.tokyo=()=>{U3.sec('tokyo');const E=[],egil=async(w,f)=>{U3.egil=[U3.kisi[w],
       if(Input.dev==='mouse'){const [X,Y,R]=ekran(),mx=Input.mouse.x-X,my=Input.mouse.y-Y;if(Input.mouse.down&&(tut||Math.hypot(mx,my)<R*1.2)){tut=true;const a=Math.round(((Math.atan2(mx,-my)+TAU)%TAU)/TAU*12)*5%60;let d=a-dk%60;if(d>30)d-=60;if(d<-30)d+=60;if(d){dk=(dk+d+720)%720;Snd.move()}}else if(!Input.mouse.down)tut=false}
       else{const s=Math.abs(Input.x)>.5?Math.sign(Input.x):Math.abs(Input.y)>.5?-Math.sign(Input.y):0;if(!s)bas=0;else{rep-=dt;if(!bas||rep<=0){rep=bas?(bas>14?.045:.12):.34;bas++;dk=(dk+s*5+720)%720;Snd.move()}}}},
     kam:()=>[M0.x+nx*5.4,SK.y+.1,M0.z+nz*5.4,M0.x,SK.y+.05,M0.z],kapat(){U3.kp=null;Game.fade=1}})}}
-
-/* ================= BAŞLAT ================= */
-if(U3.q.get('eski')!=='1')try{U3.kur();U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1)}catch(e){console.error(e);U3.hazir=false;document.body.innerHTML='<p style="color:#fff;font-size:28px;padding:60px">Bu tarayıcı 3D görüntüyü açamadı. Oyunun normal hâli çalışır: <a style="color:#f2a93b" href="./">oyunu aç</a></p>'}
