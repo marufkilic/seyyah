@@ -2,11 +2,11 @@
 /* 3D motor ve İstanbul (Karaköy rıhtımı). Öbür şehirler U3.yer içine eklenir (uc-mekke.js).
    Görev, konuşma, ödül ve menüler 2D oyundakiyle aynıdır.
    Gerçek kaydı değiştirmez: başlangıçta kopyalar, sonra kendi adına yazar. */
-const UCS=['istanbul','mekke','mina','mualla','medine','semerkant','tokyo','bagdat','kudus','elhalil','nebimusa','gazze','sam','endulus','elhamra','kasgar','arakan','turkistan'];
+const UCS=['istanbul','mekke','mina','mualla','medine','semerkant','tokyo','bagdat','kudus','elhalil','nebimusa','gazze','sam','endulus','elhamra','kasgar','arakan','turkistan','baykonur','ay'];
 const KEY3='seyyahYavuzSelim.deneme3d';
 Object.assign(Save,{
   exists(){return true},
-  load(){const f=fresh(),oku=k=>{try{const j=JSON.parse(localStorage.getItem(k));return j&&j.v===1?j:null}catch(e){return null}},j=oku(KEY3)||oku(KEY)||{};S={...f,...j,set:{...f.set,...j.set},day:{...f.day,...j.day},intro:1};const ist=new URLSearchParams(location.search).get('sehir')||S.scene;S.scene=UCS.includes(ist)?ist:'istanbul';S.port=S.scene==='mina'||S.scene==='mualla'?'mekke':S.scene==='elhalil'||S.scene==='nebimusa'||S.scene==='gazze'?'kudus':S.scene==='elhamra'?'endulus':S.scene;this.rollDay();return true},
+  load(){const f=fresh(),oku=k=>{try{const j=JSON.parse(localStorage.getItem(k));return j&&j.v===1?j:null}catch(e){return null}},j=oku(KEY3)||oku(KEY)||{};S={...f,...j,set:{...f.set,...j.set},day:{...f.day,...j.day},intro:1};const ist=new URLSearchParams(location.search).get('sehir')||S.scene;S.scene=UCS.includes(ist)?ist:'istanbul';S.port=S.scene==='mina'||S.scene==='mualla'?'mekke':S.scene==='elhalil'||S.scene==='nebimusa'||S.scene==='gazze'?'kudus':S.scene==='elhamra'?'endulus':S.scene==='ay'?'baykonur':S.scene;this.rollDay();return true},
   write(){try{localStorage.setItem(KEY3,JSON.stringify(S));this.ok=true}catch(e){this.ok=false}}});
 
 const U3={hazir:false,q:new URLSearchParams(location.search),yaw:0,yawH:null,sev:0,kare:0,sure:0,kisi:{},ents:[],engel:[],duvar:[],agac:[],izT:0,ziplaT:-1};
@@ -210,7 +210,7 @@ if(U3.q.get('eski')!=='1')SCN.istanbul=()=>{
   ['Hamura bak','Pekmezli suya bak','Susama bak','Fırına bak'].forEach((l,i)=>E.push({x:U3.tezgah[i],z:-15.3,r:1.45,label:l,ist:i,act:()=>Simit.at(i)}));
   U3.kutu.forEach(([x,z])=>E.push({x,z,r:1.8,label:'Çöp kutusu',bin:1,on:()=>true,act:()=>Cop3.at()}));
   U3.sandik.forEach((s,i)=>E.push({x:s.x,z:s.z,r:1.8,label:'Sandığı al',san:i,on:()=>!!(Q&&Q.id==='ist-kule'&&Q.data.got&&!Q.data.got.includes(i)),act:async()=>{await Puzzle.take('istanbul',i);if(Q.data.got.length<5)objective(`Parlayan sandıkları topla: <b>${Q.data.got.length} / 5</b>`)}}));
-  E.push({x:36,z:-11.4,r:2.1,label:'Uçağa bin',ucak:1,act:otobusSor(['Kudüs’e uç',()=>ucakla('kudus','istanbul')],['Şam’a uç',()=>ucakla('sam','istanbul')],['Bağdat’a uç',()=>ucakla('bagdat','istanbul')],['Medine’ye uç',()=>ucakla('medine','istanbul')],['Daha uzak yerler →',otobusSor(['Semerkant’a uç',()=>ucakla('semerkant','istanbul')],['Tokyo’ya uç',()=>ucakla('tokyo','istanbul')],['Endülüs’e uç',()=>ucakla('endulus','istanbul')],['Kaşgar’a uç',()=>ucakla('kasgar','istanbul')],['Arakan’a uç',()=>ucakla('arakan','istanbul')],['Türkistan’a uç',()=>ucakla('turkistan','istanbul')])])});
+  E.push({x:36,z:-11.4,r:2.1,label:'Uçağa bin',ucak:1,act:otobusSor(['Kudüs’e uç',()=>ucakla('kudus','istanbul')],['Şam’a uç',()=>ucakla('sam','istanbul')],['Bağdat’a uç',()=>ucakla('bagdat','istanbul')],['Medine’ye uç',()=>ucakla('medine','istanbul')],['Daha uzak yerler →',otobusSor(['Semerkant’a uç',()=>ucakla('semerkant','istanbul')],['Tokyo’ya uç',()=>ucakla('tokyo','istanbul')],['Endülüs’e uç',()=>ucakla('endulus','istanbul')],['Kaşgar’a uç',()=>ucakla('kasgar','istanbul')],['Arakan’a uç',()=>ucakla('arakan','istanbul')],['Türkistan’a uç',()=>ucakla('turkistan','istanbul')],['Baykonur’a uç (Ay)',()=>ucakla('baykonur','istanbul')])])});
   E.push({x:-18.4,z:-1.2,r:1.9,label:'Gemiye bin',gemi:1,async act(){const n=await choose('pusula','Nereye gidelim?',['Mekke’ye git','Medine’ye git','Gemiye bin'],{back:true});if(n===0){Game.enter('mekke','gemi');await arrive('mekke')}else if(n===1)await medineyeGit();else if(n===2)Game.enter('gemi','iskele')}},{x:-10,z:-70.4,r:2,label:'Kuleye bak',act:()=>say('pusula','Galata Kulesi! Evliya Çelebi, Hezârfen Ahmed Çelebi’nin buradan kanat takıp uçtuğunu anlatır.')},{x:3.4,z:-10.4,r:1.5,label:'Çeşmeye bak',act:()=>say('pusula','Eskiden hayırsever insanlar herkes su içsin diye çeşme yaptırırdı. Buna <b>sadaka-i cariye</b> denir.')});
   return U3.sahne({city:1,start:[-12,-2.6],at:{gemi:[-16.6,-2.6]},ents:E,giris(){U3.nineEve();U3.gemiKur()}})};
 U3.kisiEnt=function(id,act,o){const k=this.kisi[id];return Object.assign({kk:k,get x(){return k.x},get z(){return k.z},r:2.1,who:id,label:CAST[id].name+' ile konuş',act},o)};
@@ -237,8 +237,8 @@ U3.guncelle=function(dt){
     y.a+=aci(y.a,Math.atan2(vx,vz))*(1-Math.pow(.0002,dt))}
   if(M&&!UI.top())M.tik(dt,t);
   if(!(M&&!M.yuru)&&!this.serbest(y.x,y.z)){for(let k=1;k<30;k++){let ok=0;for(let a=0;a<8;a++){const X=y.x+Math.cos(a*.785)*k*.2,Z=y.z+Math.sin(a*.785)*k*.2;if(this.serbest(X,Z)){y.x=X;y.z=Z;ok=1;break}}if(ok)break}}
-  const yol=Math.hypot(y.x-ox,y.z-oz);y.v=lerp(y.v||0,dt?Math.min(1,yol/dt/hiz):0,1-Math.pow(.0005,dt));const w0=Math.sin(y.faz);y.faz+=yol*2.15;if(w0*Math.sin(y.faz)<0&&yol>.001&&this.ziplaT<0)Snd.step();
-  if(this.ziplaT>=0){this.ziplaT+=dt;if(this.ziplaT>.55)this.ziplaT=-1}
+  const yol=Math.hypot(y.x-ox,y.z-oz);y.v=lerp(y.v||0,dt?Math.min(1,yol/dt/hiz):0,1-Math.pow(.0005,dt));const w0=Math.sin(y.faz);y.faz+=yol*2.15;if(w0*Math.sin(y.faz)<0&&yol>.001&&this.ziplaT<0&&!Y.sessiz)Snd.step();
+  if(this.ziplaT>=0){this.ziplaT+=dt;if(this.ziplaT>(Y.zip?Y.zip[0]:.55))this.ziplaT=-1}
   Game.pl.x=y.x;Game.pl.y=y.z;Game.pl.moving=y.v>.1;
   // kamera yönü: yana gidince yavaşça arkaya geçer; sağ çubuk da döndürür
   let sag=0;try{const pd=navigator.getGamepads()[Input.pad];if(Input.pad!==null&&pd&&pd.mapping==='standard'&&Math.abs(pd.axes[2])>.25)sag=pd.axes[2]}catch(e){}
@@ -279,7 +279,7 @@ addEventListener('mousedown',e=>{if(e.button===0&&e.target.id==='gl'&&!UI.top())
 U3.canlandir=function(dt,t){
   const K=this.kisi,y=this.yav,c=this.pus,kn=UI.top()&&/dlg/.test(UI.top().el.className);uZaman.value=t;
   // Yavuz Selim
-  const tasi=!!(Q&&(((Q.id==='ist-simit'||Q.id==='mek-zemzem')&&Q.hold)||(Q.id==='ist-cop'&&Q.data.c)))||!!(this.mod&&this.mod.tasi&&this.mod.tasi()),zy=this.ziplaT>=0?Math.sin(this.ziplaT/.55*Math.PI)*1.05:0;y.kok.position.set(y.x,YUK(y.x,y.z)+zy,y.z);y.kok.rotation.y=y.a;oynat(y,t,y.v||0,y.faz||0,{tasi,salla:t<(this.selamT||0)});if(zy){y.kol[0].rotation.z=-1.5;y.kol[1].rotation.z=1.5}
+  const tasi=!!(Q&&(((Q.id==='ist-simit'||Q.id==='mek-zemzem')&&Q.hold)||(Q.id==='ist-cop'&&Q.data.c)))||!!(this.mod&&this.mod.tasi&&this.mod.tasi()),ZP=this.yer[this.simdi].zip||[.55,1.05],zy=this.ziplaT>=0?Math.max(0,Math.sin(this.ziplaT/ZP[0]*Math.PI))*ZP[1]:0;y.kok.position.set(y.x,YUK(y.x,y.z)+zy,y.z);y.kok.rotation.y=y.a;oynat(y,t,y.v||0,y.faz||0,{tasi,salla:t<(this.selamT||0)});if(zy){y.kol[0].rotation.z=-1.5;y.kol[1].rotation.z=1.5}
   this.sepet.visible=!!(Q&&Q.id==='ist-cop'&&Q.data.c);this.poset.visible=!!(Q&&Q.id==='ist-yasli');this.simit.forEach((m,i)=>m.visible=!!(Q&&Q.id==='ist-simit'&&Q.hold&&i===Q.data.st));
   // Pusula arkadan koşar
   {const hx=y.x-Math.sin(y.a)*1.15+Math.cos(y.a)*.55,hz=y.z-Math.cos(y.a)*1.15-Math.sin(y.a)*.55,a=hx-c.x,b=hz-c.z,L=Math.hypot(a,b);let v=0;if(L>.35){v=Math.min(L,(L>4?11:6.4)*dt);c.x+=a/L*v;c.z+=b/L*v;c.a+=aci(c.a,Math.atan2(a,b))*(1-Math.pow(.001,dt))}c.v=lerp(c.v||0,v/(dt||1)>1.2?1:0,1-Math.pow(.001,dt));c.faz=(c.faz||0)+v*4.2;c.kok.position.set(c.x,YUK(c.x,c.z),c.z);c.kok.rotation.y=c.a;oynatKedi(c,t,c.v,c.faz)}

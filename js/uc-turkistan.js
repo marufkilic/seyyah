@@ -41,7 +41,7 @@ const KASIK=['0111000000','1111100000','1111111111','1111100000','0111000000'],K
 const TSOFRA=[[12,4,'kâse su'],[20,5,'çörek'],[30,6,'çörek']];
 
 const turBitti=()=>TURSIRA.every(k=>S.q[k]);
-U3.yer.turkistan={sinir:[-21,-11,95,27],alan:[[-19.4,19.4,-9.4,14],[TSX-8.2,TSX+8.2,-8,8]],sira:()=>enAz(TURSIRA),yolda:'Türkistan’ı gez',sis:'#f0dfb8',hava:{gok:['#fbe6b8','#b5dbe8','#4a9ad6'],yarim:['#f3f8ff','#cdb27a',1.65],gunes:['#fff1cc',2.5],bulut:1},
+U3.yer.turkistan={sinir:[-21,-11,95,27],alan:[[-19.4,19.4,-9.4,14],[TSX-8.2,TSX+8.2,-8,8]],sira:()=>turBitti()?null:enAz(TURSIRA),get yolda(){return turBitti()?'Ay’a gitmek için durağa git':'Türkistan’ı gez'},sis:'#f0dfb8',hava:{gok:['#fbe6b8','#b5dbe8','#4a9ad6'],yarim:['#f3f8ff','#cdb27a',1.65],gunes:['#fff1cc',2.5],bulut:1},
 kur(sc){const y=new Yigin(),u=new Yigin(),ic=new Yigin(),R=seeded(61),dz=(r,o)=>new T3.MeshLambertMaterial(Object.assign({color:r},o));
   this.zemin(-300,300,-300,300,dz('#c8b877'),-.08);this.zemin(-20.4,20.4,-13,15,tasYer('#c2ab82',['#e3d0a8','#dac69c','#eadab4'],[8,6],5),0);
   // ---- türbe: ön kapı yarım kalmış, tuğla; gövde çinili ----
@@ -133,7 +133,7 @@ oynat(dt,t){const M=this.mod,O=M&&M.ota,B=M&&M.kas,F=M&&M.sof,K=this.kisi,H=this
   this.tab.forEach((m,i)=>{m.visible=ice&&i<sn;m.scale.set(1.3,1,1.3);m.position.set(SFX-.2,.75,mz(i))});this.tep.visible=!!F;this.pay.forEach((o,k)=>{const v=F&&(F.t?1:0)===k;o.visible=!!v;if(!v)return;const [T]=TSOFRA[F.t];for(let i=0;i<T;i++){const a=i*2.399,r=.17*Math.sqrt(i+.3),L=i<F.v.length?F.v[i]:null;let x=SFX-2.1+Math.sin(a)*r,h=.84,z=Math.cos(a)*r;if(L){const s=Math.min(1,L.u),n=L.n,b=n*TAU/5+(n>4?.6:0),w=n>4?.17:.29,X2=SFX-.2+Math.sin(b)*w,Z2=mz(L.k)+Math.cos(b)*w,Y2=.96+(n>4?.2:0);x=lerp(x,X2,s);z=lerp(z,Z2,s);h=lerp(h,Y2,s)+Math.sin(s*Math.PI)*.9}m5.makeTranslation(x,h,z);o.setMatrixAt(i,m5)}o.count=T;o.instanceMatrix.needsUpdate=true});
   this.tuI.visible=!!O&&!O.bit;if(O){const o=this.otO[O.c];this.tuI.position.set(o.position.x,1.85+Math.sin(t*6)*.06,o.position.z)}
   if(!M&&!ice&&t>(this.domT||0)){this.domT=t+6.4;const d=Math.hypot(this.yav.x+3.6,this.yav.z-6.3);if(d<9)dutarCal(.03*(1-d/10))}},
-hedef(){const K=this.kisi,ice=this.yav.x>40;if(Q&&!TURSIRA.includes(Q.id))return ice?{x:TSX,z:7.4,hale:1}:{x:DURAKTU[0],z:DURAKTU[1],hale:1};const id=Q?Q.id:enAz(TURSIRA),k=K[VEREN[id]];if((id==='tur-kazan')!==ice)return ice?{x:TSX,z:7.4,hale:1}:{x:0,z:-9,hale:1};return{x:k.x,z:k.z,k,un:1}}};
+hedef(){const K=this.kisi,ice=this.yav.x>40;if(Q?!TURSIRA.includes(Q.id):turBitti())return ice?{x:TSX,z:7.4,hale:1}:{x:DURAKTU[0],z:DURAKTU[1],hale:1};const id=Q?Q.id:enAz(TURSIRA),k=K[VEREN[id]];if((id==='tur-kazan')!==ice)return ice?{x:TSX,z:7.4,hale:1}:{x:0,z:-9,hale:1};return{x:k.x,z:k.z,k,un:1}}};
 const salona=k=>{const y=U3.yav;Snd.door?Snd.door():Snd.pick();Game.fade=1;[y.x,y.z,y.a]=k?[TSX,5.6,Math.PI]:[0,-7.6,0];U3.pus.x=y.x+1;U3.pus.z=y.z+(k?.8:-.6);U3.yaw=k?0:Math.PI;U3.yawH=null;U3.kp=null;hud()};
 
 /* ---- keçe otağ: hangi parça önce? ---- */
@@ -180,5 +180,5 @@ SCN.turkistan=()=>{U3.sec('turkistan');const dis=()=>U3.yav.x<40,ice=()=>U3.yav.
    {x:TSX,z:-7.4,r:1.8,label:'Türbe kapısı',on:ice,act:()=>say('pusula','Bu kapının ardında <b>Hoca Ahmet Yesevî’nin</b> kabri var. Ona bir <b>Fatiha</b> okuyabiliriz.')},
    {x:-16.8,z:-4,r:1.4,label:'Bayrağa bak',on:dis,act:()=>say('pusula','<b>Kazakistan</b> bayrağı! Üstünde altın bir <b>güneş</b> ve uçan bir <b>kartal</b> var.')},
    {x:14.8,z:-3.2,r:1.5,label:'Otağa bak',on:dis,act:()=>say('pusula','Kazaklar bu eve <b>kiyiz üy</b> der. “Keçe ev” demek.')},
-   {x:DURAKTU[0],z:DURAKTU[1],r:2.1,label:'Yolculuğa çık',oto:1,on:dis,act:otobusSor(['Uçakla İstanbul’a',()=>ucakla('istanbul','turkistan')],['Uçakla Semerkant’a',()=>ucakla('semerkant','turkistan')],['Uçakla Kaşgar’a',()=>ucakla('kasgar','turkistan')],['Uçakla Arakan’a',()=>ucakla('arakan','turkistan')])}];
+   {x:DURAKTU[0],z:DURAKTU[1],r:2.1,label:'Yolculuğa çık',oto:1,on:dis,act:otobusSor(['🚀 Baykonur’a, Ay’a',()=>otobusle('baykonur')],['Uçakla İstanbul’a',()=>ucakla('istanbul','turkistan')],['Uçakla Semerkant’a',()=>ucakla('semerkant','turkistan')],['Uçakla Kaşgar’a',()=>ucakla('kasgar','turkistan')],['Uçakla Arakan’a',()=>ucakla('arakan','turkistan')])}];
   return U3.sahne({city:1,yon:.75,start:[13.4,9.4],at:{gemi:[13.4,9.4]},ents:E})};
