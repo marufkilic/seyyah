@@ -42,7 +42,7 @@ const HSX=[-14.7,-10.5,-6.3,-2.1,2.1,6.3,10.5,14.7],HSZ=[-3.4,.2,3.8,7.4,11,14.6
 const UCYOL=new T3.CatmullRomCurve3([[-25,16],[-31,-12],[-22,-40],[4,-50],[30,-36],[36,-6],[26,22],[4,38],[-16,36]].map(q=>new T3.Vector3(q[0],0,q[1])),true);
 const HALKA=[[0,0],[3.4,1],[-3,1.6],[1.6,-1.4],[-3.6,-.6],[3,1.8]];
 U3.yer.endulus={sinir:[-33,-23,52,72],alan:[[-31,-19.4,-21,25.5],[-26.6,-21.4,25,46.4],[-20,-16,-14.6,-11.4],[-16.4,16.4,-21,-4.2],[-16.4,16.4,-4.8,16.4]],
-sira:()=>{const L=ENDSIRA.filter(k=>!S.q[k]);return L.length?enAz(ENDSIRA):ELHSIRA.some(k=>!S.q[k])?null:ENDSIRA[0]},yolda:'Elhamra’ya gitmek için durağa git',sis:'#f3e3c4',hava:{gok:['#fde4b4','#b9dcea','#4f9fd8'],yarim:['#eef5ff','#dcb88c',1.75],gunes:['#fff0cc',2.4],bulut:1},
+sira:()=>{const L=ENDSIRA.filter(k=>!S.q[k]);return L.length?enAz(ENDSIRA):ELHSIRA.some(k=>!S.q[k])||!S.q['kas-ipek']?null:ENDSIRA[0]},get yolda(){return ELHSIRA.some(k=>!S.q[k])?'Elhamra’ya gitmek için durağa git':'Kaşgar’a gitmek için durağa git'},sis:'#f3e3c4',hava:{gok:['#fde4b4','#b9dcea','#4f9fd8'],yarim:['#eef5ff','#dcb88c',1.75],gunes:['#fff0cc',2.4],bulut:1},
 kur(sc){const y=new Yigin(),u=new Yigin(),T=new Dokulu(),R=seeded(61);
   // yer: şehir tarafı, ırmak, karşı kıyı
   const topr=new T3.MeshLambertMaterial({color:'#c9b684'});this.zemin(-240,240,-240,27,topr,-.08);this.zemin(-240,240,49,240,topr,-.08);this.zemin(-32,-18,-23,27,tasYer('#a99a80',['#d3c6aa','#c9bb9d','#dccfb4'],[3,10],2),-.01);this.zemin(-18,18,-23,-4,tasYer('#b09a78',['#e2d2ae','#d8c69e','#e9dabb'],[7,4],5),0);this.zemin(-18,18,-4,18,tasYer('#b8a888',['#e6dcc4','#efe6d2','#dfd2b4'],[8,5],9),0);
@@ -210,11 +210,9 @@ SCN.endulus=()=>{U3.sec('endulus');const E=[U3.kisiEnt('e_usta',()=>Kemer3.talk(
    {x:0,z:3.8,r:2,label:'Sütunlara bak',act:()=>say('pusula','Sütunlar bir <b>orman</b> gibi! Gerçeğinde <b>800’den çok</b> sütun var.')},
    {x:-24,z:36,r:2.4,label:'Irmağa bak',act:()=>say('pusula','Bu köprü <b>Romalılardan</b> kalma. Altından <b>Vadi’l-Kebir</b> akar, “büyük vadi” demektir.')},
    {x:-20.6,z:23.6,r:1.8,label:'Su çarkına bak',act:()=>say('pusula','Irmak <b>çarkı döndürür</b>, çark suyu yukarı taşır.')},
-   {x:DURAKE[0],z:DURAKE[1],r:2.2,label:'Yolculuğa çık',oto:1,act:otobusSor(['Otobüsle Elhamra’ya',()=>otobusle('elhamra')],['Uçakla İstanbul’a',()=>ucakla('istanbul','endulus')],['Uçakla Şam’a',()=>ucakla('sam','endulus')],['Uçakla Medine’ye',()=>ucakla('medine','endulus')])}];
+   {x:DURAKE[0],z:DURAKE[1],r:2.2,label:'Yolculuğa çık',oto:1,act:otobusSor(['Otobüsle Elhamra’ya',()=>otobusle('elhamra')],['Uçakla Kaşgar’a',()=>ucakla('kasgar','endulus')],['Uçakla İstanbul’a',()=>ucakla('istanbul','endulus')],['Uçakla Şam’a',()=>ucakla('sam','endulus')],['Uçakla Medine’ye',()=>ucakla('medine','endulus')])}];
   return U3.sahne({city:1,yon:Math.PI,start:[-24,-15.6],at:{gemi:[-24,-15.6]},ents:E})};
 SCN.elhamra=()=>{U3.sec('elhamra');const E=[U3.kisiEnt('e_kasim',()=>Su3.talk()),U3.kisiEnt('e_leyla',()=>Yazi3.talk()),U3.kisiEnt('e_talha',()=>say('e_talha',S.q['end-su']?'Say bakalım: tam <b>on iki</b> aslan var!':'Aslanlar neden <b>su vermiyor</b> acaba?')),
    {x:7,z:-13.4,r:1.8,label:'Yazıya bak',act:()=>say('pusula','Mavi levhada <b>“Galip olan yalnız Allah’tır”</b> yazıyor.')},
    {x:DURAKEL[0],z:DURAKEL[1],r:2.2,label:'Yolculuğa çık',oto:1,act:otobusSor(['Otobüsle Kurtuba’ya',()=>otobusle('endulus')],['Uçakla İstanbul’a',()=>ucakla('istanbul','endulus')])}];
   return U3.sahne({city:'endulus',yon:0,start:[1,17.4],at:{gemi:[1,17.4]},ents:E})};
-/* ================= BAŞLAT ================= */
-if(U3.q.get('eski')!=='1')try{U3.kur();U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1)}catch(e){console.error(e);U3.hazir=false;document.body.innerHTML='<p style="color:#fff;font-size:28px;padding:60px">Bu tarayıcı 3D görüntüyü açamadı. Oyunun normal hâli çalışır: <a style="color:#f2a93b" href="./">oyunu aç</a></p>'}
