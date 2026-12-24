@@ -68,6 +68,12 @@ U3.zemin=function(x0,x1,z0,z1,m,h=0){const p=new T3.Mesh(new T3.PlaneGeometry(x1
 U3.kutuE=function(x0,x1,z0,z1,h){this.engel.push({k:[x0,x1,z0,z1]});if(h)this.duvar.push([x0-.4,x1+.4,z0-.4,z1+.4,h])};
 
 /* ================= GÖREV SIRASI ================= */
+/* zemzem kapları; muslukları yerel +z'ye bakar */
+function zemzemKap(y,x,z,ry){y.it(x,0,z,ry);y.kutu(3.6,.12,.9,P.woodL,0,.85,0);for(const k of [-1.6,1.6])y.kutu(.12,.85,.8,P.woodD,k,0,0);for(const k of [-1.1,0,1.1]){y.sil(.36,.38,.85,'#e8dcc0',k,.97,0,{k:12});y.sil(.385,.385,.22,'#3f8f6a',k,1.25,0,{k:12});y.sil(.3,.36,.16,'#3f8f6a',k,1.82,0,{k:12});y.kutu(.07,.07,.2,'#8f9aa0',k,1.08,.4)}y.cik()}
+/* zemzemin hikâyesi ve içme edebi: besmele, üç yudum, hamd */
+const zemzemIc=async ek=>{await say('pusula',`Bu <b>zemzem</b>! Hz. Hacer, bebeği İsmail için su aradı. Allah bu suyu çıkardı. ${ek||'Binlerce yıldır akıyor.'}`);const c=await choose('pusula','Zemzemi nasıl içelim?',['Besmeleyle, üç yudumda','Hızlıca, bir dikişte']);if(c)await say('pusula','Yavaş içelim. Önce <b>besmele</b> çeker, sonra <b>üç yudumda</b> içeriz.');
+  if(!U3.zemB){const v=new Yigin();v.sil(.12,.09,.3,'#dff1f8',0,-.15,0,{k:12});v.sil(.112,.112,.02,'#6fbfe0',0,.12,0,{k:12});U3.zemB=v.ag(1);U3.yav.gov.add(U3.zemB);U3.zemB.position.set(0,1.2,.5)}
+  U3.zemB.visible=true;for(let i=1;i<4;i++){toast(['','Bismillah…','İkinci yudum…','Üçüncü yudum…'][i],750);Snd.tone(420+i*70,0,.14,.05,'sine',300+i*60);await new Promise(r=>setTimeout(r,800))}U3.zemB.visible=false;await say('pusula','<b>Elhamdülillah!</b> Zemzem içerken içimizden <b>dua</b> da ederiz.')};
 const MSIRA=['mek-tavaf','mek-say','mek-zemzem','mek-sadaka','mek-namaz','mek-bes','mek-tas','mek-besmele','mek-gayret','mek-mualla'];
 Object.assign(VEREN,{'mek-tavaf':'abdullah','mek-say':'hatice','mek-zemzem':'meryem','mek-sadaka':'zeyd','mek-namaz':'bilal','mek-bes':'halime','mek-tas':'omer','mek-besmele':'yusuf','mek-gayret':'salih','mek-mualla':'hamza'});
 const CM={x:28,z:-1}; // büyük cemrenin yeri
@@ -106,7 +112,7 @@ kur(sc){
   // şadırvan
   y.sil(1.9,2.05,.55,'#d8ccb2',-3,0,23.6,{k:12});y.sil(1.65,1.65,.05,'#7cc7d2',-3,.52,23.6,{k:12});y.sil(.75,.8,1.35,'#efe7d6',-3,0,23.6,{k:12});for(let i=0;i<8;i++){const a=i*TAU/8;y.kutu(.09,.08,.36,'#c9992f',-3+Math.sin(a)*.88,.95,23.6+Math.cos(a)*.88,{r:[0,a,0]});y.sil(.022,.03,.42,'#a9def0',-3+Math.sin(a)*1.05,.55,23.6+Math.cos(a)*1.05,{k:5});y.sil(.08,.1,2.7,'#efe7d6',-3+Math.sin(a+.4)*2,.3,23.6+Math.cos(a+.4)*2,{k:7})}y.sil(2.4,2.4,.2,'#d8ccb2',-3,3,23.6,{k:16});y.top(2.1,'#7f9f86',-3,3.2,23.6,{k:16,k2:8,t1:Math.PI/2,s:[1,.62,1]});y.top(.14,P.saf,-3,4.6,23.6,{k:8,k2:6});this.engel.push({x:-3,z:23.6,r:2.25});
   // zemzem kapları
-  y.kutu(3.6,.12,.9,P.woodL,19.5,.85,22);for(const k of [-1.6,1.6])y.kutu(.12,.85,.8,P.woodD,19.5+k,0,22);for(const k of [-1.1,0,1.1]){y.sil(.36,.38,.85,'#e8dcc0',19.5+k,.97,22,{k:12});y.sil(.385,.385,.22,'#3f8f6a',19.5+k,1.25,22,{k:12});y.sil(.3,.36,.16,'#3f8f6a',19.5+k,1.82,22,{k:12});y.kutu(.07,.07,.2,'#8f9aa0',19.5+k,1.08,21.6)}this.engel.push({k:[17.6,21.4,21.5,22.6]});
+  zemzemKap(y,19.5,22,Math.PI);this.engel.push({k:[17.6,21.4,21.5,22.6]});
   // beş şart levhası
   for(const k of [-1.2,1.2])y.kutu(.12,2.7,.12,P.woodD,16.5+k,0,-23.4);{y.kutu(2.9,1.7,.1,P.wood,16.5,1,-23.4);const l=yaziLevha("İslam'ın beş şartı",2.7,1.5,'#2f5a50','#f3ead8',26);l.position.set(16.5,1.85,-23.33);sc.add(l)}this.engel.push({k:[15,18,-23.7,-23.1]});
   sc.add(y.ag(3));
@@ -130,6 +136,7 @@ oynat(dt,t){const Y=this.yer.mekke,y=this.yav,K=Y.kal,yr=Math.hypot(y.x,y.z),T=t
 hedef:mHedef([60,6.4],function(d){const K=this.kisi;switch(Q.id){
   case'mek-zemzem':if(!d.su)return{x:19.5,z:20.8,hale:1};if(Q.miss){const q=this.yer.mekke.hk[d.L[0]];return{x:q[0],z:q[1],hale:1}}return null;
   case'mek-sadaka':return{x:62.2,z:-1.5,hale:1}}return null})};
+if(U3.q.get('eski')!=='1'){const v=Zemzem.ver,q=Zemzem.doldur;Zemzem.ver=async function(k){const g0=Q&&Q.id==='mek-zemzem';await v.call(this,k);if(g0&&!Q){await say('meryem','Sıra sende! Buyur, sen de iç.');await zemzemIc()}};Zemzem.doldur=async function(){return Q?q.call(this):zemzemIc()}}
 SCN.mekke=()=>{U3.sec('mekke');const E=[],k=(id,act,o)=>E.push(U3.kisiEnt(id,act,o));
   k('abdullah',()=>Tavaf.talk());k('hatice',()=>Say.talk());k('meryem',()=>Zemzem.talk());k('zeyd',()=>Sadaka.talk());k('bilal',()=>Namaz.talk());k('halime',()=>Bes.talk());
   for(const q in HK)k(HK[q].w,()=>Zemzem.ver(q),{hk:q,label:()=>Q&&Q.id==='mek-zemzem'&&Q.data.su?'Zemzem ikram et':'Selam ver'});

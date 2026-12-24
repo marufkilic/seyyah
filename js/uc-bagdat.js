@@ -66,8 +66,8 @@ function rafB(sc,y,i){const [ad,sm,r,x,z,ry]=RAF[i],R=seeded(60+i),C=[r,'#c4433a
 /* ================= BAĞDAT ================= */
 const ISK=[{k:'b1',ad:'kırmızı',c:'#d9382f',x:-38,z:59,hx:-38,hz:56.4,n:'Karşı kıyıda'},{k:'b2',ad:'sarı',c:'#f2c02b',x:2,z:59,hx:2,hz:56.4,n:'Karşı kıyıda'},{k:'b4',ad:'yeşil',c:'#2f9a55',x:41,z:59,hx:41,hz:56.4,n:'Karşı kıyıda'},{k:'b3',ad:'mavi',c:'#2f6fd0',x:-16,z:34.4,hx:-16,hz:31.8,n:'Küçük adada'}];
 const KUFAY=[29,16.6],SUY=-.62;
-const bagSira=()=>enAz(BAGSIRA);
-U3.yer.bagdat={sinir:[-60,-46,121,108],alan:[[-41,41,.6,13.2],[-24.4,-17.4,-41,1],[4.8,31.2,-29.4,-6],[15.9,20.1,-6.4,1]],yuk:(x,z)=>z>14.3?-.75:0,sira:bagSira,yolda:'Bağdat’ı gez',sis:'#f5d9a8',hava:{gok:['#ffdca0','#b9d9dc','#4f9fd0'],yarim:['#e6f0ff','#dcae78',1.6],gunes:['#ffe3ae',2.6],bulut:1},
+const bagSira=()=>BAGSIRA.every(k=>S.q[k])&&!S.q['kud-cini']?null:enAz(BAGSIRA); // Bağdat bitince yol Kudüs'ü gösterir
+U3.yer.bagdat={sinir:[-60,-46,121,108],alan:[[-41,41,.6,13.2],[-24.4,-17.4,-41,1],[4.8,31.2,-29.4,-6],[15.9,20.1,-6.4,1]],yuk:(x,z)=>z>14.3?-.75:0,sira:bagSira,yolda:'Kudüs’e gitmek için durağa git',sis:'#f5d9a8',hava:{gok:['#ffdca0','#b9d9dc','#4f9fd0'],yarim:['#e6f0ff','#dcae78',1.6],gunes:['#ffe3ae',2.6],bulut:1},
 kur(sc){const y=new Yigin(),u=new Yigin(),T=new Dokulu(),S3=new Dokulu(),E=new Dokulu(),R=seeded(23);
   // ırmak yalnız kayıkla geçilir; yol ızgarasında kıyıdan kopuktur
   this.ozelYer=(x,z,g)=>x>-56&&x<56&&z>17&&z<57.4&&!!(g||this.mod&&this.mod.kayik);
@@ -142,7 +142,7 @@ oynat(dt,t){const K=this.kisi,y=this.yav,c=this.pus,M=this.mod,H=this.yer.bagdat
   this.yelkenB.position.set(((t*1.5+60)%190)-95,SUY+.2+Math.sin(t)*.05,49);this.yelkenB.rotation.x=Math.sin(t*.8)*.03},
 hedef(){const K=this.kisi,y=this.yav;if(Q&&!BAGSIRA.includes(Q.id))return{x:DURAKB[0],z:DURAKB[1],hale:1};
   if(Q&&Q.id==='bag-kitap'){const D=Q.data;if(!D.s){const L=D.k.filter(q=>!q.al).sort((a,b)=>Math.hypot(a.x-y.x,a.z-y.z)-Math.hypot(b.x-y.x,b.z-y.z))[0];return L?{x:L.x,z:L.z,hale:1}:null}if(y.z>-7)return{x:18,z:-9.6,hale:1};if(D.yan||Game.t-D.t0>16){const r=RAF[D.s[D.n]],N=yk(r[3],r[4],r[5])(0,1.3);return{x:N[0],z:N[1],hale:1}}return null}
-  const k=K[VEREN[Q?Q.id:bagSira()]];return{x:k.x,z:k.z,k,un:1}}};
+  const id=Q?Q.id:bagSira();if(!id)return{x:DURAKB[0],z:DURAKB[1],hale:1};const k=K[VEREN[id]];return{x:k.x,z:k.z,k,un:1}}};
 {const s=U3.sec;U3.sec=function(id){s.call(this,id);if(this.elKB)this.elKB.forEach(m=>m.visible=false)}}
 
 /* ---- Uçan kitaplar: yakala, sorusunu oku, doğru rafa koy ---- */
@@ -178,10 +178,7 @@ const Kufa3={async talk(){const id='bag-kufa';if(!S.q[id])await talk('kasim','Bu
 SCN.bagdat=()=>{U3.sec('bagdat');const E=[U3.kisiEnt('meryem',()=>Kitap3.talk()),U3.kisiEnt('kasim',()=>Kufa3.talk())];
   RAF.forEach((r,i)=>{const N=yk(r[3],r[4],r[5])(0,1.1);E.push({x:N[0],z:N[1],r:2,raf:i,label:()=>Q&&Q.id==='bag-kitap'&&Q.data.s?`${r[0]} rafına koy`:`${r[0]} rafına bak`,act:()=>Kitap3.raf(i)})});
   E.push({x:9.6,z:-9.4,r:1.7,label:'Sayılara bak',act:()=>say('pusula','<b>El-Harizmî</b> Bağdat’ta sayıları ve <b>sıfırı</b> anlattı. “Algoritma” sözü onun adından gelir!')},{x:18,z:2.4,r:2.1,label:'Medreseye bak',act:()=>say('pusula','Müstansıriye Medresesi <b>800 yaşında</b>! Kocaman bir kütüphanesi vardı.')},{x:-21,z:-40,r:2.4,label:'Çarşıya bak',act:()=>say('pusula','Bağdatlılar cuma günleri buraya <b>kitap</b> bakmaya gelir.')},{x:-6.6,z:3.2,r:1.5,label:'Çaya bak',act:()=>say('pusula','Irak’ta çay, bizimki gibi <b>ince belli</b> küçük bardakta içilir.')},{x:-20,z:12.4,r:2,label:'Dicle’ye bak',act:()=>say('pusula','Bu ırmak <b>Dicle</b>! Türkiye’de doğar, buraya kadar akar.')},
-   {x:DURAKB[0],z:DURAKB[1],r:2.4,label:'Yolculuğa çık',oto:1,act:otobusSor(['Uçakla İstanbul’a',()=>ucakla('istanbul','bagdat')],['Uçakla Semerkant’a',()=>ucakla('semerkant','bagdat')],['Uçakla Medine’ye',()=>ucakla('medine','bagdat')])});
+   {x:DURAKB[0],z:DURAKB[1],r:2.4,label:'Yolculuğa çık',oto:1,act:otobusSor(['Uçakla Kudüs’e',()=>ucakla('kudus','bagdat')],['Uçakla İstanbul’a',()=>ucakla('istanbul','bagdat')],['Uçakla Semerkant’a',()=>ucakla('semerkant','bagdat')],['Uçakla Medine’ye',()=>ucakla('medine','bagdat')])});
   return U3.sahne({city:1,yon:-.42,start:[2,8.6],at:{gemi:[2,8.6]},ents:E})};
 /* seyahat defteri: uçak sayfasına Bağdat da eklenir */
 {const b=Menu.book;Menu.book=function(...a){b.apply(this,a);const p=UI.top(),h=p&&[...p.el.querySelectorAll('h3')].find(q=>q.textContent==='Tokyo');if(!h)return;h.textContent='Tokyo ve Bağdat';h.nextElementSibling.insertAdjacentHTML('beforeend',BAGSIRA.map(id=>`<div class="sl ${S.q[id]?'has':''}"><span>${S.q[id]?QUESTS[id].i:'·'}</span><em>${QUESTS[id].t}</em></div>`).join(''))}}
-
-/* ================= BAŞLAT ================= */
-if(U3.q.get('eski')!=='1')try{U3.kur();U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1)}catch(e){console.error(e);U3.hazir=false;document.body.innerHTML='<p style="color:#fff;font-size:28px;padding:60px">Bu tarayıcı 3D görüntüyü açamadı. Oyunun normal hâli çalışır: <a style="color:#f2a93b" href="./">oyunu aç</a></p>'}
