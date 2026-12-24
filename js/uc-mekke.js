@@ -143,7 +143,7 @@ SCN.mekke=()=>{U3.sec('mekke');const E=[],k=(id,act,o)=>E.push(U3.kisiEnt(id,act
   E.push({x:62.2,z:-1.8,r:1.6,label:'Sadaka kutusu',kutu:1,act:()=>Sadaka.kutu()},{x:61.9,z:1.2,r:1.5,label:'Kuyu maketine bak',act:()=>say('zeyd',(S.sad||0)>=5?'Köydeki kuyu tamam! Maketi de suyla doldurduk.':`Köydeki kuyunun maketi. Her iyilikle biraz büyüyor: <b>${S.sad||0} / 5</b>`)},
    {x:19.5,z:20.9,r:1.7,label:'Zemzem doldur',zem:1,act:()=>Zemzem.doldur()},{x:-3,z:21,r:1.6,label:'Abdest al',act:()=>Namaz.talk()},{x:16.5,z:-22.4,r:1.5,label:'Levhaya bak',act:()=>Bes.talk()},
    {x:18.4,z:.9,r:1.5,label:'Tavaf yap',act:()=>Tavaf.talk()},
-   {x:60,z:6.6,r:2.6,label:'Otobüse bin',oto:1,act:otobusSor(['Mina: şeytan taşlama',()=>Game.enter('mina')],['Cennetü’l-Muallâ',()=>Game.enter('mualla')],['Medine’ye git',()=>medineyeGit()])},
+   {x:60,z:6.6,r:2.6,label:'Otobüse bin',oto:1,act:otobusSor(['Mina: şeytan taşlama',()=>Game.enter('mina')],['Cennetü’l-Muallâ',()=>Game.enter('mualla')],['Arafat ve Hira →',otobusSor(['Arafat’a git',()=>otobusle('arafat')],['Hira’ya git',()=>otobusle('hira')])],['Medine’ye git',()=>medineyeGit()])},
    {x:52,z:-7.2,r:2.6,label:'Limana dön',liman:1,act:otobusSor(['İstanbul’a git',()=>Game.enter('istanbul','gemi')],['Gemiye bin',()=>Game.enter('gemi','iskele')])});
   return U3.sahne({city:1,yon:Math.PI/2,start:[56,.6],at:{gemi:[56,.6],mina:[58,4.6],medine:[58,4.6]},ents:E})};
 
@@ -270,7 +270,7 @@ oynat(dt,t){const K=this.yer.mina.kal,V=this.mod&&!this.mod.kam;this.minaci.forE
 hedef:mHedef([-33,-3.6],function(d,yk){if(Q.id==='mek-tas'){if(!d.got)return null;if(d.got.length>=7)return{x:CM.x-4.2,z:CM.z,hale:1};const i=d.yer.filter(i=>!d.got.includes(i)).sort((a,b)=>yk(...TAS3[a])-yk(...TAS3[b]))[0];return{x:TAS3[i][0],z:TAS3[i][1],hale:1}}return null})};
 SCN.mina=()=>{U3.sec('mina');const E=[],k=(id,act)=>E.push(U3.kisiEnt(id,act));k('omer',()=>Tas.talk());k('yusuf',()=>Vesv.talk());k('salih',()=>Gayret.talk());
   TAS3.forEach(([x,z],i)=>E.push({x,z,r:1.5,label:'Taşı al',tas:i,on:()=>!!(Q&&Q.id==='mek-tas'&&Q.data.yer.includes(i)&&!Q.data.got.includes(i)),act:()=>Tas.al(i)}));
-  E.push({x:CM.x-3.4,z:CM.z,r:2.6,cemre:1,label:()=>Q&&Q.id==='mek-tas'&&Q.data.got.length>=7?'Taşları at':'Cemreye bak',act:()=>Tas.cemre()},{x:-33,z:-3.8,r:2.6,label:'Otobüse bin',oto:1,act:otobusSor(['Mekke’ye dön',()=>Game.enter('mekke','mina')],['Cennetü’l-Muallâ',()=>Game.enter('mualla')])});
+  E.push({x:CM.x-3.4,z:CM.z,r:2.6,cemre:1,label:()=>Q&&Q.id==='mek-tas'&&Q.data.got.length>=7?'Taşları at':'Cemreye bak',act:()=>Tas.cemre()},{x:-33,z:-3.8,r:2.6,label:'Otobüse bin',oto:1,act:otobusSor(['Mekke’ye dön',()=>Game.enter('mekke','mina')],['Cennetü’l-Muallâ',()=>Game.enter('mualla')],['Arafat ve Hira →',otobusSor(['Arafat’a git',()=>otobusle('arafat')],['Hira’ya git',()=>otobusle('hira')])])});
   return U3.sahne({city:'mekke',yon:-Math.PI/2,start:[-29.5,.4],at:{gemi:[-29.5,.4]},ents:E})};
 
 /* ================= CENNETÜ'L-MUALLÂ ================= */

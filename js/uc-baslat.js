@@ -27,6 +27,12 @@ U3.yenile=function(){if(this.yen)return;this.yen=1;const k='seyyahYenile',n=+ses
  const e=Game.enter;Game.enter=function(id,at){if(!UCS.includes(id))cikis();return e.call(this,id,at)};
  const o=Title.open;Title.open=function(m){if(U3.hazir){cikis();U3.sec('istanbul');U3.kp=null}return o.call(this,m)}}
 
+/* ---------- Baştan başla: 3D oyun İstanbul'dan, sıfırdan açılır ---------- */
+{const r=Save.reset;Save.reset=function(){r.call(this);Object.assign(S,{scene:'istanbul',port:'istanbul',intro:1});this.write();if(U3.hazir)U3.gemiKur()};
+ const o=Title.open;Title.open=function(m){const s=o.call(this,m),p=UI.top(),e=p&&$('[data-v=go]',p.el);if(!e||!U3.hazir)return s;const yol=!!(Object.keys(S.q).length||S.gold||S.let);e.textContent=yol?'Devam et':'Oyuna başla';if(!yol)return s;
+  const b=document.createElement('button');b.className='btn f sec';b.dataset.v='yeni';b.textContent='Baştan başla';e.after(b);const f=p.onPress;
+  p.onPress=function(v,x){if(v!=='yeni')return f.call(this,v,x);const q=UI.open({cls:'card menu',html:`<div class="cd"><h2>Baştan başlansın mı?</h2><p>Altınlar ve tamamlanan görevler <b>silinir</b>. Geri alınamaz.</p><div class="ml"><button class="btn f" data-v="x">Vazgeç</button><button class="btn f sec warn" data-v="sil">Evet, baştan başla</button></div></div>`,onPress(k){q.close();if(k!=='sil')return;Save.reset();Title.open('Yeni bir yolculuk başlıyor!')},onB(){q.close()}})};return s}}
+
 /* ---------- Basılı tutulan çubuk yeni açılan pencerede seçim kaydırmasın ---------- */
 {const o=UI.open;UI.open=function(p){if(Input._rep.d)Input._rep.t=Infinity;return o.call(this,p)}}
 

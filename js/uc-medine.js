@@ -77,7 +77,7 @@ SCN.medine=()=>{U3.sec('medine');const E=[],k=(id,act,o)=>E.push(U3.kisiEnt(id,a
   E.push({x:-35.8,z:-20,r:2,label:'Mescide gir',kapi:1,act:()=>Ravza.talk()},{x:12.6,z:26,r:2.2,label:'Deveye bin',deve:1,act:()=>Deve.talk()},{x:KESE3[0],z:KESE3[1],r:1.7,label:'Buna bak',kese:1,on:()=>yk()&&!Q.data.al,act:()=>Kese.al()},
    {x:15.5,z:-10.8,r:2,label:'Kubbeye bak',act:()=>say('pusula','İşte <b>Yeşil Kubbe</b>! Altında Peygamberimizin (s.a.s.) kabri var. Buradan geçerken salavat getiririz.')},
    {x:ZEMM[0],z:ZEMM[1]+1.5,r:1.6,label:'Zemzem iç',act:()=>zemzemIc('Bu su ta <b>Mekke’den</b> gelir.')},
-   {x:DURAK3[0],z:DURAK3[1],r:2.4,label:'Yolculuğa çık',oto:1,act:otobusSor(['Otobüsle Mekke’ye',()=>Game.enter('mekke','medine')],['Uçakla İstanbul’a',()=>Game.enter('istanbul','gemi')],['Uçakla Semerkant’a',()=>ucakla('semerkant','medine')])});
+   {x:DURAK3[0],z:DURAK3[1],r:2.4,label:'Yolculuğa çık',oto:1,act:otobusSor(['Uhud, Kuba, Kıbleteyn →',otobusSor(['Uhud’a git',()=>otobusle('uhud')],['Kuba’ya git',()=>otobusle('kuba')],['Kıbleteyn’e git',()=>otobusle('kibleteyn')])],['Otobüsle Mekke’ye',()=>Game.enter('mekke','medine')],['Uçakla İstanbul’a',()=>Game.enter('istanbul','gemi')],['Uçakla Semerkant’a',()=>ucakla('semerkant','medine')])});
   return U3.sahne({city:1,yon:Math.PI/2-.5,start:[30,.6],at:{gemi:[30,.6]},ents:E})};
 /* Medine'ye gidiş: Mekke otobüsü ve İstanbul limanı */
 const medineyeGit=async()=>{Game.enter('medine','gemi');await arrive('medine')};

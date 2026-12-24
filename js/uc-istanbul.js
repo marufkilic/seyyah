@@ -2,11 +2,11 @@
 /* 3D motor ve İstanbul (Karaköy rıhtımı). Öbür şehirler U3.yer içine eklenir (uc-mekke.js).
    Görev, konuşma, ödül ve menüler 2D oyundakiyle aynıdır.
    Gerçek kaydı değiştirmez: başlangıçta kopyalar, sonra kendi adına yazar. */
-const UCS=['istanbul','mekke','mina','mualla','medine','semerkant','tokyo','bagdat','kudus','elhalil','nebimusa','gazze','sam','endulus','elhamra','kasgar','arakan','turkistan','baykonur','ay','tanri'];
+const UCS=['istanbul','mekke','mina','mualla','medine','semerkant','tokyo','bagdat','kudus','elhalil','nebimusa','gazze','sam','endulus','elhamra','kasgar','arakan','turkistan','baykonur','ay','tanri','arafat','hira','uhud','kuba','kibleteyn'];
 const KEY3='seyyahYavuzSelim.deneme3d';
 Object.assign(Save,{
   exists(){return true},
-  load(){const f=fresh(),oku=k=>{try{const j=JSON.parse(localStorage.getItem(k));return j&&j.v===1?j:null}catch(e){return null}},j=oku(KEY3)||oku(KEY)||{};S={...f,...j,set:{...f.set,...j.set},day:{...f.day,...j.day},intro:1};const ist=new URLSearchParams(location.search).get('sehir')||S.scene;S.scene=UCS.includes(ist)?ist:'istanbul';S.port=S.scene==='mina'||S.scene==='mualla'?'mekke':S.scene==='elhalil'||S.scene==='nebimusa'||S.scene==='gazze'?'kudus':S.scene==='elhamra'?'endulus':S.scene==='ay'?'baykonur':S.scene;this.rollDay();return true},
+  load(){const f=fresh(),oku=k=>{try{const j=JSON.parse(localStorage.getItem(k));return j&&j.v===1?j:null}catch(e){return null}},j=oku(KEY3)||oku(KEY)||{};S={...f,...j,set:{...f.set,...j.set},day:{...f.day,...j.day},intro:1};const ist=new URLSearchParams(location.search).get('sehir')||S.scene;S.scene=UCS.includes(ist)?ist:'istanbul';S.port=['mina','mualla','arafat','hira'].includes(S.scene)?'mekke':['uhud','kuba','kibleteyn'].includes(S.scene)?'medine':S.scene==='elhalil'||S.scene==='nebimusa'||S.scene==='gazze'?'kudus':S.scene==='elhamra'?'endulus':S.scene==='ay'?'baykonur':S.scene;this.rollDay();return true},
   write(){try{localStorage.setItem(KEY3,JSON.stringify(S));this.ok=true}catch(e){this.ok=false}}});
 
 const U3={hazir:false,q:new URLSearchParams(location.search),yaw:0,yawH:null,sev:0,kare:0,sure:0,kisi:{},ents:[],engel:[],duvar:[],agac:[],izT:0,ziplaT:-1};
