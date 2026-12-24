@@ -42,7 +42,8 @@ function palm3(y,x,z,s=1,yz=9){const a0=x*2.3+z;y.it(x,0,z,a0,s);const uz=yz<9;i
 function barinak(y,x,yy,z,ry=0,i=0){const R=['#e9e6da','#d9d6c8','#5f8fb8','#e6dfca'][i%4];y.it(x,yy,z,ry);y.kutu(4,1.8,3.2,['#cdb27c','#c2a66e'][i%2],0,0,-1.6,{g:.14});for(let k=0;k<6;k++)y.kutu(.07,1.8,.06,'#a5834a',-1.9+k*.76,0,.03);y.kutu(.95,1.6,.1,'#5b4a38',-.7,0,.04);const a=.5;for(const s of [1,-1])y.kutu(4.4,.08,2.25,s>0?R:['#d9d6c8','#e9e6da'][i%2],0,2.2,s>0?-.62:-2.58,{r:[s*a,0,0]});y.kutu(4.44,.1,.16,'#a5834a',0,2.7,-1.6);for(const q of [-1.6,1.6])y.kutu(.05,.05,2.3,'#a5834a',q,2.28,-.6,{r:[a,0,0]});y.cik()}
 function fil3(y){const r='#8f8f94';y.top(1.15,r,0,1.95,0,{k:14,k2:10,g:.2,s:[.9,.92,1.35]});y.top(.66,r,0,2.35,1.6,{k:12,k2:9});for(const k of [-1,1]){y.top(.55,'#9c9ca1',k*.72,2.35,1.4,{k:10,k2:7,s:[.9,1,.2],r:[0,k*.5,0]});y.top(.05,'#23221f',k*.36,2.5,2.12,{k:7,k2:5});y.sil(.05,.02,.6,'#f4efe0',k*.25,1.75,2.2,{k:7,r:[.9,0,0]});for(const q of [-.85,.85])y.sil(.27,.3,1.4,r,k*.48,0,q,{k:10})}for(let i=0;i<6;i++)y.top(.24-i*.024,r,0,2.1-i*.3,2.2+Math.sin(i*.5)*.2,{k:9,k2:7})}
 
-U3.yer.arakan={sinir:[-80,-10,104,28],alan:[[-12,19.4,-6.6,7.2],[-12,.8,7,13],[-18.6,-11.6,1.2,4],[-77,-50,-6,8.6],[-50.4,-45.4,1.2,4]],sira:()=>U3.simdi==='arakan'&&U3.yav.x<-44?S.q['ara-kamp']?null:'ara-kamp':enAz(ARASIRA),yolda:'Köye dönmek için kayığa bin',sis:'#dcebd6',hava:{gok:['#f4f0cf','#b5dfe6','#58a9d6'],yarim:['#f0fbff','#a9b87a',1.65],gunes:['#fff3cf',2.4],bulut:1},
+const araBitti=()=>ARASIRA.every(k=>S.q[k])&&!S.q['tur-otag'];
+U3.yer.arakan={sinir:[-80,-10,104,28],alan:[[-12,19.4,-6.6,7.2],[-12,.8,7,13],[-18.6,-11.6,1.2,4],[-77,-50,-6,8.6],[-50.4,-45.4,1.2,4]],sira:()=>U3.simdi==='arakan'&&U3.yav.x<-44?S.q['ara-kamp']?null:'ara-kamp':araBitti()?null:enAz(ARASIRA),get yolda(){return U3.simdi==='arakan'&&U3.yav.x<-44?'Köye dönmek için kayığa bin':araBitti()?'Türkistan’a gitmek için durağa git':'Arakan’ı gez'},sis:'#dcebd6',hava:{gok:['#f4f0cf','#b5dfe6','#58a9d6'],yarim:['#f0fbff','#a9b87a',1.65],gunes:['#fff3cf',2.4],bulut:1},
 kur(sc){const y=new Yigin(),u=new Yigin(),kp=new Yigin(),R=seeded(97),dz=(r,o)=>new T3.MeshLambertMaterial(Object.assign({color:r},o));
   const cim=dz('#8fb565');this.zemin(-16,300,-300,300,cim,-.06);this.zemin(-300,-47,-300,300,dz('#b3b06f'),-.06);this.zemin(-12.6,20,-7.2,7.6,dz('#c9a778'),0);this.zemin(-12.6,1.2,7.4,13.6,dz('#c9a778'),0);this.zemin(-78,-49.4,-7,9.4,dz('#cfa878'),0);
   // Naf nehri
@@ -107,12 +108,12 @@ oynat(dt,t){const M=this.mod,F=M&&M.film?M:null,C=M&&M.cati?M.cati:null,P2=M&&M.
   // duman
   const du=!!(F&&F.duman);this.isl.forEach((s,i)=>{s.visible=du;s.material.opacity=.6+Math.sin(t*3+i*2)*.12});this.dum.forEach(m=>{m.visible=du;if(du){const f=(t*.07+m.i/18*3)%1,k=m.i%4;m.position.set(74+k*5+f*14,2+f*34,-34+k*20+f*8);m.scale.setScalar(3+f*9);m.material.opacity=.75*(1-f)}})},
 hedef(){const K=this.kisi,y=this.yav,D=Q&&Q.id==='ara-kamp'?Q.data:null;if(y.x<-44){if(D){if(D.v.every(q=>q))return{x:K.a_rahimK.x,z:K.a_rahimK.z,k:K.a_rahimK,un:1};if(D.e<0&&D.s>=0)return{x:-56,z:3.9,hale:1};const i=D.s>=0?D.s:KAMPQ.findIndex((_,j)=>!D.v[j]),k=K[KAMPQ[i][0]];return{x:k.x,z:k.z,k,un:1}}return{x:-46.6,z:2.6,hale:1}}
-  if(Q&&!ARASIRA.includes(Q.id))return{x:DURAKAR[0],z:DURAKAR[1],hale:1};const k=K[VEREN[Q?Q.id:enAz(ARASIRA)]];return{x:k.x,z:k.z,k,un:1}}};
+  if(Q?!ARASIRA.includes(Q.id):araBitti())return{x:DURAKAR[0],z:DURAKAR[1],hale:1};const k=K[VEREN[Q?Q.id:enAz(ARASIRA)]];return{x:k.x,z:k.z,k,un:1}}};
 const karsiya=k=>{const y=U3.yav;ugultu(300,500,1.4,.05);Game.fade=1;[y.x,y.z,y.a]=k?[-48.2,2.4,-Math.PI/2]:[-14,2.4,Math.PI/2];U3.pus.x=y.x+(k?1:-1);U3.pus.z=3;U3.yaw=k?Math.PI/2:-Math.PI/2;U3.yawH=null;U3.kp=null;hud()};
 
 /* ---- palmiye çatı: alttan üste doğru ör, sonra yağmurda dene ---- */
 const Cati3={async talk(){const id='ara-cati';if(!S.q[id])await talk('a_nine','Hoş geldin yavrum! Burada çok <b>yağmur</b> yağar. Çatımızı palmiye yaprağıyla örüyoruz.','Dizlerim ağrıyor. Bana <b>yardım</b> eder misin?');else await say('a_nine','Çatıyı yeniden örelim mi yavrum?');
-    if(!await begin(id,'a_nine','Çatıyı palmiye yaprağıyla ör'))return;if(!await this.oyna()){await sonra('a_nine');return}await talk('a_nine','Maşallah! Damlalar <b>kayıp gitti</b>, içerisi kupkuru.','Büyüklere yardım edenin duası çok olur. Allah senden <b>razı olsun</b>!');await finish(id)},
+    if(!await begin(id,'a_nine','Çatıyı palmiye yaprağıyla ör'))return;if(!await this.oyna()){objective(`<b>${CAST.a_nine.name}</b> ile konuş`);await sonra('a_nine');return}await talk('a_nine','Maşallah! Damlalar <b>kayıp gitti</b>, içerisi kupkuru.','Büyüklere yardım edenin duası çok olur. Allah senden <b>razı olsun</b>!');await finish(id)},
   oyna(){const y=U3.yav,es=[y.x,y.z,y.a],K={v:Array(12).fill(0),y:Array(12).fill(0),c:0,r:1,yag:0};let bek=0;const alt=()=>K.v.findIndex(q=>!q);return U3.bolum({cati:K,kam:()=>[CATX,5.7,CATZ+9.4,CATX,3,CATZ],ipucu:`<span>${g('MOVE')} Seç</span><span>${g('A')} Yaprağı koy</span>`,durum:()=>({v:K.v.join(''),c:K.c,r:K.r,yag:K.yag}),
       init(){y.x=CATX+3.4;y.z=CATZ+3.2;y.a=-2.6;U3.pus.x=CATX+4.2;U3.pus.z=CATZ+3.6;this.yaz()},kapat(){[y.x,y.z,y.a]=es;U3.kp=null},
       yaz(){const n=K.v.filter(q=>q).length;bas3(n?`${kac(n/4|0,3)}<br>Yaprakları <b>sıra sıra</b> diz`:'Nereden başlayalım? <b>Yağmuru</b> düşün.')},
@@ -122,7 +123,7 @@ const Cati3={async talk(){const id='ara-cati';if(!S.q[id])await talk('a_nine','H
 
 /* ---- pirinç tarlası: sıra × fidan ---- */
 const Pirinc3={async talk(){const id='ara-pirinc';if(!S.q[id])await talk('a_salim','Selâmün aleyküm! <b>Pirinç</b> dikiyoruz. Fidanlar suyun içinde, sıra sıra durur.','Fidanı <b>tam sayısıyla</b> götürelim ki boşa gitmesin. Sayar mısın?');else await say('a_salim','Yeni fidanlar geldi. Yine sayalım mı?');
-    if(!await begin(id,'a_salim','Doğru sepeti seç'))return;if(!await this.oyna()){await sonra('a_salim');return}await talk('a_salim','Bereket versin! Ne boş yer kaldı ne de fidan <b>israf</b> oldu.','Hasat olunca ilk tabağı <b>komşuya</b> götürürüz. Âdetimiz budur.');await finish(id)},
+    if(!await begin(id,'a_salim','Doğru sepeti seç'))return;if(!await this.oyna()){objective(`<b>${CAST.a_salim.name}</b> ile konuş`);await sonra('a_salim');return}await talk('a_salim','Bereket versin! Ne boş yer kaldı ne de fidan <b>israf</b> oldu.','Hasat olunca ilk tabağı <b>komşuya</b> götürürüz. Âdetimiz budur.');await finish(id)},
   oyna(){const y=U3.yav,es=[y.x,y.z,y.a],K={t:0,c:1,n:0,ek:0};let bek=0,hed=0,bk=0,son=0;return U3.bolum({pir:K,kam:()=>[PIRX,7.8,PIRZ-11.6,PIRX,.2,PIRZ-2.1],ipucu:`<span>${g('MOVE')} Sepet seç</span><span>${g('A')} Dik</span>`,durum:()=>({t:K.t,c:K.c,n:K.n,ek:K.ek,dog:PIRT[K.t][2].indexOf(PIRT[K.t][0]*PIRT[K.t][1])}),
       init(){y.x=-.6;y.z=9.6;y.a=1.6;U3.pus.x=-1.4;U3.pus.z=10;this.yaz()},kapat(){[y.x,y.z,y.a]=es;U3.kp=null},yaz(){const [r,c]=PIRT[K.t];bas3(`${kac(K.t,3)}<br><b>${r} sıra</b> var. Her sırada <b>${c} fidan</b>. Kaç fidan lazım?`)},
       tikla(p){if(K.ek)return;let b=-1,d=130;U3.sep.forEach((o,i)=>{const v=new T3.Vector3(o.position.x,.6,o.position.z).project(U3.cam),q=Math.hypot((v.x+1)*960-p.x,(1-v.y)*540-p.y);if(q<d){d=q;b=i}});if(b>=0){K.c=b;this.A()}},
@@ -180,7 +181,7 @@ SCN.arakan=()=>{U3.sec('arakan');const koyde=()=>U3.yav.x>-44,kampta=()=>U3.yav.
    {x:-46.4,z:2.6,r:1.6,label:'Kayıkla köye dön',kay:1,on:()=>kampta()&&!(Q&&Q.id==='ara-kamp'),act:()=>karsiya(0)},
    {x:-18,z:1.8,r:1.4,label:'Kayıkla karşıya geç',kay:2,on:()=>koyde()&&!!S.q['ara-kamp'],act:()=>karsiya(1)},
    {x:11,z:-6.4,r:1.8,label:'Camiye bak',on:koyde,act:()=>say('pusula','Köyün <b>camisi</b>. Arakan’da Müslümanlar yüzyıllardır yaşıyor.')},
-   {x:DURAKAR[0],z:DURAKAR[1],r:2.1,label:'Yolculuğa çık',oto:1,on:koyde,act:otobusSor(['Uçakla İstanbul’a',()=>ucakla('istanbul','arakan')],['Uçakla Kaşgar’a',()=>ucakla('kasgar','arakan')],['Uçakla Tokyo’ya',()=>ucakla('tokyo','arakan')])}];
+   {x:DURAKAR[0],z:DURAKAR[1],r:2.1,label:'Yolculuğa çık',oto:1,on:koyde,act:otobusSor(['Uçakla Türkistan’a',()=>ucakla('turkistan','arakan')],['Uçakla İstanbul’a',()=>ucakla('istanbul','arakan')],['Uçakla Kaşgar’a',()=>ucakla('kasgar','arakan')],['Uçakla Tokyo’ya',()=>ucakla('tokyo','arakan')])}];
   return U3.sahne({city:1,yon:Math.PI/2,start:[14.4,1.6],at:{gemi:[14.4,1.6]},ents:E})};
 
 /* ================= PUSULA: tanışma ve “Pusula’ya sor” ================= */
@@ -189,6 +190,3 @@ const PusSor={tm:0,
   async sor(){Snd.tone(520,0,.16,.06,'triangle',860);Snd.tone(860,.17,.2,.05,'triangle',560);U3.pus.sev=1.4;const e=$('#goal'),yz=Q?String(Q.obj||'').replace(/<span[^>]*>.*?<\/span>(<br>)?/g,'').trim():'';await say('pusula',yz?`Miyav! Şimdi işimiz şu: ${yz}${/[.!?]$/.test(yz.replace(/<[^>]+>/g,''))?'':'.'}`:`Miyav! ${(e&&!e.hidden&&e.querySelector('span')||{textContent:'Haydi, gezelim'}).textContent}. Yerdeki <b>ışıklı yolu</b> izle!`)}};
 {const s0=U3.sahne;U3.sahne=o=>{const s=s0(o);if(!s.city&&!o.city)return s;const a=s.action,h=s.hints;if(h&&!/Pusula/.test(h))s.hints=h.replace(/(<span>[^<]*(?:<[^>]+>[^<]*<\/[^>]+>)?[^<]*Menü<\/span>)$/,`<span>${g('X')} Pusula</span>$1`);s.action=function(k){if(k==='X'&&!U3.mod&&!UI.top()){PusSor.sor();return true}return a?a.call(this,k):undefined};return s};
  const g0=U3.guncelle;U3.guncelle=function(dt){g0.call(this,dt);if(S.pus3||UI.top()||this.mod||Q||!Game.sc||!Game.sc.city||!Game.started){PusSor.tm=0;return}PusSor.tm+=dt;if(PusSor.tm>1.6)PusSor.tanis()}}
-
-/* ================= BAŞLAT ================= */
-if(U3.q.get('eski')!=='1')try{U3.kur();U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1)}catch(e){console.error(e);U3.hazir=false;document.body.innerHTML='<p style="color:#fff;font-size:28px;padding:60px">Bu tarayıcı 3D görüntüyü açamadı. Oyunun normal hâli çalışır: <a style="color:#f2a93b" href="./">oyunu aç</a></p>'}
