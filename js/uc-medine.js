@@ -30,8 +30,8 @@ const hurma3=y=>{for(const q of [[-.12,.1,0],[.12,.12,.03],[0,.26,-.02],[.02,.08
 const kumDoku=(renk,n)=>new T3.MeshLambertMaterial({map:doku(512,512,c=>{c.fillStyle=renk;c.fillRect(0,0,512,512);const R=seeded(6);for(let i=0;i<700;i++)el(c,R()*512,R()*512,1+R()*3,1+R()*2,`rgba(${R()>.5?'255,240,205':'130,90,45'},${.1+R()*.16})`);for(let i=0;i<14;i++){const Y=i*37+8;c.beginPath();c.moveTo(0,Y);c.bezierCurveTo(150,Y-13,330,Y+13,512,Y);c.strokeStyle='rgba(140,95,50,.13)';c.lineWidth=4;c.stroke()}},[n,n])});
 
 /* ================= MEDİNE ================= */
-const medSira=()=>enAz(MEDSIRA);
-U3.yer.medine={sinir:[-48,-34,96,74],alan:[[-44,43,-12.6,13.6],[-44,-32,-28,-12],[-13,31,13,35]],sira:medSira,yolda:()=>'Medine’yi gez',sis:'#f6e3c4',
+const medSira=()=>MEDSIRA.every(k=>S.q[k])&&!S.q['sem-yildiz']?null:enAz(MEDSIRA); // Medine bitince yol Semerkant'ı gösterir
+U3.yer.medine={sinir:[-48,-34,96,74],alan:[[-44,43,-12.6,13.6],[-44,-32,-28,-12],[-13,31,13,35]],sira:medSira,yolda:'Semerkant’a uçmak için durağa git',sis:'#f6e3c4',
 kur(sc){const y=new Yigin(),z2=new Yigin();
   this.zemin(-190,190,-190,190,kumDoku('#d8bf92',40),-.06);
   this.zemin(-50,50,-70,14.5,new T3.MeshLambertMaterial({map:doku(1024,864,(c,W2,H2)=>{const m=W2/100;c.fillStyle='#e4dfd2';c.fillRect(0,0,W2,H2);const R=seeded(4);for(let j=0;j<43;j++)for(let i=0;i<50;i++){c.fillStyle=`rgba(${R()>.5?'255,255,255':'150,138,110'},${.03+R()*.08})`;c.fillRect(i*2*m,j*2*m,2*m,2*m)}
@@ -69,13 +69,13 @@ kur(sc){const y=new Yigin(),z2=new Yigin();
 oynat(dt,t){const K=this.yer.medine.kal,y=this.yav;this.medineli.forEach((h,i)=>{h.x+=h.d*h.v*dt;if(h.x>42)h.d=-1;if(h.x<-43)h.d=1;const yak=Math.hypot(h.x-y.x,h.z-y.z)<1.3?.9:0;h.k=lerp(h.k,yak,1-Math.pow(.1,dt));K.koy(i,h.x,h.z+(h.z>0?h.k:-h.k),h.d>0?Math.PI/2:-Math.PI/2)});K.bitir();
   this.deve3.oynat(t,0,0);this.kese3.forEach((m,i)=>{m.visible=!!(Q&&Q.id==='med-emin'&&!Q.data.al&&Q.data.r===i);m.position.y=.08+Math.abs(Math.sin(t*2.6))*.16;m.rotation.y=t*.8})},
 hedef(){const K=this.kisi,y=this.yav;if(Q&&Q.id==='med-emin'&&Q.data.k){const d=Q.data;if(!d.al)return{x:KESE3[0],z:KESE3[1],hale:1};const L=['m1','m2','m3'],kalan=L.filter(w=>!(d.so||[]).includes(w)),k=(kalan.length?kalan:L).map(w=>K[w]).sort((a,b)=>Math.hypot(a.x-y.x,a.z-y.z)-Math.hypot(b.x-y.x,b.z-y.z))[0];return{x:k.x,z:k.z,k,un:1}}
-  if(Q&&!MEDSIRA.includes(Q.id))return{x:DURAK3[0],z:DURAK3[1],hale:1};const k=K[VEREN[Q?Q.id:medSira()]];return{x:k.x,z:k.z,k,un:1}}};
+  if(Q&&!MEDSIRA.includes(Q.id))return{x:DURAK3[0],z:DURAK3[1],hale:1};const id=Q?Q.id:medSira();if(!id)return{x:DURAK3[0],z:DURAK3[1],hale:1};const k=K[VEREN[id]];return{x:k.x,z:k.z,k,un:1}}};
 SCN.medine=()=>{U3.sec('medine');const E=[],k=(id,act,o)=>E.push(U3.kisiEnt(id,act,o)),yk=()=>!!(Q&&Q.id==='med-emin');
   k('osman',()=>Ravza.talk());k('salim',()=>Deve.talk());k('hamza',()=>yk()?say('hamza',Q.data.al?'Keseyi gösterme, “Nasıl bir şeydi?” diye sor.':'Hurma ağaçlarının oraya bir bak.'):Kese.talk0());
   for(const w of ['m1','m2','m3'])k(w,async()=>{await Kese.sor(w);if(yk()&&Q.data.al)(Q.data.so=Q.data.so||[]).push(w)});
   E.push({x:-35.8,z:-20,r:2,label:'Mescide gir',kapi:1,act:()=>Ravza.talk()},{x:12.6,z:26,r:2.2,label:'Deveye bin',deve:1,act:()=>Deve.talk()},{x:KESE3[0],z:KESE3[1],r:1.7,label:'Buna bak',kese:1,on:()=>yk()&&!Q.data.al,act:()=>Kese.al()},
    {x:15.5,z:-10.8,r:2,label:'Kubbeye bak',act:()=>say('pusula','İşte <b>Yeşil Kubbe</b>! Altında Peygamberimizin (s.a.s.) kabri var. Buradan geçerken salavat getiririz.')},
-   {x:DURAK3[0],z:DURAK3[1],r:2.4,label:'Yolculuğa çık',oto:1,act:otobusSor(['Otobüsle Mekke’ye',()=>Game.enter('mekke','medine')],['Uçakla İstanbul’a',()=>Game.enter('istanbul','gemi')])});
+   {x:DURAK3[0],z:DURAK3[1],r:2.4,label:'Yolculuğa çık',oto:1,act:otobusSor(['Otobüsle Mekke’ye',()=>Game.enter('mekke','medine')],['Uçakla İstanbul’a',()=>Game.enter('istanbul','gemi')],['Uçakla Semerkant’a',()=>ucakla('semerkant','medine')])});
   return U3.sahne({city:1,yon:Math.PI/2-.5,start:[30,.6],at:{gemi:[30,.6]},ents:E})};
 /* Medine'ye gidiş: Mekke otobüsü ve İstanbul limanı */
 const medineyeGit=async()=>{Game.enter('medine','gemi');await arrive('medine')};
@@ -156,6 +156,3 @@ U3.yer.col.oynat=function(dt,t){const y=this.yav,D=this.binek,M=this.mod,h=COLY(
   y.kok.position.set(y.x-Math.sin(y.a)*.05,h+2.28+D.gov.position.y,y.z-Math.cos(y.a)*.05);y.bacak.forEach((b,i)=>{b.rotation.x=-1.15;b.rotation.y=(i?1:-1)*.5});y.kol.forEach((k,i)=>{k.rotation.x=-.85;k.rotation.z=i?-.12:.12});y.gov.rotation.x=.05;
   const L=M&&M.durum?M.durum().L:[];this.hurma3.forEach((g3,i)=>{const p=L[i];g3.visible=!!p;if(p){g3.position.set(p.x,COLY(p.x,p.z)+.08,p.z);g3.m.position.y=.55+Math.sin(t*3+p.x)*.14;g3.m.rotation.y=t*1.3;g3.children[1].scale.setScalar(1+Math.sin(t*4+i)*.12)}})};
 }
-
-/* ================= BAŞLAT ================= */
-if(U3.q.get('eski')!=='1')try{U3.kur();U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1)}catch(e){console.error(e);U3.hazir=false;document.body.innerHTML='<p style="color:#fff;font-size:28px;padding:60px">Bu tarayıcı 3D görüntüyü açamadı. Oyunun normal hâli çalışır: <a style="color:#f2a93b" href="./">oyunu aç</a></p>'}
