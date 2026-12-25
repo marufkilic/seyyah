@@ -42,9 +42,9 @@ function kisiYap(who,giy){
   if(p.vest&&!p.apron)b.sil(.235,.3,.5,p.vest,0,.54,0,{a0:.55,a1:Math.PI*2-1.1,acik:1,g:.15});
   if(p.apron)b.sil(.232,p.skirt?.4:.295,.6,p.apron,0,.4,0,{a0:-.75,a1:1.5,acik:1});
   if(p.scarf)b.hal(.17,.065,p.scarf,0,1.1,.01,{r:[Math.PI/2,0,0]});
-  if(p.bag){b.hal(.33,.022,'#6d4526',0,.86,0,{r:[.1,0,.72],s:[.82,1,1.05]});b.kutu(.26,.24,.13,'#7a4a29',-.24,.44,-.17,{r:[0,.7,0]});b.kutu(.27,.11,.14,'#8f5b36',-.24,.58,-.17,{r:[0,.7,0]})}
+  if(p.bag){b.ekle(new T3.TorusGeometry(.33,.022,8,30).rotateY(Math.PI/2),'#6d4526',-.035,.84,0,{r:[0,0,-.7],s:[1,1.08,.89]});b.kutu(.26,.24,.13,'#7a4a29',-.24,.44,-.17,{r:[0,.7,0]});b.kutu(.27,.11,.14,'#8f5b36',-.24,.58,-.17,{r:[0,.7,0]})}
   if(E.gov)E.gov(b);ps.govM=b.ag(3,MATC);gov.add(ps.govM);
-  if(p.scarf&&!p.duz){const s=new Yigin();s.kutu(.13,.42,.035,p.scarf,0,-.42,0,{g:.15});if(E.atki)E.atki(s);const m=s.ag(1);m.position.set(.08,1.1,-.19);m.rotation.x=.35;gov.add(m);ps.atki=m}
+  if(p.scarf&&!p.duz){const s=new Yigin();s.kutu(.13,.42,.035,p.scarf,0,-.42,0,{g:.15});s.top(.062,p.scarf,0,0,.005,{s:[1.25,.9,.8]});if(E.atki)E.atki(s);const m=s.ag(1);m.position.set(.06,1.09,-.27);m.rotation.x=.17;gov.add(m);ps.atki=m}
   // kollar ve bacaklar
   for(const k of [-1,1]){
     const a=new Yigin();a.kap(.078,.3,p.kolR||p.top,0,-.19,0);a.top(.082,p.skin,0,-.43,.01);if(E.kol)E.kol(a,k);const m=a.ag(1);m.position.set(k*.27,1.03,0);m.rotation.z=k*.16;gov.add(m);ps.kol.push(m);
@@ -80,7 +80,7 @@ function oynat(k,t,yuru,faz,o={}){
   const tasi=o.tasi?-1.15:0;k.kol[0].rotation.x=tasi||s*.8;k.kol[1].rotation.x=tasi||-s*.8;k.kol[0].rotation.z=o.tasi?.12:-.16;k.kol[1].rotation.z=o.tasi?-.12:.16;
   if(o.salla){k.kol[1].rotation.z=2.5+Math.sin(t*9)*.3;k.kol[1].rotation.x=0}
   k.gov.position.y=yuru?Math.abs(Math.cos(faz))*.055:Math.sin(t*2.1+(o.f||0))*.012;k.gov.rotation.x=yuru*.07;k.bas.rotation.z=yuru?Math.sin(faz)*.04:Math.sin(t*.9+(o.f||0))*.03;
-  if(k.atki){k.atki.rotation.x=.3+yuru*.85+Math.sin(t*(4+yuru*7))*(.08+yuru*.14);k.atki.rotation.z=Math.sin(t*3)*.1}}
+  if(k.atki){k.atki.rotation.x=.2+yuru*.34+Math.sin(t*(3+yuru*6))*(.03+yuru*.12);k.atki.rotation.z=Math.sin(t*2.2)*(.03+yuru*.06)}}
 
 function kediYap(){
   const kok=new T3.Group(),gov=new T3.Group();kok.add(gov);const A='#f0913a',B='#fff1dc',D='#c4661f',b=new Yigin();

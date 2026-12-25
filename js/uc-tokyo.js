@@ -26,7 +26,7 @@ function dukkanT(y,isik,x,z,w,ry,tente){y.it(x,0,z,ry);isik.it(x,0,z,ry);y.kutu(
 const kadranT=()=>doku(512,512,c=>{c.fillStyle='#fffaf0';c.fillRect(0,0,512,512);const X=256;for(let i=0;i<60;i++){const a=i*TAU/60,q=i%5?226:210;ln(c,[X+Math.sin(a)*q,X-Math.cos(a)*q,X+Math.sin(a)*242,X-Math.cos(a)*242],'#22313b',i%5?4:10)}c.font='bold 58px '+FONT;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#22313b';for(let i=1;i<=12;i++){const a=i*TAU/12;c.fillText(i,X+Math.sin(a)*172,X-Math.cos(a)*172+4)}});
 
 /* ================= TOKYO ================= */
-const tokSira=()=>TOKSIRA.every(k=>S.q[k])&&!S.q['bag-kitap']?null:enAz(TOKSIRA); // Tokyo bitince yol Bağdat'ı gösterir
+const tokSira=()=>TOKSIRA.every(k=>S.q[k])&&!dunyaBitti()?null:enAz(TOKSIRA); // Tokyo bitince yol Bağdat'ı gösterir
 U3.yer.tokyo={sinir:[-46,-27,92,36],alan:[[-43,43,-8.2,8.2],[-7,.6,-24,-8]],sira:tokSira,yolda:'Bağdat’a uçmak için durağa git',sis:'#a583a6',hava:{gok:['#ffb48c','#b480b4','#3f467f'],yarim:['#e2d8ff','#c4949f',1.85],gunes:['#ffc79c',1.35],bulut:0},
 kur(sc){const y=new Yigin(),is=new Yigin(),u=new Yigin(),D=[0,1,2,3].map(()=>new Dokulu()),R=seeded(9);sc.fog.near=60;sc.fog.far=300;
   this.zemin(-200,200,-200,200,new T3.MeshLambertMaterial({color:'#6f6a80'}),-.1);
@@ -88,11 +88,12 @@ SCN.tokyo=()=>{U3.sec('tokyo');const E=[],egil=async(w,f)=>{U3.egil=[U3.kisi[w],
 
 /* ---- Saat kulesi: kolları çevir, söylenen saati ayarla ---- */
 {const eski=Saatci.oyna;Saatci.oyna=function(){if(!(U3.hazir&&Game.sc&&Game.sc.uc))return eski.call(this);
-  const L=[[1+rnd(12),0],[1+rnd(12),30],[1+rnd(12),pick([15,45])],[1+rnd(12),pick([5,10,20,40,50,55])]].map(q=>({d:(q[0]%12)*60+q[1],a:saatAdi(q[0],q[1])})),nx=Math.sin(SK.yon),nz=Math.cos(SK.yon),M0=new T3.Vector3(SK.x+nx*2.4,SK.y,SK.z+nz*2.4);let i=0,dk=(L[0].d+660)%720,rep=0,bas=0,son=0,tut=false;const goster=(q,b)=>bas3(`${b||L[i].a}<br>${q}`);
+  const L=[[1+rnd(12),0],[1+rnd(12),30],[1+rnd(12),pick([15,45])],[1+rnd(12),pick([5,10,20,40,50,55])]].slice(0,S.kolay?2:4).map(q=>({d:(q[0]%12)*60+q[1],a:saatAdi(q[0],q[1])})),nx=Math.sin(SK.yon),nz=Math.cos(SK.yon),M0=new T3.Vector3(SK.x+nx*2.4,SK.y,SK.z+nz*2.4);let i=0,dk=(L[0].d+660)%720,rep=0,bas=0,son=0,tut=false;const goster=(q,b)=>bas3(`${b||L[i].a}<br>${q}`);
   const ekran=()=>{const o=M0.clone().project(U3.cam),u=M0.clone().setY(SK.y+SK.r).project(U3.cam);return[(o.x+1)*960,(1-o.y)*540,Math.abs(o.y-u.y)*540]};
-  return U3.bolum({dk:()=>dk,hedef:()=>null,durum:()=>({i,dk,d:L[i].d,son}),ipucu:`<span>${g('MOVE')} Kolları çevir</span><span>${g('A')} Tamam</span>`,init(){U3.kp=null;Game.fade=1;goster('Uzun kolu çevir. 1 / 4')},
+  const ipu=()=>{const f=((dk-L[i].d)%720+720)%720,h1=Math.floor(L[i].d/60)%12,h2=Math.floor(dk/60)%12;return h1!==h2?`Kısa kol daha yerinde değil. ${f>360?'Sağa →':'Sola ←'} çevir.`:f?`Az kaldı! Uzun kol <b>${L[i].d%60/5||12}</b> rakamını göstersin.`:'Tam oldu! Şimdi <b>Tamam</b>.'};
+  return U3.bolum({yardim:ipu,dk:()=>dk,hedef:()=>null,durum:()=>({i,dk,d:L[i].d,son}),ipucu:`<span>${g('MOVE')} Kolları çevir</span><span>${g('A')} Tamam</span>`,init(){U3.kp=null;Game.fade=1;goster('Uzun kolu çevir. 1 / '+L.length)},
     tikla(p){const [X,Y,R]=ekran();if(Math.hypot(p.x-X,p.y-Y)>R*1.2)this.A()},
-    A(){if(son)return;const f=((dk-L[i].d)%720+720)%720;if(f===0){Snd.good();i++;if(i===4){son=.01;i=3;goster('Ne güzel ayarladın.','<b>Bütün saatler doğru!</b>')}else goster(`Doğru! Sıradaki: ${i+1} / 4`)}else{Snd.hint();const h1=Math.floor(L[i].d/60)%12,h2=Math.floor(dk/60)%12;goster(h1!==h2?`Kısa kol daha yerinde değil. ${f>360?'Sağa →':'Sola ←'} çevir.`:'Az kaldı! Uzun kola bak: her rakam <b>5 dakika</b>.')}},
+    A(){if(son)return;const f=((dk-L[i].d)%720+720)%720;if(f===0){Snd.good();i++;if(i===L.length){son=.01;i--;goster('Ne güzel ayarladın.','<b>Bütün saatler doğru!</b>')}else goster(`Doğru! Sıradaki: ${i+1} / ${L.length}`)}else{Snd.hint();goster(ipu())}},
     tik(dt){if(son){son+=dt;if(son>2.4){son=-1e9;this.bit(true)}return}
       if(Input.dev==='mouse'){const [X,Y,R]=ekran(),mx=Input.mouse.x-X,my=Input.mouse.y-Y;if(Input.mouse.down&&(tut||Math.hypot(mx,my)<R*1.2)){tut=true;const a=Math.round(((Math.atan2(mx,-my)+TAU)%TAU)/TAU*12)*5%60;let d=a-dk%60;if(d>30)d-=60;if(d<-30)d+=60;if(d){dk=(dk+d+720)%720;Snd.move()}}else if(!Input.mouse.down)tut=false}
       else{const s=Math.abs(Input.x)>.5?Math.sign(Input.x):Math.abs(Input.y)>.5?-Math.sign(Input.y):0;if(!s)bas=0;else{rep-=dt;if(!bas||rep<=0){rep=bas?(bas>14?.045:.12):.34;bas++;dk=(dk+s*5+720)%720;Snd.move()}}}},

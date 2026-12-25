@@ -39,15 +39,23 @@ U3.yenile=function(){if(this.yen)return;this.yen=1;const k='seyyahYenile',n=+ses
 /* ---------- Uçuş bitince, şehir kurulurken yazı görünsün ---------- */
 {const c=Game.draw;Game.draw=function(){c.call(this);const id=this.sc&&this.sc.id,u=(id==='ucus'||id==='yolculuk')&&S.port===Voy.to&&U3.hazir&&U3.yer[Voy.to]&&!U3.yer[Voy.to].sc,e=$('#yukle'),h=!(u||U3.yukL);if(e.hidden!==h)e.hidden=h}}
 
+/* ---------- Sayfa gizlenince ses susar; kolla oynarken de ses açılır ---------- */
+document.addEventListener('visibilitychange',()=>{const c=Snd.ctx;if(!c)return;if(document.hidden)c.suspend().catch(()=>{});else c.resume().catch(()=>{})});
+{const f=Input.fire;Input.fire=function(a){if(document.getElementById('inmedi'))return;if(this.dev==='pad'&&!document.hidden&&(!Snd.ctx||Snd.ctx.state==='suspended'))Snd.unlock();return f.call(this,a)}}
+
+/* ---------- Oyun iki sekmede açıksa arkadaki eski kaydı üstüne yazmasın ---------- */
+{let eski=0;const w=Save.write;Save.write=function(){if(!eski)return w.call(this)};addEventListener('storage',e=>{if(e.key===KEY3&&document.hidden)eski=1});document.addEventListener('visibilitychange',()=>{if(eski&&!document.hidden)location.reload()})}
+
 /* ---------- Tek bir hata oyunu dondurmasın ---------- */
 {const l=Game.loop;let n=0;Game.loop=function(t){try{l(t);n=0}catch(e){if(n++<3)console.error(e);if(n>120)U3.yenile();requestAnimationFrame(Game.loop)}}}
 
 /* ================= BAŞLAT ================= */
 if(U3.q.get('eski')!=='1')try{
   const yok=UCS.filter(id=>!SCN[id]||id!=='istanbul'&&!(U3.yer[id]&&U3.yer[id].kur));if(yok.length)throw new Error('eksik şehir: '+yok);
-  U3.kur();U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1);
+  U3.kur();U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(U3.hafif)U3.seviye(2);else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1);
   let z=0;const cv=U3.r.domElement;cv.addEventListener('webglcontextlost',()=>{clearTimeout(z);z=setTimeout(()=>U3.yenile(),5000)});cv.addEventListener('webglcontextrestored',()=>clearTimeout(z));
   setTimeout(()=>sessionStorage.removeItem('seyyahYenile'),60000);
   /* internetsiz de açılsın: 3D dosyaları ilk ziyarette saklanır */
-  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.ready.then(()=>new Promise(r=>setTimeout(r,6000))).then(async()=>{if(!navigator.serviceWorker.controller)return;for(const u of [location.pathname,...[...document.scripts].map(s=>s.src).filter(Boolean)])if(!await caches.match(u,{ignoreSearch:true}))await fetch(u)}).catch(()=>{}))
-}catch(e){console.error(e);U3.hazir=false;if(!document.getElementById('inmedi'))document.body.innerHTML='<p style="color:#fff;font-size:28px;padding:60px">Bu tarayıcı 3D görüntüyü açamadı. <a style="color:#f2a93b" href="./deneme3d.html">Yeniden dene</a> ya da oyunun normal hâlini oyna: <a style="color:#f2a93b" href="./">oyunu aç</a></p>'}
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.ready.then(()=>new Promise(r=>setTimeout(r,6000))).then(async()=>{if(!navigator.serviceWorker.controller)return;for(const u of [location.pathname,...[...document.scripts].map(s=>s.src).filter(Boolean)])if(!await caches.match(u,{ignoreSearch:!/\?v=/.test(u)}))await fetch(u)}).catch(()=>{}))
+}catch(e){console.error(e);U3.hazir=false;ENGEL(U3.r?'Oyun açılırken bir sorun oldu.':'Bu tarayıcı 3D görüntüyü açamadı.',[['Yeniden dene',YENIDEN],['Oyunun düz hâlini aç',()=>{location.href='./'}]])}
+{const e=document.getElementById('acilis');if(e)e.remove()}

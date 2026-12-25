@@ -30,7 +30,7 @@ const hurma3=y=>{for(const q of [[-.12,.1,0],[.12,.12,.03],[0,.26,-.02],[.02,.08
 const kumDoku=(renk,n)=>new T3.MeshLambertMaterial({map:doku(512,512,c=>{c.fillStyle=renk;c.fillRect(0,0,512,512);const R=seeded(6);for(let i=0;i<700;i++)el(c,R()*512,R()*512,1+R()*3,1+R()*2,`rgba(${R()>.5?'255,240,205':'130,90,45'},${.1+R()*.16})`);for(let i=0;i<14;i++){const Y=i*37+8;c.beginPath();c.moveTo(0,Y);c.bezierCurveTo(150,Y-13,330,Y+13,512,Y);c.strokeStyle='rgba(140,95,50,.13)';c.lineWidth=4;c.stroke()}},[n,n])});
 
 /* ================= MEDİNE ================= */
-const medSira=()=>MEDSIRA.every(k=>S.q[k])&&!S.q['sem-yildiz']?null:enAz(MEDSIRA); // Medine bitince yol Semerkant'ı gösterir
+const medSira=()=>MEDSIRA.every(k=>S.q[k])&&!dunyaBitti()?null:enAz(MEDSIRA); // Medine bitince yol Semerkant'ı gösterir
 U3.yer.medine={sinir:[-48,-34,96,74],alan:[[-44,43,-12.6,13.6],[-44,-32,-28,-12],[-13,31,13,35]],sira:medSira,yolda:'Semerkant’a uçmak için durağa git',sis:'#f6e3c4',
 kur(sc){const y=new Yigin(),z2=new Yigin();
   this.zemin(-190,190,-190,190,kumDoku('#d8bf92',40),-.06);
@@ -80,7 +80,7 @@ SCN.medine=()=>{U3.sec('medine');const E=[],k=(id,act,o)=>E.push(U3.kisiEnt(id,a
    {x:DURAK3[0],z:DURAK3[1],r:2.4,label:'Yolculuğa çık',oto:1,act:otobusSor(['Uhud, Kuba, Kıbleteyn →',otobusSor(['Uhud’a git',()=>otobusle('uhud')],['Kuba’ya git',()=>otobusle('kuba')],['Kıbleteyn’e git',()=>otobusle('kibleteyn')])],['Otobüsle Mekke’ye',()=>Game.enter('mekke','medine')],['Uçakla İstanbul’a',()=>Game.enter('istanbul','gemi')],['Uçakla Semerkant’a',()=>ucakla('semerkant','medine')])});
   return U3.sahne({city:1,yon:Math.PI/2-.5,start:[30,.6],at:{gemi:[30,.6]},ents:E})};
 /* Medine'ye gidiş: Mekke otobüsü ve İstanbul limanı */
-const medineyeGit=async()=>{Game.enter('medine','gemi');await arrive('medine')};
+const medineyeGit=async()=>{await U3.yukle('medine');Game.enter('medine','gemi');await arrive('medine')};
 
 /* ================= RAVZA'NIN İÇİ ================= */
 /* Muvâcehe: Hücre-i Saadet'in kıble yüzündeki altın şebeke. Batıdan doğuya üç yuvarlak pencere; içeride yalnız yeşil örtü görünür, kabir çizilmez */

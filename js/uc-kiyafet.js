@@ -61,7 +61,7 @@ const Kiy={
   giydir(id){const y=U3.yav;if(!y||y.giy===id)return;y.giy=id;const n=kisiYap('yavuz',id),al=(a,b)=>{a.geometry.dispose();a.geometry=b.geometry};
     al(y.govM,n.govM);y.kol.forEach((m,i)=>al(m,n.kol[i]));y.bacak.forEach((m,i)=>al(m,n.bacak[i]));al(y.bas,n.bas);y.atkiYok=!n.atki;if(n.atki)al(y.atki,n.atki);if(U3.simdi!=='ay')y.atki.visible=!y.atkiYok;const g=golgeler.findIndex(m=>m.parent===n.kok);if(g>=0){golgeler[g].geometry.dispose();golgeler.splice(g,1)}},
   /* bulunulan yerde verilecek hediye */
-  bekleyen(){const v=S.kiy||{};for(const id of KIYL){if(v[id])continue;const K=KIY[id],i=K.yer===U3.simdi?0:K.yer2===U3.simdi?1:-1;if(i<0||!S.q[i?K.q2:K.q])continue;const k=U3.kisi[i?K.kim2:K.kim];if(k)return{id,k,kim:i?K.kim2:K.kim,s:i?K.s2:K.s}}return null},
+  bekleyen(){const v=S.kiy||{};for(const id of KIYL){if(v[id])continue;const K=KIY[id],i=K.yer===U3.simdi?0:K.yer2===U3.simdi?1:-1;if(i<0||!(i?S.q[K.q2]:(CITYQ[K.yer]||[K.q]).some(q=>S.q[q])))continue;const k=U3.kisi[i?K.kim2:K.kim];if(k)return{id,k,kim:i?K.kim2:K.kim,s:i?K.s2:K.s}}return null},
   async ver({id,k,kim,s}){const K=KIY[id];U3.kon=k;U3.yav.a=Math.atan2(k.x-U3.yav.x,k.z-U3.yav.z);await say(kim,'Yavuz Selim, dur! Sana bir <b>hediyem</b> var. 🎁');for(const m of s)await say(kim,m);
     S.kiy={...S.kiy,[id]:1};const c=await choose(kim,'Şimdi giymek ister misin?',['Evet, giyeyim!','Sonra giyerim']);if(!c)S.giy=id;Save.write();hud();
     if(!c){Snd.fanfare();this.bak();await say('yavuz','Çok güzel oldu, <b>teşekkür ederim</b>!')}else await say(kim,'Olur, <b>dolabında</b> durur.');
@@ -84,6 +84,8 @@ const Kiy={
    if(Game.started&&Game.sc&&Game.sc.uc){const ih=Kiy.ihram();Kiy.bak();if(ih!==!!oncekiIh){if(U3.simdi!=='mekke')oncekiIh=ih;else if(!UI.top()&&!Game.busy){toast(ih?'Umre için <b>ihram</b> giydin: iki beyaz örtü.':'Umren bitti, <b>ihramdan</b> çıktın.',5200);oncekiIh=ih}}
      if(!Q&&!Game.busy&&!UI.top()&&!this.mod){const b=Kiy.bekleyen();bek=b&&Math.hypot(b.k.x-this.yav.x,b.k.z-this.yav.z)<3.6?bek+dt:0;if(bek>.5){bek=0;Game.run(()=>Kiy.ver(b))}}else bek=0}
    c.call(this,dt,t);if(this.yav.atkiYok)this.yav.atki.visible=false};
+ /* bir yere gelince, dolapta oranın kıyafeti varsa onu giyer */
+ const en=Game.enter;Game.enter=function(id,at){const k=KIYL.find(k=>(S.kiy||{})[k]&&(KIY[k].yer===id||KIY[k].yer2===id));if(k&&S.giy!==k){S.giy=k;Save.write()}return en.call(this,id,at)};
  /* hediye verecek kişiyle konuşunca önce hediye gelir */
  const us=Game.use;Game.use=function(e){const b=!Q&&!U3.mod&&this.sc&&this.sc.uc&&e.kk&&Kiy.bekleyen();if(b&&b.k===e.kk){Snd.ok();return this.run(()=>Kiy.ver(b))}return us.call(this,e)};
  /* ışıklı yol ve yazı hediyeyi de gösterir */

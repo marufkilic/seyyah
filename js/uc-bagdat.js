@@ -66,7 +66,7 @@ function rafB(sc,y,i){const [ad,sm,r,x,z,ry]=RAF[i],R=seeded(60+i),C=[r,'#c4433a
 /* ================= BAĞDAT ================= */
 const ISK=[{k:'b1',ad:'kırmızı',c:'#d9382f',x:-38,z:59,hx:-38,hz:56.4,n:'Karşı kıyıda'},{k:'b2',ad:'sarı',c:'#f2c02b',x:2,z:59,hx:2,hz:56.4,n:'Karşı kıyıda'},{k:'b4',ad:'yeşil',c:'#2f9a55',x:41,z:59,hx:41,hz:56.4,n:'Karşı kıyıda'},{k:'b3',ad:'mavi',c:'#2f6fd0',x:-16,z:34.4,hx:-16,hz:31.8,n:'Küçük adada'}];
 const KUFAY=[29,16.6],SUY=-.62;
-const bagSira=()=>BAGSIRA.every(k=>S.q[k])&&!S.q['kud-cini']?null:enAz(BAGSIRA); // Bağdat bitince yol Kudüs'ü gösterir
+const bagSira=()=>BAGSIRA.every(k=>S.q[k])&&!dunyaBitti()?null:enAz(BAGSIRA); // Bağdat bitince yol Kudüs'ü gösterir
 U3.yer.bagdat={sinir:[-60,-46,121,108],alan:[[-41,41,.6,13.2],[-24.4,-17.4,-41,1],[4.8,31.2,-29.4,-6],[15.9,20.1,-6.4,1]],yuk:(x,z)=>z>14.3?-.75:0,sira:bagSira,yolda:'Kudüs’e gitmek için durağa git',sis:'#f5d9a8',hava:{gok:['#ffdca0','#b9d9dc','#4f9fd0'],yarim:['#e6f0ff','#dcae78',1.6],gunes:['#ffe3ae',2.6],bulut:1},
 kur(sc){const y=new Yigin(),u=new Yigin(),T=new Dokulu(),S3=new Dokulu(),E=new Dokulu(),R=seeded(23);
   // ırmak yalnız kayıkla geçilir; yol ızgarasında kıyıdan kopuktur
@@ -160,8 +160,8 @@ const Kitap3={async talk(){const id='bag-kitap';if(Q&&Q.id===id)return say('bag_
 
 /* ---- Kufa ile Dicle: dört komşuya hurma götür ---- */
 const Kufa3={async talk(){const id='bag-kufa';if(!S.q[id])await talk('kasim','Bu yuvarlak kayığın adı <b>kufa</b>. Sepet gibi örülür, suda döne döne gider!','Komşularımıza <b>hurma ikram</b> edeceğiz. Dümene geçer misin?');else await say('kasim','Komşulara yine hurma götürelim mi?');if(!await begin(id,'kasim','Komşulara hurma götür'))return;if(await this.oyna())await finish(id);else await sonra('kasim')},
-  soru(n){const kar=(d,L)=>{const O=[d,...shuffle(L.filter(q=>q!==d&&q>0)).slice(0,2)];return shuffle(O)};if(n===2){const a=3+rnd(2),b=3+rnd(3);return{q:`<b>${a*b} hurmayı</b> ${a} çocuğa <b>eşit</b> paylaştıracağım. Her birine kaç hurma düşer?`,d:b,o:kar(b,[b+1,b-1,a*b-a,b+2]),h:`Birer birer dağıtalım: ${a} kere kaç, <b>${a*b}</b> eder?`}}
-    const [a,b]=[[2+rnd(2),5],[3+rnd(3),4],0,[4+rnd(3),pick([5,6,10])]][n];return{q:`<b>${a} tabak</b> hazırladım. Her tabağa <b>${b} hurma</b> koyacağım. Kaç hurma gerekir?`,d:a*b,o:kar(a*b,[a*b+b,a*b-b,a+b,a*b+2]),h:`Tabak tabak sayalım: <b>${Array(a).fill(b).join(' + ')}</b>`}},
+  soru(n){const kar=(d,L)=>{const O=[d,...shuffle(L.filter(q=>q!==d&&q>0)).slice(0,2)];return shuffle(O)};if(n===2){const a=S.kolay?2:3+rnd(2),b=S.kolay?2+rnd(3):3+rnd(3);return{q:`<b>${a*b} hurmayı</b> ${a} çocuğa <b>eşit</b> paylaştıracağım. Her birine kaç hurma düşer?`,d:b,o:kar(b,[b+1,b-1,a*b-a,b+2]),h:`Birer birer dağıtalım: ${a} kere kaç, <b>${a*b}</b> eder?`}}
+    const [a,b]=S.kolay?[[2,2],[2,3],0,[3,2]][n]:[[2+rnd(2),5],[3+rnd(3),4],0,[4+rnd(3),pick([5,6,10])]][n];return{q:`<b>${a} tabak</b> hazırladım. Her tabağa <b>${b} hurma</b> koyacağım. Kaç hurma gerekir?`,d:a*b,o:kar(a*b,[a*b+b,a*b-b,a+b,a*b+2]),h:`Tabak tabak sayalım: <b>${Array(a).fill(b).join(' + ')}</b>`}},
   oyna(){const y=U3.yav,K=U3.kisi,g0=[y.x,y.z,y.a,U3.yaw],L=shuffle([0,1,2,3]);let n=0,sor=0,son=0,don=0,guc=0,tm=0,uy=-1,ilk=1;const self=this,q=()=>ISK[L[n]],goster=b=>bas3(`${kac(n,4)}<br>${b||`${q().n}, <b>${q().ad} bayraklı</b> iskeleye git`}`);
     return U3.bolum({kayik:1,yuru:1,D:11.5,Y:5.6,hiz:()=>son?.01:2+guc*6.4,ipucu:`<span>${g('MOVE')} Kayığı sür</span>`,durum:()=>({n,don,son,h:son?null:[q().hx,q().hz]}),
       init(){y.x=KUFAY[0];y.z=19;y.a=0;U3.yaw=Math.PI;U3.kp=null;U3.izT=0;U3.son=null;Game.fade=1;goster()},tikla:p=>U3.yere(p),

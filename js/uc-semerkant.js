@@ -81,7 +81,7 @@ const atolyeKur=function(sc,y){const tz=(x,z,ry=0)=>{y.it(x,0,z,ry);for(const a 
   this.elde=[v=>{for(let i=0;i<3;i++)v.sil(.035,.04,.9,'#8a5a33',.45,-.03+i*.06,-.06+i*.06,{r:[0,0,Math.PI/2],k:7});v.top(.09,'#6fa24f',.48,.03,0,{k:6,k2:5,s:[1.3,.5,1]})},v=>{for(let i=0;i<5;i++)v.kutu(.6,.025,.06,i%2?'#d9c08a':'#c9a26c',0,i*.03,-.12+i*.06,{r:[0,i*.2-.4,0]})},v=>{v.sil(.24,.18,.18,P.wood,0,-.06,0,{k:14});v.top(.2,'#cdb98a',0,.1,0,{s:[1,.5,1]})},v=>{v.sil(.24,.18,.18,P.wood,0,-.06,0,{k:14});v.top(.21,'#f3e9cc',0,.12,0,{s:[1,.7,1]})},v=>{v.kutu(.66,.05,.5,P.woodL,0,-.02,0);v.kutu(.56,.03,.4,'#e6dcc0',0,.02,0)},v=>v.kutu(.56,.02,.42,'#efe2bd',0,.03,0,{r:[.25,0,0]}),v=>{v.kutu(.58,.02,.44,'#fffdf4',0,.03,0,{r:[.25,0,0]});for(let i=0;i<3;i++)v.kutu(.36,.024,.03,'#c9922f',0,.06-i*.03,-.08+i*.1,{r:[.25,0,0]})}].map(f=>{const v=new Yigin();f(v);const m=v.ag(1);m.position.set(0,.93,.44);m.visible=false;this.yav.gov.add(m);return m})};
 
 /* ================= SEMERKANT ================= */
-const semSira=()=>SEMSIRA.every(k=>S.q[k])&&!S.q['tok-selam']?null:enAz(SEMSIRA);
+const semSira=()=>SEMSIRA.every(k=>S.q[k])&&!dunyaBitti()?null:enAz(SEMSIRA);
 U3.yer.semerkant={sinir:[-28,-31,57,63],alan:[[-24.6,24.6,-27.4,29.4]],sira:semSira,yolda:'Tokyo’ya uçmak için durağa git',sis:'#f7e2c0',hava:{...GUNDUZ,gok:['#fbe3b8','#9fd6e8','#3f97d2']},
 kur(sc){const y=new Yigin(),u=new Yigin();
   this.zemin(-190,190,-190,190,new T3.MeshLambertMaterial({color:'#b9b48a'}),-.08);

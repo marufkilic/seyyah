@@ -78,9 +78,9 @@ const MSIRA=['mek-tavaf','mek-say','mek-zemzem','mek-sadaka','mek-namaz','mek-be
 Object.assign(VEREN,{'mek-tavaf':'abdullah','mek-say':'hatice','mek-zemzem':'meryem','mek-sadaka':'zeyd','mek-namaz':'bilal','mek-bes':'halime','mek-tas':'omer','mek-besmele':'yusuf','mek-gayret':'salih','mek-mualla':'hamza'});
 const CM={x:28,z:-1}; // büyük cemrenin yeri
 const MYER={'mek-tas':'mina','mek-besmele':'mina','mek-gayret':'mina','mek-mualla':'mualla'},MAD={mekke:'Mekke’ye',mina:'Mina’ya',mualla:'Cennetü’l-Muallâ’ya'};
-const mYer=id=>MYER[id]||'mekke',mSira=()=>MSIRA.every(k=>S.q[k])&&!S.q['med-ravza']?null:enAz(MSIRA),mYolda=id=>`${id?MAD[mYer(id)]:'Medine’ye'} gitmek için otobüse bin`; // Mekke bitince yol Medine'yi gösterir
+const mYer=id=>MYER[id]||'mekke',mSira=()=>MSIRA.every(k=>S.q[k])&&!dunyaBitti()?null:enAz(MSIRA),mYolda=id=>`${id?MAD[mYer(id)]:'Medine’ye'} gitmek için otobüse bin`; // Mekke bitince yol Medine'yi gösterir
 const mHedef=(dur,ozel)=>function(){const y=this.yav,yk=(x,z)=>Math.hypot(y.x-x,y.z-z);if(!Q||!MSIRA.includes(Q.id)){const id=Q?null:mSira(),k=id&&this.kisi[VEREN[id]];return k?{x:k.x,z:k.z,k,un:1}:{x:dur[0],z:dur[1],hale:1}}if(mYer(Q.id)!==this.simdi)return{x:dur[0],z:dur[1],hale:1};return ozel.call(this,Q.data,yk)};
-const otobusSor=(...L)=>async()=>{const k=await choose('pusula','Nereye gidelim?',L.map(q=>q[0]),{back:true});if(k>=0)await L[k][1]()};
+const otobusSor=(...L)=>{const f=async()=>{const M=yolSec(L),k=await choose('pusula','Nereye gidelim?',M.map(q=>q[0]),{back:true});if(k>=0)await M[k][1]()};f.L=L;return f};
 
 /* ================= MEKKE: MESCİD-İ HARAM ================= */
 U3.yer.mekke={sinir:[-34,-32,102,64],alan:[[-29.2,29.2,-27.2,27.2],[29,38,-4.2,4.2],[37.6,44.6,-24.5,20.5],[44.4,48.2,-4.2,4.2],[48,65,-10.5,10.5]],sira:mSira,yolda:mYolda,sis:'#f7dfbd',

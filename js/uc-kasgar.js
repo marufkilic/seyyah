@@ -45,7 +45,7 @@ const SOZ3=[['ETMEK','Ekmek',-8.6,11.9,'<b>Etmek</b>, bugün <b>ekmek</b> dediğ
 /* fenerler: [x, z, Uygurca, Türkçe, yanlış seçenek] */
 const FEN3=[[14,1.9,'ana','Anne','Ağaç'],[8.6,7.4,'nan','Ekmek','Deniz'],[-4.4,5.4,'yultuz','Yıldız','Balık'],[-11.4,8.4,'kitab','Kitap','Ayakkabı'],[1.2,-6.4,'dost','Arkadaş','Kuş']];
 
-const kasBitti=()=>KASSIRA.every(k=>S.q[k])&&!S.q['ara-cati'];
+const kasBitti=()=>KASSIRA.every(k=>S.q[k])&&!dunyaBitti();
 U3.yer.kasgar={sinir:[-38,-16,76,38],alan:[[-14.6,14.9,-10.8,17.3],[-19,-14,-1.7,1.7],[-32.6,-18,-8.4,8.4],[14.4,33.6,-2.2,2.4]],sira:()=>U3.kd?'kas-fener':kasBitti()?null:enAz(KASSIRA),get yolda(){return kasBitti()?'Arakan’a gitmek için durağa git':'Kaşgar’ı gez'},sis:'#f2dfbe',hava:{gok:['#fce2b2','#b9d9e6','#5b9fd4'],yarim:['#eef4ff','#d9b184',1.6],gunes:['#fff0cc',2.4],bulut:1},
 kur(sc){const y=new Yigin(),u=new Yigin(),R=seeded(83);U3.kd=0;
   this.zemin(-300,300,-300,300,new T3.MeshLambertMaterial({color:'#d2b684'}),-.1);this.zemin(-15,16,-13,20,tasYer('#b59a72',['#dcc49a','#d2b98c','#e4cfa8'],[7,7],3),0);this.zemin(-34,-17,-10,10,tasYer('#b59a72',['#e2cfa6','#d9c497','#eadab6'],[4,5],8),.002);this.zemin(-18,-14,-2,2,tasYer('#a98e66',['#d2b98c','#dcc49a'],[1,1],8),.006);this.zemin(15,38,-3.6,3.8,tasYer('#a88c66',['#cfb386','#c5a87a','#d9c096'],[6,2],4),.002);
@@ -125,15 +125,15 @@ hedef(){const K=this.kisi,D=Q&&Q.id==='kas-fener'?Q.data:null,y=this.yav;if(Q?!K
 /* ---- atlas ipeği: beyaz kalacak yeri bağla, sonra boyaya batır ---- */
 const Ipek3={async talk(){const id='kas-ipek';if(!S.q[id])await talk('k_ipek','Hoş geldin! Ben <b>atlas ipeği</b> yaparım. Kızlar ondan rengârenk elbiseler giyer.','Sırrı şu: İpi <b>bağladığın yer boya almaz</b>. Denemek ister misin?');else await say('k_ipek','Yeni bir ipek boyayalım mı?');
     if(!await begin(id,'k_ipek','İpek ipleri boya'))return;if(!await this.oyna()){await sonra('k_ipek');return}await talk('k_ipek','Ne güzel oldu! Desen önce <b>ipte</b> hazırlanır, sonra kumaş dokunur.','Sabırla yapılan iş <b>güzel</b> olur. Ellerine sağlık!');await finish(id)},
-  oyna(){const y=U3.yav,es=[y.x,y.z,y.a],K={r:IPDES.map(()=>-1),b:IPDES.map(()=>0),c:0,tur:0,dal:0,bit:0,bu:0,ren:0};let bek=0,islendi=0,yan=0;const ol=i=>IPDES[i]!==K.tur; // bağlı olmalı mı
+  oyna(){const y=U3.yav,es=[y.x,y.z,y.a],K={r:IPDES.map(()=>-1),b:IPDES.map(()=>0),c:0,tur:0,dal:0,bit:0,bu:0,ren:0};let bek=0,islendi=0,yan=0;const ol=i=>IPDES[i]!==K.tur,ilk=()=>{const i=IPDES.findIndex((_,k)=>!!K.b[k]!==ol(k));return i<0?6:i}; // ol: bağlı olmalı mı, ilk: sıradaki doğru iş
     return U3.bolum({ipek:K,kam:()=>[IPX,2.7,IPZ+7.2,IPX,2.15,IPZ],ipucu:`<span>${g('MOVE')} Seç</span><span>${g('A')} Bağla, çöz</span>`,durum:()=>({c:K.c,b:[...K.b],tur:K.tur,dal:K.dal,bit:K.bit,ol:IPDES.map((_,i)=>ol(i)?1:0)}),
-      init(){y.x=IPX+4.4;y.z=IPZ+2.6;y.a=-2.6;U3.pus.x=IPX+5.2;U3.pus.z=IPZ+3.4;this.yaz()},kapat(){[y.x,y.z,y.a]=es;U3.kp=null},
-      yaz(){bas3(K.c>5?`<b>${K.tur?'Mavi':'Kırmızı'}</b> boyaya batırmak için ${g('A')}`:`${kac(K.tur,2)}<br><b>${K.tur?'Mavi':'Kırmızı'}</b> olmayacak ipleri <b>bağla</b>`)},
+      init(){y.x=IPX+4.4;y.z=IPZ+2.6;y.a=-2.6;U3.pus.x=IPX+5.2;U3.pus.z=IPZ+3.4;if(S.kolay)K.c=ilk();this.yaz()},yardim(){if(K.dal||K.bit)return;K.c=ilk();this.yaz();return K.c>5?`Hepsi tamam! Şimdi ${g('A')} ile boyaya batır.`:`Şimdi <b>${K.c+1}. ipi</b> ${K.b[K.c]?'çöz':'bağla'}.`},kapat(){[y.x,y.z,y.a]=es;U3.kp=null},
+      yaz(){bas3(K.c>5?`<b>${K.tur?'Mavi':'Kırmızı'}</b> boyaya batırmak için ${g('A')}`:`${kac(K.tur,2)}<br><b>${K.tur?'Mavi':'Kırmızı'}</b> ipler açık kalsın, öbürlerini <b>bağla</b>`)},
       tikla(p){if(K.dal||K.bit)return;const e=(X,Y)=>{const v=new T3.Vector3(X,Y,IPZ).project(U3.cam);return[(v.x+1)*960,(1-v.y)*540]};const T=e(IPX,.5);if(p.y>T[1]-70){K.c=6;this.A();return}let b=0,d=1e9;for(let i=0;i<6;i++){const q=Math.abs(e(IPX+(i-2.5)*IPA,2.3)[0]-p.x);if(q<d){d=q;b=i}}if(d<90){K.c=b;this.A()}},
-      A(){if(K.dal||K.bit)return;if(K.c<6){K.b[K.c]^=1;Snd.tone(K.b[K.c]?420:300,0,.12,.07,'triangle',K.b[K.c]?560:240);this.yaz();return}
+      A(){if(K.dal||K.bit)return;if(K.c<6){K.b[K.c]^=1;Snd.tone(K.b[K.c]?420:300,0,.12,.07,'triangle',K.b[K.c]?560:240);if(S.kolay||yan)K.c=ilk();this.yaz();return}
         const y0=IPDES.findIndex((_,i)=>ol(i)&&!K.b[i]),y1=IPDES.findIndex((_,i)=>!ol(i)&&K.b[i]);if(y0>=0||y1>=0){yan++;Snd.hint();const n=(y0>=0?y0:y1)+1;toast(y0>=0?`${n}. ip <b>${K.tur?'mavi':'kırmızı'} olmayacak</b>. Alttaki örneğe bak, <b>bağla</b>.`:`${n}. ip <b>${K.tur?'mavi':'kırmızı'} olacak</b>. Bağını çöz.`,3200);K.c=n-1;this.yaz();return}
         K.dal=.001;islendi=0;ugultu(500,900,1.6,.07);bas3('Boya <b>işliyor</b>')},
-      tik(dt){if(K.bit){K.bu+=dt;if(K.bu>3.4)this.bit(true);return}if(K.dal){K.dal+=dt*.55;if(K.dal>.5&&!islendi){islendi=1;IPDES.forEach((d,i)=>{if(!K.b[i]&&d===K.tur)K.r[i]=K.tur});Snd.good()}if(K.dal>=1){K.dal=0;K.b.fill(0);K.c=0;if(K.tur){K.bit=1;Snd.fanfare();bas3('Atlas ipeği <b>dokundu</b>!')}else{K.tur=1;toast('Kırmızılar oldu! Şimdi <b>mavi</b>. Kırmızıları da bağla, karışmasın.',3600);this.yaz()}}return}
+      tik(dt){if(K.bit){K.bu+=dt;if(K.bu>3.4)this.bit(true);return}if(K.dal){K.dal+=dt*.55;if(K.dal>.5&&!islendi){islendi=1;IPDES.forEach((d,i)=>{if(!K.b[i]&&d===K.tur)K.r[i]=K.tur});Snd.good()}if(K.dal>=1){K.dal=0;K.b.fill(0);K.c=0;if(K.tur){K.bit=1;Snd.fanfare();bas3('Atlas ipeği <b>dokundu</b>!')}else{K.tur=1;if(S.kolay)K.c=ilk();toast('Kırmızılar oldu! Şimdi <b>mavi</b>. Kırmızıları da bağla, karışmasın.',3600);this.yaz()}}return}
         bek-=dt;const a=Input.x>.45?1:Input.x<-.45?-1:Input.y>.6?9:Input.y<-.6?-9:0;if(!a){bek=0;return}if(bek>0)return;bek=.24;const c=a===9?6:a===-9?(K.c>5?2:K.c):clamp(K.c+a,0,6);if(c!==K.c){K.c=c;Snd.move();this.yaz()}}})}};
 
 /* ---- bin yıllık sözlük: eski kelimeyi şehirde bul ---- */

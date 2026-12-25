@@ -31,8 +31,8 @@ async function finish(id,extra=[]){
 const Day={acc:0,
   tick(dt){Save.rollDay();S.day.sec+=dt;this.acc+=dt;if(this.acc>10){this.acc=0;Save.write()}if(S.day.sec>=S.day.nextSec&&!Game.busy&&!UI.top()&&Game.sc.ents)Game.run(()=>this.maybe())},
   async maybe(){const d=S.day;if(d.n<d.nextN&&d.sec<d.nextSec)return;d.nextN=d.n+3;d.nextSec=d.sec+1200;Save.write();
-    const c=await choose('pusula','Bugün çok güzel gezdin! Gözlerimizi dinlendirelim mi? Her şey kayıtlı.',['Bugünlük bu kadar','Biraz daha gezeyim']);
-    if(c===0)await Menu.goodbye()}};
+    const c=await choose('pusula','Bugün çok güzel gezdin! Gözlerimizi dinlendirelim mi? Her şey kayıtlı.',['Biraz daha gezeyim','Bugünlük bu kadar']);
+    if(c===1)await Menu.goodbye()}};
 
 /* ================= BAYRAK ================= */
 const FINFO={tr:'Kırmızı zemin, beyaz ay ve beş köşeli beyaz yıldız.',az:'Mavi, kırmızı ve yeşil üç yatay şerit; ortada beyaz ay ve sekiz köşeli yıldız.',ma:'Kırmızı zeminin ortasında yeşil bir yıldız.',jp:'Beyaz zeminin ortasında kırmızı bir güneş.',
