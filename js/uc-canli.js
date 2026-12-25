@@ -1,5 +1,5 @@
 'use strict';
-/* Canlı görüntü (İstanbul, Mekke, Medine, Kudüs, El Halil, Nebi Musa, Gazze). Ucuz yöntemler: tek küçük gürültü dokusu, gölgelendirici içinde kiremit, sıva, cam ve su.
+/* Canlı görüntü (İstanbul, Mekke, Medine, Kudüs, El Halil, Nebi Musa, Gazze, Şam, Bağdat). Ucuz yöntemler: tek küçük gürültü dokusu, gölgelendirici içinde kiremit, sıva, cam ve su.
    uAyr: ayrıntı 1 / 0. Yavaş aygıtta U3.seviye(2) ve üstünde kapanır; o zaman görüntü eski sade hâline yakındır. */
 /* uIsik: parıltıların gücü; karanlık sahnede (Gazze filmi) kısılır */
 const uIsik={value:1},uAyr={value:1},uGok={value:new T3.Color('#a8def2')},uUfuk={value:new T3.Color('#ffe9c8')};
@@ -37,21 +37,21 @@ function detay(m,o={}){const s=o.sallan?1:0,pr=o.parlak||0,ky=o.kaya||0,tz=o.tem
  m.customProgramCacheKey=()=>'detay'+[s,pr,ky,tz];return m}
 const MATD=detay(new T3.MeshLambertMaterial({vertexColors:true})),MATT=detay(new T3.MeshLambertMaterial({vertexColors:true}),{temiz:1}),MATK=detay(new T3.MeshLambertMaterial({vertexColors:true}),{kaya:1}),MATK3=detay(new T3.MeshLambertMaterial({vertexColors:true}),{kaya:4});
 /* ---------- Deniz: iki katlı dalga, kıyıda turkuaz, ufukta gök rengi, güneş pırıltısı, rıhtım köpüğü ---------- */
-/* bati: kıyı çizgisinin x değeri; verilirse deniz batıdadır (Gazze) */
-function denizMat(yakin,bati){const kpk=yakin||bati!==undefined;const m=new T3.MeshLambertMaterial({color:'#ffffff'});m.onBeforeCompile=S=>{Object.assign(S.uniforms,{uZaman,uAyr,uIsik,uGr,uGok,uUfuk});
-  S.vertexShader='uniform float uZaman;\n'+GLV+S.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=vec3(position);${yakin?'{float k=smoothstep(36.,24.,abs(position.z));transformed.y+=k*(sin(position.x*.55+uZaman*1.3)*.12+sin(position.z*.8-uZaman*1.1)*.1+sin((position.x+position.z)*.33+uZaman*.7)*.12);}':''}vDn=vec3(0.,1.,0.);vDp=(modelMatrix*vec4(transformed,1.)).xyz;`);
+/* bati: kıyı çizgisinin x değeri; verilirse deniz batıdadır (Gazze). irmak: [kuzey kıyı z, güney kıyı z]; iki kıyıda sığ, yeşile çalan ırmak suyu (Dicle) */
+function denizMat(yakin,bati,irmak){const kpk=yakin||bati!==undefined;const m=new T3.MeshLambertMaterial({color:'#ffffff'});m.onBeforeCompile=S=>{Object.assign(S.uniforms,{uZaman,uAyr,uIsik,uGr,uGok,uUfuk});
+  S.vertexShader='uniform float uZaman;\n'+GLV+S.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=vec3(position);${yakin?'{float k=smoothstep(36.,24.,abs(position.z));transformed.y+=k*(sin(position.x*.55+uZaman*1.3)*.12+sin(position.z*.8-uZaman*1.1)*.1+sin((position.x+position.z)*.33+uZaman*.7)*.12);}':''}${irmak?'transformed.y+=sin(position.x*.5-uZaman*1.1)*.07+sin(position.z*.7+uZaman*.6)*.05+sin((position.x+position.z)*.3-uZaman*.8)*.07;':''}vDn=vec3(0.,1.,0.);vDp=(modelMatrix*vec4(transformed,1.)).xyz;`);
   S.fragmentShader=GLF+S.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
    vec2 p=${bati===undefined?'vDp.xz':`vec2(vDp.z,${(+bati).toFixed(2)}-vDp.x)`};float t=uZaman;vec3 a1=texture2D(uGr,p*vec2(.034,.05)+vec2(t*.010,t*.006)).rgb,a2=texture2D(uGr,p*vec2(.09,.13)+vec2(-t*.014,t*.011)).rgb;
    vec2 d=a1.rg+a2.gr-1.;vec3 Vv=cameraPosition-vDp;float uz=length(Vv);Vv/=uz;vec3 N=normalize(vec3(d.x*.9,1.,d.y*.9));
-   float fr=pow(1.-max(dot(N,Vv),0.),3.2),kiyi=smoothstep(16.,0.,p.y);
-   vec3 su=mix(vec3(.005,.17,.36),vec3(.02,.44,.52),clamp(kiyi*.75+(a1.b+a2.r-.9)*.55,0.,1.));
+   float fr=pow(1.-max(dot(N,Vv),0.),3.2),kiyi=${irmak?`smoothstep(9.,0.,min(vDp.z-${irmak[0].toFixed(2)},${irmak[1].toFixed(2)}-vDp.z))`:'smoothstep(16.,0.,p.y)'};
+   vec3 su=mix(${irmak?'vec3(.02,.20,.21),vec3(.10,.42,.34)':'vec3(.005,.17,.36),vec3(.02,.44,.52)'},clamp(kiyi*.75+(a1.b+a2.r-.9)*.55,0.,1.));
    diffuseColor.rgb=mix(su,mix(uUfuk,uGok,.85)*.66,clamp(fr*.6,0.,.5));
    vec3 ekIsik=vec3(0.);
    if(uAyr>.5){vec3 H=normalize(Vv+normalize(vec3(.42,.30,.86)));float a3=texture2D(uGr,p*vec2(.31,.42)+vec2(t*.03,-t*.024)).b;vec3 N2=normalize(vec3(d.x*1.1+(a3-.5)*.5,1.,d.y*1.1+(a2.b-.5)*.5));
     float pr=pow(max(dot(N2,H),0.),150.);ekIsik=vec3(1.,.93,.74)*pr*1.5*smoothstep(260.,60.,uz);
     float tepe=smoothstep(.62,.74,a2.r*.55+a1.g*.45)*smoothstep(90.,20.,uz);diffuseColor.rgb+=vec3(.10,.16,.16)*tepe;
     ${kpk?'float kp=smoothstep(.75,.1,p.y-.5+(a2.g-.5)*2.4+sin(t*.9+p.x*.35)*.25)*.8*step(0.,p.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.98,.97),kp*(.45+.55*a3));':''}}
-   `).replace('#include <opaque_fragment>','outgoingLight+=ekIsik*uIsik;\n#include <opaque_fragment>')};m.customProgramCacheKey=()=>'deniz'+(yakin?1:0)+(bati??'');return m}
+   `).replace('#include <opaque_fragment>','outgoingLight+=ekIsik*uIsik;\n#include <opaque_fragment>')};m.customProgramCacheKey=()=>'deniz'+(yakin?1:0)+(bati??'')+(irmak||'');return m}
 /* ---------- Taş döşeme: yuvarlatılmış kenar, aşınma, farklı tonlar ---------- */
 const tasZemin=(ren,tx,ty,kd='84,58,30')=>detay(new T3.MeshLambertMaterial({map:doku(1024,1024,c=>{c.fillStyle=ren;c.fillRect(0,0,1024,1024);c.fillStyle=`rgba(${kd},.42)`;c.fillRect(0,0,1024,1024);const R=seeded(5),T=[];for(let j=0;j<8;j++)for(let i=0;i<4;i++)T.push([i,j,R(),R(),R()]);
   for(const[i,j,a,b,e]of T)for(const k of i===3&&j%2?[0,-1024]:[0]){const x=i*256+(j%2)*128+k,y=j*128;rr(c,x+5,y+5,246,118,16,ren);rr(c,x+5,y+5,246,118,16,a>.5?`rgba(255,248,226,${(a-.5)*.5})`:`rgba(150,104,62,${(.5-a)*.42})`);rr(c,x+5,y+5,246,118,16,e>.72?'rgba(206,150,110,.16)':'rgba(150,160,150,.05)');
@@ -71,10 +71,10 @@ function dipGolge(engel,yuk){const p=[],u=[],kare=(x0,x1,z0,z1)=>{const h=yuk((x
   const m=new T3.Mesh(g,new T3.MeshBasicMaterial({map:doku(128,128,c=>{c.clearRect(0,0,128,128);for(let i=0;i<14;i++){rr(c,3+i*2.4,3+i*2.4,122-i*4.8,122-i*4.8,Math.max(6,40-i*2),'rgba(70,42,16,.045)')}}),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.renderOrder=1;return m}
 /* ---------- Dağ sırası: tek ağda, sırtları ve vadileri olan kayalık halka. h(açı): o yöndeki yükseklik ---------- */
 const kayaNz=(()=>{const N=64,G=(()=>{const R=seeded(77);return Array.from({length:N*N},()=>R())})();return(x,z)=>{const i=Math.floor(x),j=Math.floor(z),a=x-i,b=z-j,s=a*a*(3-2*a),t=b*b*(3-2*b),q=(X,Y)=>G[((Y%N+N)%N)*N+(X%N+N)%N];return lerp(lerp(q(i,j),q(i+1,j),s),lerp(q(i,j+1),q(i+1,j+1),s),t)}})();
-function dagHalka(o){const NA=o.n||140,NR=11,P=[],C=[],I=[],D=o.renk.map(q=>new T3.Color(q)),K=(o.to||0)*13.7,cx=o.x||0,cz=o.z||0,c=new T3.Color(),
+function dagHalka(o){const NA=o.n||140,NR=11,P=[],C=[],I=[],D0=typeof o.renk==='function'?null:o.renk.map(q=>new T3.Color(q)),sx=o.sx||1,K=(o.to||0)*13.7,cx=o.x||0,cz=o.z||0,c=new T3.Color(),
    kot=(x,z,a,t)=>{const n1=kayaNz(x*.021+K,z*.021),n2=kayaNz(x*.05+K,z*.05+9),n3=kayaNz(x*.12,z*.12+K),sirt=1-Math.abs(2*n2-1),pr=t<.72?Math.pow(Math.sin(Math.max(0,t)/.72*Math.PI/2),1.5):1;return[o.h(a)*pr*(o.yumusak?.5+.62*n1+.1*n2:.34+.62*n1+.34*sirt*n1+.12*n3)-1.2,n2,n3]};
-  for(let j=0;j<=NR;j++)for(let i=0;i<=NA;i++){const a=(i%NA)/NA*TAU,t=j/NR,x=cx+Math.cos(a)*lerp(o.r0,o.r1,t),z=cz+Math.sin(a)*lerp(o.r0,o.r1,t),[h,n2,n3]=kot(x,z,a,t);
-    P.push(x,h+(j?0:-1),z);const u=clamp(.1+t*.55+(n2-.5)*.9,0,1);c.copy(D[0]).lerp(D[1],u);if(D[2])c.lerp(D[2],clamp((n3-.45)*1.6,0,.7));C.push(c.r,c.g,c.b)}
+  for(let j=0;j<=NR;j++)for(let i=0;i<=NA;i++){const a=(i%NA)/NA*TAU,t=j/NR,x=cx+Math.cos(a)*lerp(o.r0,o.r1,t)*sx,z=cz+Math.sin(a)*lerp(o.r0,o.r1,t),[h,n2,n3]=kot(x,z,a,t);
+    P.push(x,h+(j?0:-1),z);const u=clamp(.1+t*.55+(n2-.5)*.9,0,1),D=D0||o.renk(x);c.copy(D[0]).lerp(D[1],u);if(D[2])c.lerp(D[2],clamp((n3-.45)*1.6,0,.7));C.push(c.r,c.g,c.b)}
   for(let j=0;j<NR;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i,b=a+1,d=a+NA+1;I.push(a,b,d,b,d+1,d)}
   const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(P,3));g.setAttribute('color',new T3.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();const m=new T3.Mesh(g,o.yumusak?MATT:MATK);
   m.kot=(x,z)=>{const r=Math.hypot(x-cx,z-cz),t=(r-o.r0)/(o.r1-o.r0);return t<=0?0:Math.max(0,kot(x,z,Math.atan2(z-cz,x-cx),Math.min(1,t))[0])};return m} // yamaca ev ve ağaç koymak için
@@ -96,6 +96,10 @@ function otlar(y,n,to,yer,cicek=['#d8392f','#f6f2e4','#f0c23a']){const R=seeded(
 /* ---------- Yamaca dizilen taş evler: kemerli pencere, kubbe, su deposu, aralarda selvi ---------- */
 function yamacEv(u,x,z,h0,w,h,renk,i,ry){const D='#5f4a34';u.it(x,h0-.6,z,ry);u.kutu(w,h+.6+w*.45,w,renk,0,-w*.45,0,{g:.16});u.kutu(w+.25,.22,w+.25,'#d9caa4',0,h+.5,0);if(i%3===0)u.top(w*.34,i%2?'#e4dac0':'#c9d0cc',0,h+.6,0,{k:12,k2:5,t1:Math.PI/2});else{u.kutu(w*.4,1.5,w*.45,renk,w*.2,h+.6,w*.1);u.sil(.42,.42,.8,i%2?'#eef0ee':'#3f4a50',-w*.28,h+.7,-w*.2,{k:8})}
   for(let k=-1;k<2;k++){const X=k*w*.29;u.kutu(.85,1.25,w+.1,CAM,X,h*.55+.3,0);u.kutu(w+.1,1.25,.85,CAM,0,h*.55+.3,X);if(k)u.kutu(.8,1,w+.08,CAM,X,1.3,0)}u.kutu(1.1,2,w+.12,D,0,.5,0);u.cik()}
+/* ---------- Duvara tırmanan çiçek: ry duvarın baktığı yön ---------- */
+function sarmasik(y,x,z,ry,h,renk,to=1){const R=seeded(to);y.it(x,0,z,ry);y.sil(.035,.06,h*.8,'#6b4a2c',0,0,.06,{k:5});for(let i=0;i<120;i++){const k=R(),b=.5+k*k*2.1;y.top(i%2?.12+R()*.12:.07+R()*.07,i%2?['#5f8f3a','#4f7f34','#74a548'][i%3]:renk[(R()*renk.length)|0],(R()-.5)*b,k*h,.06+R()*.22,{k:6,k2:4,s:[1.2,.9,.8]})}y.cik()}
+/* ---------- Portakal ağacı: ayrı ağ, rüzgârda sallanır, kameranın önünde saydamlaşır ---------- */
+function portakalA(sc,L,x,z,s,yy=0){const q=new Yigin();agacDolgun(q,s);for(let i=0;i<16;i++)q.top(.11,i%3?'#f2902a':'#f7a83e',Math.cos(i*2.4)*1.36*s,(2.05+(i%4)*.27)*s,Math.sin(i*2.4)*1.36*s,{k:7,k2:5});const m=q.ag(3,detay(new T3.MeshLambertMaterial({vertexColors:true}),{sallan:1}));m.position.set(x,yy,z);sc.add(m);L.push({m,x,z,s});return m}
 /* ---------- Güvercinler: yerde gezinir, yaklaşınca havalanıp başka yere konar; bir kısmı tepede döner ---------- */
 function guvercinler(sc,yerde,alan,ucan,U){const gov=y=>{y.top(.13,'#8f9cad',0,.02,0,{k:9,k2:7,s:[.85,.82,1.5]});y.top(.075,'#5f7f86',0,.13,.17,{k:8,k2:6});y.ekle(new T3.ConeGeometry(.022,.07,5),'#d9a441',0,.12,.26,{r:[Math.PI/2,0,0]});y.kutu(.12,.02,.2,'#6d7889',0,.01,-.25)};
   const a=new Yigin(),b=new Yigin();gov(a);gov(b);for(const k of [-1,1]){a.top(.12,'#b4becb',k*.075,.05,-.05,{k:8,k2:6,s:[.35,.6,1.45]});a.sil(.01,.01,.1,'#c9705a',k*.05,-.14,.02,{k:4});b.kutu(.26,.018,.21,'#b4becb',k*.21,.06,0);b.kutu(.13,.016,.15,'#566274',k*.38,.06,-.02)}
