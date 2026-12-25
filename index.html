@@ -3,10 +3,27 @@
 <title>Seyyah Yavuz Selim</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2312616e'/><path d='M50 10L62 50H38z' fill='%23f2a93b'/><path d='M50 90L38 50H62z' fill='%23fbf1dc'/></svg>">
 <link rel="manifest" href="uygulama.webmanifest"><meta name="theme-color" content="#172a33"><link rel="apple-touch-icon" href="simge/simge-192.png">
-<link rel="stylesheet" href="stil.css?v=22"></head>
+<link rel="stylesheet" href="stil.css?v=23"><style>
+#gl{position:absolute;inset:0;width:1920px;height:1080px;display:none}body.uc #gl{display:block}body.uc #cv{visibility:hidden}
+#yakin{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:12px;background:rgba(18,42,52,.94);color:#fff;border-radius:40px;padding:12px 30px 12px 14px;font-size:34px;white-space:nowrap;pointer-events:none}
+#hints,#goal{pointer-events:none}
+#perde{position:absolute;inset:0;background:#0f2832;opacity:0;pointer-events:none}
+</style></head>
 <body><div id="stage"><canvas id="cv" width="1920" height="1080"></canvas>
 <div id="hud" hidden><div id="goal" hidden></div><div id="right"><div id="saat" hidden></div><div id="gold"><span class="coin"></span><b>0</b></div><button id="menub" aria-label="Menü">☰</button></div><div id="hints"></div></div>
 <div id="leg"></div><div id="ui"></div><div id="toast" role="status"></div></div>
 <noscript>Bu oyun için JavaScript açık olmalı.</noscript>
-<script src="js/harita-veri.js?v=22"></script><script src="js/cekirdek.js?v=22"></script><script src="js/cizim.js?v=22"></script><script src="js/gorevler.js?v=22"></script><script src="js/harfler.js?v=22"></script><script src="js/dunya.js?v=22"></script><script src="js/gemi.js?v=22"></script><script src="js/mekke.js?v=22"></script><script src="js/sehirler.js?v=22"></script>
+<div id="acilis" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fbf1dc;font:bold 40px sans-serif">Yükleniyor…</div>
+<script>
+/* Oyun açılamazsa: kolla, klavyeyle ve fareyle basılabilen uyarı. L: [yazı, ne yapsın] */
+function ENGEL(yazi,L){if(document.getElementById('inmedi'))return;var d=document.createElement('div'),k=0,B,once=1;d.id='inmedi';d.style.cssText='position:fixed;inset:0;z-index:99;background:#0f2832;color:#fff;font:32px sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center';
+  d.innerHTML='<p>'+yazi+'</p>';L.forEach(function(q){var b=document.createElement('button');b.textContent=q[0];b.style.cssText='font:inherit;font-weight:bold;padding:18px 50px;border:0;border-radius:40px;background:#f2a93b;color:#172a33;cursor:pointer';b.onclick=q[1];d.appendChild(b)});document.body.appendChild(d);B=d.querySelectorAll('button');
+  function sec(n){k=(n+B.length)%B.length;for(var i=0;i<B.length;i++)B[i].style.outline=i===k?'6px solid #fff':'none';B[k].focus()}sec(0);
+  addEventListener('keydown',function(e){e.stopImmediatePropagation();if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sec(k+(e.key==='ArrowDown'?1:-1))}else if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();B[k].click()}},true);
+  setInterval(function(){var P=navigator.getGamepads?navigator.getGamepads():[],a=0,y=0;for(var i=0;i<P.length;i++)if(P[i]){var q=P[i].buttons,b=function(n){return q[n]&&q[n].pressed};if(b(0))a=1;if(b(12)||P[i].axes[1]<-.6)y=-1;if(b(13)||P[i].axes[1]>.6)y=1}if(!once){if(a)B[k].click();else if(y)sec(k+y)}once=a||y},80)}
+function YENIDEN(){location.reload()}
+/* bir dosya inmezse oyun yarım açılmasın */
+addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')ENGEL('İnternet yavaş, oyunun bir parçası inmedi.',[['Yeniden dene',YENIDEN]])},true);
+</script>
+<script src="js/three.min.js?v=23"></script><script src="js/harita-veri.js?v=23"></script><script src="js/cekirdek.js?v=23"></script><script src="js/cizim.js?v=23"></script><script src="js/gorevler.js?v=23"></script><script src="js/harfler.js?v=23"></script><script src="js/dunya.js?v=23"></script><script src="js/gemi.js?v=23"></script><script src="js/mekke.js?v=23"></script><script src="js/sehirler.js?v=23"></script><script src="js/uc-model.js?v=23"></script><script src="js/uc-istanbul.js?v=23"></script><script src="js/uc-mekke.js?v=23"></script><script src="js/uc-medine.js?v=23"></script><script src="js/uc-semerkant.js?v=23"></script><script src="js/uc-tokyo.js?v=23"></script><script src="js/uc-bagdat.js?v=23"></script><script src="js/uc-kudus.js?v=23"></script><script src="js/uc-halil.js?v=23"></script><script src="js/uc-gazze.js?v=23"></script><script src="js/uc-sam.js?v=23"></script><script src="js/uc-endulus.js?v=23"></script><script src="js/uc-kasgar.js?v=23"></script><script src="js/uc-arakan.js?v=23"></script><script src="js/uc-turkistan.js?v=23"></script><script src="js/uc-ay.js?v=23"></script><script src="js/uc-tanri.js?v=23"></script><script src="js/uc-ziyaret.js?v=23"></script><script src="js/uc-kiyafet.js?v=23"></script><script src="js/uc-kolay.js?v=23"></script><script src="js/uc-mektup.js?v=23"></script><script src="js/uc-yedek.js?v=23"></script><script src="js/uc-baslat.js?v=23"></script>
 </body></html>

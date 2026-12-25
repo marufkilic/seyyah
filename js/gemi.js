@@ -103,7 +103,7 @@ addEventListener('appinstalled',()=>{Kur.ev=null;toast('Kuruldu! Oyunu artık uy
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ================= AÇILIŞ ================= */
-const UCBOYUT=/deneme3d/.test(location.pathname); // iki oyun aynı ana ekranı kullanır
+const UCBOYUT=!/duz\.html/.test(location.pathname); // iki oyun aynı ana ekranı kullanır
 const Title={t:0,
   draw(c,t){box(c,0,0,W,H,gr(c,0,760,'#f0955a','#f9c98a','#fdebc8'));el(c,1330,560,130,130,'rgba(255,250,225,.95)');el(c,1330,560,230,230,'rgba(255,240,190,.28)');for(const q of [[300,170,2],[1000,120,1.6],[1650,210,2.2]])cloud(c,(q[0]+t*6)%2300-160,q[1],q[2],'rgba(255,255,255,.55)');
     c.globalAlpha=.75;po(c,[1000,640,1300,590,1920,570,1920,680,1000,680],'#c7937c');ayasofya(c,1610,590,.62,'#d79a7f','#c78a72','#a66f61');drawAll(c,GALATA,1840,590,.3);c.globalAlpha=1;
@@ -113,7 +113,7 @@ const Title={t:0,
   open(msg){UI.st.slice().forEach(p=>p.close());Snd.hush();Q=null;Game.started=false;Game.busy=false;Game.sc=null;hud();$('#toast').classList.remove('show');$('#leg').classList.remove('show');const has=Save.exists()&&S.intro;
     const p=UI.open({cls:'title',html:`<div class="tt" style="top:60px"><h1><small>Seyyah</small>Yavuz Selim</h1><p>${msg||'Gemine bin, şehirleri gez, yeni şeyler keşfet.'}</p><div class="ml"><button class="btn f" data-v="go">${has?'Devam et':'Oyuna başla'}</button><button class="btn f sec" data-v="uc">${UCBOYUT?'2D oyun':'🌍 3D dünya'}</button><button class="btn f sec" data-v="how">Nasıl oynanır?</button><button class="btn f sec" data-v="full">Tam ekran</button><button class="btn f sec" data-v="veli">Veli ekranı</button><button class="btn f sec" data-v="kur" style="display:none">Bilgisayara kur</button></div></div><div class="mb"><span>${g('A')} Seç</span><span class="pd"></span></div>`,
       tick(){const e=$('.pd',p.el),m=Input.pad!==null?(Snd.ready?'🎮 Oyun kolu hazır':'🎮 Kol hazır. Ses için bir kez klavyeye ya da fareye bas.'):'🎮 Oyun kolunu bağla ve bir tuşuna bas';if(e.textContent!==m)e.textContent=m;const k=$('[data-v=kur]',p.el),d=Kur.ev?'':'none';if(k.style.display!==d){k.style.display=d;if(d&&p.f===k)UI.focus(null)}},
-      onPress(v){if(v==='how')return Menu.how();if(v==='uc'){location.href=UCBOYUT?'./':'deneme3d.html';return}if(v==='veli')return Parent.open();if(v==='full')return fullscreen();if(v==='kur')return Kur.go();Snd.unlock();p.close();Game.started=true;Game.enter(SCN[S.scene]&&S.scene!=='yolculuk'?S.scene:'gemi',S.scene==='gemi'?null:'gemi')},onB(){}})}};
+      onPress(v){if(v==='how')return Menu.how();if(v==='uc'){location.href=UCBOYUT?'duz.html':'./';return}if(v==='veli')return Parent.open();if(v==='full')return fullscreen();if(v==='kur')return Kur.go();Snd.unlock();p.close();Game.started=true;Game.enter(SCN[S.scene]&&S.scene!=='yolculuk'?S.scene:'gemi',S.scene==='gemi'?null:'gemi')},onB(){}})}};
 
 /* ================= VELİ EKRANI ================= */
 const Parent={mr:null,

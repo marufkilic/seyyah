@@ -37,6 +37,10 @@ U3.sorun=function(e){if(document.getElementById('inmedi'))return;const git=()=>l
   const b=document.createElement('button');b.className='btn f sec';b.dataset.v='yeni';b.textContent='Baştan başla';e.after(b);const f=p.onPress;
   p.onPress=function(v,x){if(v!=='yeni')return f.call(this,v,x);const q=UI.open({cls:'card menu',html:`<div class="cd"><h2>Baştan başlansın mı?</h2><p>Altınlar ve tamamlanan görevler <b>silinir</b>. Geri alınamaz.</p><div class="ml"><button class="btn f" data-v="x">Vazgeç</button><button class="btn f sec warn" data-v="sil">Evet, baştan başla</button></div></div>`,onPress(k){q.close();if(k!=='sil')return;Save.reset();Title.open('Yeni bir yolculuk başlıyor!')},onB(){q.close()}})};return s}}
 
+/* ---------- Sürüm yazısı ---------- */
+const SURUM='1.0';
+{const o=Title.open;Title.open=function(m){const s=o.call(this,m),p=UI.top();if(p&&U3.hazir){const e=document.createElement('div');e.textContent='Sürüm '+SURUM;e.style.cssText='position:absolute;right:48px;bottom:40px;font-size:28px;font-weight:bold;color:#fff;background:rgba(18,42,52,.6);border-radius:24px;padding:8px 24px;pointer-events:none';p.el.appendChild(e)}return s}}
+
 /* ---------- Basılı tutulan çubuk yeni açılan pencerede seçim kaydırmasın ---------- */
 {const o=UI.open;UI.open=function(p){if(Input._rep.d)Input._rep.t=Infinity;return o.call(this,p)}}
 
@@ -68,5 +72,5 @@ if(U3.q.get('eski')!=='1')try{
   setTimeout(()=>sessionStorage.removeItem('seyyahYenile'),60000);
   /* internetsiz de açılsın: 3D dosyaları ilk ziyarette saklanır */
   if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.ready.then(()=>new Promise(r=>setTimeout(r,6000))).then(async()=>{if(!navigator.serviceWorker.controller)return;for(const u of [location.pathname,...[...document.scripts].map(s=>s.src).filter(Boolean)])if(!await caches.match(u,{ignoreSearch:!/\?v=/.test(u)}))await fetch(u)}).catch(()=>{}))
-}catch(e){console.error(e);U3.hazir=false;ENGEL(U3.r?'Oyun açılırken bir sorun oldu.':'Bu tarayıcı 3D görüntüyü açamadı.',[['Yeniden dene',YENIDEN],['Oyunun düz hâlini aç',()=>{location.href='./'}]])}
+}catch(e){console.error(e);U3.hazir=false;ENGEL(U3.r?'Oyun açılırken bir sorun oldu.':'Bu tarayıcı 3D görüntüyü açamadı.',[['Yeniden dene',YENIDEN],['Oyunun düz hâlini aç',()=>{location.href='duz.html'}]])}
 {const e=document.getElementById('acilis');if(e)e.remove()}
