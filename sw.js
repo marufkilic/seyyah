@@ -1,9 +1,9 @@
 // Sayfa için internet varsa hep güncel sürüm, yoksa kayıtlı kopya açılır.
 // Oyun dosyaları ?v=… ile istenir: aynı sürüm hep kayıttan gelir, eski ve yeni dosya asla karışmaz.
 // YENİ YAYINDA: buradaki, index.html'deki ve duz.html'deki sayı birlikte artırılır.
-const V='?v=23';
+const V='?v=24';
 const C='seyyah-5';
-const F=['./','duz.html','deneme3d.html','stil.css'+V,'js/harita-veri.js'+V,'js/cekirdek.js'+V,'js/cizim.js'+V,'js/gorevler.js'+V,'js/harfler.js'+V,'js/dunya.js'+V,'js/gemi.js'+V,'js/mekke.js'+V,'js/sehirler.js'+V,
+const F=['./','duz.html','deneme3d.html','stil.css'+V,'js/harita-veri.js'+V,'js/cekirdek.js'+V,'js/cizim.js'+V,'js/gorevler.js'+V,'js/harfler.js'+V,'js/dunya.js'+V,'js/gemi.js'+V,'js/mekke.js'+V,'js/sehirler.js'+V,'js/isim.js'+V,
   'fonts/amiri-arabic-400-normal.woff2','uygulama.webmanifest','simge/simge-192.png','simge/simge-512.png',
   'ses/elif.wav','ses/be.wav','ses/te.wav','ses/se.wav','ses/cim.wav'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))))});

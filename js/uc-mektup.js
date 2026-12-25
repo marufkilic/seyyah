@@ -34,10 +34,10 @@ const sofraVar=()=>!S.sofra&&gorevBitti();
 const Mektup={
   /* zarf kâğıdı: mektup da selam da aynı görünür */
   kart(ic,dug,o={}){return new Promise(res=>{const p=UI.open({cls:'card',html:`<div class="cd mk">${ic}<div class="row jc">${dug.map(([v,t],i)=>`<button class="btn f ${i?'sec':''}" data-v="${v}">${t}</button>`).join('')}</div></div>`,onPress(v){p.close();res(v)},onB(){if(o.geri){p.close();res('x')}}});if(o.who)$('.pw',p.el).appendChild(portrait(o.who))})},
-  metin(y){const M=MEKTUP[y];return `<small>${M[0]}’dan mektup</small>`.replace(/’dan/,EK(M[0]))+`<h3>Canım annem,</h3><p>${M[2][(S.mek[y]||{c:0}).c]}</p><h4>Oğlun Yavuz Selim</h4>`},
+  metin(y){const M=MEKTUP[y];return `<small>${M[0]}’dan mektup</small>`.replace(/’dan/,EK(M[0]))+`<h3>Canım annem,</h3><p>${M[2][(S.mek[y]||{c:0}).c]}</p><h4>Seni çok seven ${AD()}</h4>`},
   async yaz(y){if(S.mek&&S.mek[y])return;const M=MEKTUP[y],c=await choose('pusula',`${M[0]} bitti! <b>Annene</b> ne yazalım?`,M[2].map((s,i)=>['😊 ','😢 ','💡 '][i]+s));
     S.mek=S.mek||{};S.mek[y]={c,n:mekN()+1};Save.write();Snd.pick();await this.kart(this.metin(y)+`<div class="bugun">🌱 Bugün sen de: <b>${M[3]}</b></div>`,[['go',`${g('A')} Gönder`]]);Snd.lamp();
-    if(sofraVar())await talk('pusula','Bütün yolları gezdin Yavuz Selim! <b>Annen</b> seni <b>İstanbul’da</b> bekliyor.')},
+    if(sofraVar())await talk('pusula','Bütün yolları gezdin '+AD()+'! <b>Annen</b> seni <b>İstanbul’da</b> bekliyor.')},
   async ugurla(){S.ugur=1;Save.write();await talk('anne','Yolun açık olsun yavrum!','Gittiğin yerlerden bana <b>mektup</b> yaz, olur mu? Hepsini saklarım.')},
   selamYeri(){const n=mekN();return n>(S.selN||0)&&MEKYER.find(y=>SELAM[y]&&S.mek[y]&&!(S.sel&&S.sel[y])&&n-S.mek[y].n>1&&y!==mekYeri(U3.simdi))},
   async selam(y){const [who,m]=SELAM[y];S.sel=S.sel||{};S.sel[y]=1;S.selN=mekN();Save.write();Snd.lamp();await this.kart(`<div class="pw"></div><small>📬 ${MEKTUP[y][0]}${EK(MEKTUP[y][0])} selam var!</small><h3>${CAST[who].name}</h3><p>${m}</p>`,[['go',`${g('A')} Ne güzel!`]],{who})},

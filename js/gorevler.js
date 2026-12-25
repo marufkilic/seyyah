@@ -41,7 +41,7 @@ const Flags={city:null,
   async talk(city){const id=CITYQ[city][0],who=city==='istanbul'?'deniz':'grace',home=city==='istanbul'?'tr':'gb',set=city==='istanbul'?['tr','az','ma','jp']:['gb','no','is','fr'];
     if(Q&&Q.id===id)return say(who,`<b>${FLAG[Q.data.f].n}</b> bayrağını arıyoruz. ${Q.miss?FINFO[Q.data.f]:'Direklerin yanına git ve bayraklara bak.'}`);
     const first=!S.q[id],f=first?home:pick(set.filter(k=>k!==Q?.data?.f));
-    if(first)await talk(who,city==='istanbul'?`Hoş geldin Yavuz Selim! Bana <b>${FLAG[f].n}</b> bayrağını bulur musun?`:`Londra’ya hoş geldin! Bana <b>${FLAG[f].n}</b> bayrağını bulur musun?`);
+    if(first)await talk(who,city==='istanbul'?`Hoş geldin ${AD()}! Bana <b>${FLAG[f].n}</b> bayrağını bulur musun?`:`Londra’ya hoş geldin! Bana <b>${FLAG[f].n}</b> bayrağını bulur musun?`);
     else await say(who,`Yeni bir gemi geliyor! Bu kez <b>${FLAG[f].n}</b> bayrağını bulur musun?`);
     await begin(id,who,`<b>${FLAG[f].n}</b> bayrağını bul`,{f})},
   async look(f){const id=['ist-bayrak','lon-bayrak'].find(k=>Q&&Q.id===k);
@@ -177,7 +177,7 @@ const Queue={ppl:null,on(){return Q&&Q.id==='lon-sira'},
     this.spot={x:QEND,y:800,h:90,hw:46,oy:0,r:110,label:'Sıranın sonuna geç',on:()=>this.on()&&!Q.data.joined,act:()=>this.join(),draw(c,t){el(c,QEND,804,44+Math.sin(t*3)*4,13,'rgba(242,169,59,.55)')}};
     return[...this.ents,this.spot]},
   async talk(){const id='lon-sira';if(this.on())return say('emily','Balık ve patates dükkânında sıra var. <b>Sıranın sonunu</b> bul ve orada bekle.');
-    if(!S.q[id])await talk('emily',{en:'Hello, Yavuz Selim! Welcome to my city!',tr:'Merhaba Yavuz Selim! Benim şehrime hoş geldin!'},'Bana <b>fish and chips</b> (balık ve patates) alır mısın? Önce <b>sıranın sonunu</b> bul.');
+    if(!S.q[id])await talk('emily',{en:'Hello, '+AD()+'! Welcome to my city!',tr:'Merhaba '+AD()+'! Benim şehrime hoş geldin!'},'Bana <b>fish and chips</b> (balık ve patates) alır mısın? Önce <b>sıranın sonunu</b> bul.');
     else await say('emily',{en:'I am hungry again! Fish and chips, please!',tr:'Yine acıktım! Balık ve patates, lütfen!'});
     this.ents.forEach((e,i)=>e.x=QX[i]);if(await begin(id,'emily','Balık dükkânında sıranın sonunu bul',{gone:0}))this.ents.forEach((e,i)=>{e.x=QX[i];e.y=800})},
   async front(){if(!this.on())return talk('sam',{en:'Hello! Fish and chips!',tr:'Merhaba! Balık ve patates!'});if(Q.data.got)return say('emily','Yemeği Emily’ye götürelim.');Q.miss++;Snd.hint();await say('sam',{en:'Sorry! The end of the queue is over there.',tr:'Üzgünüm! Sıranın sonu orada, sağ tarafta.'})},

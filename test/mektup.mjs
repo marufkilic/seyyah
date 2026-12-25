@@ -7,7 +7,7 @@ await A();await w(900);
 // gorev bitince mektup
 await ev("Q={id:'gaz-yardim',obj:'',data:{},hold:null};Game.run(()=>finish('gaz-yardim'));0");de('odul',!!await bekle(/Görev tamam/));await A();
 let t=await bekle(/ne yazalım/);de('mektup sorusu',/Gazze bitti/.test(t),t);de('uc cumle',(await ev("$$('.opt',UI.top().el).length"))===3);await foto('mek_soru');
-await ev("UI.focus($('[data-v=\"1\"]',UI.top().el));Game.action('A');0");t=await bekle(/Canım annem/);de('mektup kagidi',/Gazze’den mektup.*Adem.*Oğlun Yavuz Selim.*Bugün sen de/.test(t),t);de('sigar',await sig());await foto('mek_kart');await A();await w(400);
+await ev("UI.focus($('[data-v=\"1\"]',UI.top().el));Game.action('A');0");t=await bekle(/Canım annem/);de('mektup kagidi',/Gazze’den mektup.*Adem.*Seni çok seven Yavuz Selim.*Bugün sen de/.test(t),t);de('sigar',await sig());await foto('mek_kart');await A();await w(400);
 de('kaydedildi',await ev("JSON.parse(localStorage.getItem(KEY3)).mek.gazze.c")===1);de('oyun serbest',await ev("!UI.top()&&!Game.busy"));
 // butun mektuplar ve selamlar kutuya sigar, ekler dogru
 const M=await ev("MEKYER.map(y=>[0,1,2].map(c=>{S.mek={...S.mek,[y]:{c,n:1}};return Mektup.metin(y).match(/<small>(.*?)</)[1]})[0])");console.log(M.join(' · '));

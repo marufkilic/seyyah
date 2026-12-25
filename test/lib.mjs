@@ -2,7 +2,7 @@
 import {spawn} from 'child_process';import fs from 'fs';import http from 'http';import path from 'path';
 import {fileURLToPath} from 'url';import os from 'os';
 export const T0=path.dirname(fileURLToPath(import.meta.url)),KOK=process.env.KOK||path.dirname(T0),S=T0+'/cikti',w=ms=>new Promise(r=>setTimeout(r,ms));
-export async function ac(port,{sehir='baykonur',q={},ek='',mobil,srv,once,url}={}){
+export async function ac(port,{sehir='baykonur',q={},ek='',mobil,srv,once,url,ad='Yavuz Selim'}={}){
  const T={js:'text/javascript',css:'text/css',html:'text/html',mp3:'audio/mpeg',png:'image/png',json:'application/json'};
  const sv=http.createServer((a,b)=>{if(srv&&srv(a,b))return;const p=path.join(KOK,decodeURIComponent(a.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(p,(e,d)=>{if(e){b.writeHead(404);b.end();return}b.writeHead(200,{'content-type':T[p.split('.').pop()]||'application/octet-stream'});b.end(d)})}).listen(port+20,'127.0.0.1');
  fs.mkdirSync(S+'/hp',{recursive:true});const PR=fs.mkdtempSync(os.tmpdir()+'/seyyah-');
@@ -13,7 +13,7 @@ export async function ac(port,{sehir='baykonur',q={},ek='',mobil,srv,once,url}={
  const s=(method,params={})=>new Promise(r=>{c[++n]=r;ws.send(JSON.stringify({id:n,method,params}))});
  const ev=async e=>{const r=(await s('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true})).result;if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description);return r.result.value};
  await s('Page.enable');await s('Runtime.enable');await s('Emulation.setDeviceMetricsOverride',{width:1920,height:1080,deviceScaleFactor:1,mobile:false});
- const save={v:1,pus3:1,kolay:+(process.env.KOLAY||0),q};for(const k of ['istanbul','mekke','medine','semerkant','tokyo','bagdat','kudus','sam','endulus','kasgar','arakan','turkistan','baykonur','ay'])save['v_'+k]=1;
+ const save={v:1,...(ad?{ad}:{}),pus3:1,kolay:+(process.env.KOLAY||0),q};for(const k of ['istanbul','mekke','medine','semerkant','tokyo','bagdat','kudus','sam','endulus','kasgar','arakan','turkistan','baykonur','ay'])save['v_'+k]=1;
  await s('Page.addScriptToEvaluateOnNewDocument',{source:`if(!sessionStorage.t){sessionStorage.t=1;localStorage.setItem('seyyahYavuzSelim.deneme3d',${JSON.stringify(JSON.stringify(save))})};${ek}`});
  if(once)await once({s,ev});if(url==='yok')return{s,ev,err,bas:null,ch}; await s('Page.navigate',{url:`http://127.0.0.1:${port+20}/?sehir=${sehir}`});
  for(let i=0;i<80&&!(await ev("typeof U3!=='undefined'&&U3.hazir&&!!UI.top()").catch(()=>0));i++)await w(200);

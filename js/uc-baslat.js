@@ -38,7 +38,7 @@ U3.sorun=function(e){if(document.getElementById('inmedi'))return;const git=()=>l
   p.onPress=function(v,x){if(v!=='yeni')return f.call(this,v,x);const q=UI.open({cls:'card menu',html:`<div class="cd"><h2>Baştan başlansın mı?</h2><p>Altınlar ve tamamlanan görevler <b>silinir</b>. Geri alınamaz.</p><div class="ml"><button class="btn f" data-v="x">Vazgeç</button><button class="btn f sec warn" data-v="sil">Evet, baştan başla</button></div></div>`,onPress(k){q.close();if(k!=='sil')return;Save.reset();Title.open('Yeni bir yolculuk başlıyor!')},onB(){q.close()}})};return s}}
 
 /* ---------- Sürüm yazısı ---------- */
-const SURUM='1.0';
+const SURUM='1.1';
 {const o=Title.open;Title.open=function(m){const s=o.call(this,m),p=UI.top();if(p&&U3.hazir){const e=document.createElement('div');e.textContent='Sürüm '+SURUM;e.style.cssText='position:absolute;right:48px;bottom:40px;font-size:28px;font-weight:bold;color:#fff;background:rgba(18,42,52,.6);border-radius:24px;padding:8px 24px;pointer-events:none';p.el.appendChild(e)}return s}}
 
 /* ---------- Basılı tutulan çubuk yeni açılan pencerede seçim kaydırmasın ---------- */

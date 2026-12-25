@@ -62,7 +62,7 @@ const Kiy={
     al(y.govM,n.govM);y.kol.forEach((m,i)=>al(m,n.kol[i]));y.bacak.forEach((m,i)=>al(m,n.bacak[i]));al(y.bas,n.bas);y.atkiYok=!n.atki;if(n.atki)al(y.atki,n.atki);if(U3.simdi!=='ay')y.atki.visible=!y.atkiYok;const g=golgeler.findIndex(m=>m.parent===n.kok);if(g>=0){golgeler[g].geometry.dispose();golgeler.splice(g,1)}},
   /* bulunulan yerde verilecek hediye */
   bekleyen(){const v=S.kiy||{};for(const id of KIYL){if(v[id])continue;const K=KIY[id],i=K.yer===U3.simdi?0:K.yer2===U3.simdi?1:-1;if(i<0||!(i?S.q[K.q2]:(CITYQ[K.yer]||[K.q]).some(q=>S.q[q])))continue;const k=U3.kisi[i?K.kim2:K.kim];if(k)return{id,k,kim:i?K.kim2:K.kim,s:i?K.s2:K.s}}return null},
-  async ver({id,k,kim,s}){const K=KIY[id];U3.kon=k;U3.yav.a=Math.atan2(k.x-U3.yav.x,k.z-U3.yav.z);await say(kim,'Yavuz Selim, dur! Sana bir <b>hediyem</b> var. 🎁');for(const m of s)await say(kim,m);
+  async ver({id,k,kim,s}){const K=KIY[id];U3.kon=k;U3.yav.a=Math.atan2(k.x-U3.yav.x,k.z-U3.yav.z);await say(kim,AD()+', dur! Sana bir <b>hediyem</b> var. 🎁');for(const m of s)await say(kim,m);
     S.kiy={...S.kiy,[id]:1};const c=await choose(kim,'Şimdi giymek ister misin?',['Evet, giyeyim!','Sonra giyerim']);if(!c)S.giy=id;Save.write();hud();
     if(!c){Snd.fanfare();this.bak();await say('yavuz','Çok güzel oldu, <b>teşekkür ederim</b>!')}else await say(kim,'Olur, <b>dolabında</b> durur.');
     if(!S.kiyIlk){S.kiyIlk=1;Save.write();toast('Kıyafetlerin <b>menüdeki</b> dolapta. İstediğin zaman değiştir.',5200)}},
