@@ -1,0 +1,27 @@
+// oyna.mjs <port> <klavye|kol|fare>: Ay yolculuğunu gerçek girdilerle baştan sona oyna
+import {ac,w,S} from './lib.mjs';const [,,port,tur]=process.argv;setTimeout(async()=>{console.log(tur,'ZAMAN',await son());process.exit(1)},150000);
+const ek=tur==='kol'?"window.__p={id:'Xbox 045e',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};navigator.getGamepads=()=>[window.__p];":'';
+const o=await ac(+port,{sehir:'baykonur',ek}),{ev,foto,tus,bas,fare}=o;
+const son=()=>ev("JSON.stringify({s:U3.simdi,q:S.q,Q:Q&&Q.id,g:document.getElementById('goal').innerText,ui:UI.top()&&UI.top().el.innerText.slice(0,150),mod:U3.mod&&U3.mod.durum&&U3.mod.durum(),x:U3.yav.x,z:U3.yav.z})").catch(e=>e.message);
+const dug=async(k)=>{if(tur==='klavye')return tus({A:'Enter',B:'Escape',right:'ArrowRight',left:'ArrowLeft',down:'ArrowDown',up:'ArrowUp'}[k],50);const i={A:0,B:1,right:15,left:14,down:13,up:12}[k];await ev(`__p.buttons[${i}]={pressed:true,value:1};0`);await w(70);await ev(`__p.buttons[${i}]={pressed:false,value:0};0`)};
+// yürüyüş yönü: kamera açısına göre çubuk
+const yuru=async()=>{const d=await ev("(()=>{const h=U3.son;if(!h)return null;const y=U3.yav,P=U3.yol(y.x,y.z,h.x,h.z),n=P[0]&&Math.hypot(P[0][0]-y.x,P[0][1]-y.z)<.5&&P[1]?P[1]:P[0]||[h.x,h.z],a=n[0]-y.x,b=n[1]-y.z,L=Math.hypot(a,b)||1,fx=-Math.sin(U3.yaw),fz=-Math.cos(U3.yaw);return{x:(a*-fz+b*fx)/L,y:-(a*fx+b*fz)/L,h:[h.x,h.z],u:Math.hypot(h.x-y.x,h.z-y.z)}})()");if(!d)return;
+  if(tur==='kol'){await ev(`__p.axes=[${d.x},${d.y},0,0];0`);await w(110);await ev("__p.axes=[0,0,0,0];0")}
+  else{const k=[];if(Math.abs(d.x)>.38)k.push(d.x>0?'ArrowRight':'ArrowLeft');if(Math.abs(d.y)>.38)k.push(d.y>0?'ArrowDown':'ArrowUp');for(const q of k)await bas(q);await w(100);for(const q of k)await bas(q,'keyUp')}};
+const nok=(x,y,z)=>ev(`(()=>{const v=new T3.Vector3(${x},${y},${z}).project(U3.cam);return v.z<1?[(v.x+1)*960,(1-v.y)*540]:null})()`);
+const DOGRU=/Kaç|5 kilo|Hilali|Evet, dönelim|Hazırım|Biraz daha gezeyim|Evet, sana/;let foton={},a0=Date.now(),yan=0,kare=0;
+await w(500);if(tur==='fare')await fare(960,640);await (tur==='fare'?ev("UI.top()&&Game.action('A');0"):dug('A'));await w(900);let don=0;
+while(true){const d=JSON.parse(await ev(`JSON.stringify((()=>{const u=UI.top(),M=U3.mod,n=Game.near;return{city:U3.simdi,start:Game.started,q:S.q,opt:u?[...u.el.querySelectorAll('.opt')].map(e=>({t:e.innerText,r:(r=>[r.x+r.width/2,r.y+r.height/2])(e.getBoundingClientRect()),f:e.classList.contains('f')||e===document.activeElement||e.classList.contains('on')})):null,ui:!!u,txt:u?u.el.innerText.slice(0,90):'',btn:u&&u.el.querySelector('.btn')?(r=>[r.x+r.width/2,r.y+r.height/2])(u.el.querySelector('.btn').getBoundingClientRect()):null,mod:M?M.durum():null,near:n?{t:n.tas,who:n.who,arac:n.arac,l:typeof n.label==='string'?n.label:'',x:n.x,z:n.z}:null,busy:Game.busy,son:U3.son&&[U3.son.x,U3.son.z],p:[U3.yav.x,U3.yav.z],zip:U3.ziplaT}})())`));
+ const f=async k=>{if(!foton[k]&&tur==='klavye'){foton[k]=1;await foto('o_'+k)}};
+ if(d.q['ay-evre']&&d.city==='baykonur'&&!d.ui){await w(700);if(tur==='klavye')await foto('o_donus');break}
+ if(d.ui){if(d.opt&&d.opt.length){let i=d.opt.findIndex(x=>DOGRU.test(x.t));if(i<0)i=0;if(tur==='fare')await fare(...d.opt[i].r);else{for(let k=0;k<i;k++){await dug('down');await w(60)}await dug('A')}}else if(tur==='fare')await fare(...(d.btn||[960,900]));else{if(/Görev tamam/.test(d.txt))await f('odul'+Object.keys(d.q).length);await dug('A')}await w(260);continue}
+ const m=d.mod;
+ if(m){if('sec'in m){if(m.sec){await f('kelime');const i=m.sec.indexOf(m.n);if(yan<1){yan=1;const y=(i+1)%3;if(tur==='fare')await fare(...await nok((y-1)*3.1,2.6,-2.4));else{for(let k=m.c;k!==y;k+=Math.sign(y-k)){await dug(y>k?'right':'left');await w(320)}await dug('A')}await w(300);continue}
+     if(tur==='fare')await fare(...await nok((i-1)*3.1,2.6,-2.4));else if(m.c!==i){await dug(i>m.c?'right':'left');await w(300);continue}else await dug('A')}await w(300);continue}
+   if('s'in m){await f('film'+m.s);await w(1000);if(m.s===2||m.s===3){if(tur==='fare')await fare(960,500);else await dug('A')}continue}
+   if('hed'in m){await f('evre');if(m.hed===m.n){if(tur==='fare')await fare(960,1000);else await dug('A');await w(1700)}else if(tur==='fare'){const a=m.hed*Math.PI/4;await fare(...await ev(`(()=>{const v=new T3.Vector3(${-7+Math.cos(a)*1.55},U3.amH+1.35,${7.4-Math.sin(a)*1.55}).project(U3.cam);return[(v.x+1)*960,(1-v.y)*540]})()`));await w(300)}else{await dug('right');await w(300)}continue}}
+ if(d.busy){await w(150);continue}
+ if(d.near&&d.son&&Math.hypot(d.near.x-d.son[0],d.near.z-d.son[1])<1.2){if(d.near.t!==undefined)await f('tas');if(d.near.who||d.near.t!==undefined||d.near.arac||/Rokete/.test(d.near.l)){if(tur==='fare'){const p=await nok(d.near.x,1.1,d.near.z);if(p)await fare(p[0],Math.min(900,p[1]))}else await dug('A');await w(d.near.t!==undefined?500:250);continue}}
+ if(d.city==='ay')await f('ay');
+ if(tur==='fare'){if(d.son&&d.zip<0){let p=await nok(d.son[0],1.1,d.son[1]);if(!p||p[0]<40||p[0]>1880||p[1]>940||p[1]<60)p=await ev(`(()=>{const y=U3.yav,a=${d.son[0]}-y.x,b=${d.son[1]}-y.z,fx=-Math.sin(U3.yaw),fz=-Math.cos(U3.yaw),s=a*-fz+b*fx,i=a*fx+b*fz;return[i>Math.abs(s)?960+s/i*500:s>0?1560:360,i>0?640:860]})()`);await fare(...p);await w(700)}else await w(200)}else await yuru()}
+console.log(tur,'BITTI',Math.round((Date.now()-a0)/1000)+' sn',await son());o.bitir();

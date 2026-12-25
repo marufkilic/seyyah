@@ -1,0 +1,7 @@
+// hiz.mjs <port>: islemci 6 kat yavaslatilmisken her yerde kare suresi, cizim sayisi, ucgen; sonra bellek
+import {ac,w} from './lib.mjs';setTimeout(()=>{console.log('ZAMAN');process.exit(1)},100000);
+const o=await ac(+process.argv[2],{sehir:'istanbul'}),{ev,s}=o;await ev("Game.action('A');0");await w(700);const Y=await ev("Object.keys(U3.yer).filter(k=>SCN[k])");const R=[];
+for(const y of Y){await ev(`UI.st.slice().forEach(p=>p.close());Game.busy=false;Game.enter('${y}','gemi');0`);await w(600);await ev("UI.st.slice().forEach(p=>p.close());Game.busy=false;0");await s('Emulation.setCPUThrottlingRate',{rate:6});
+ const r=JSON.parse(await ev(`(async()=>{const T=[],J=[];let on=performance.now();const c=U3.ciz;U3.ciz=function(d){const a=performance.now();c.call(this,d);J.push(performance.now()-a)};for(let i=0;i<70;i++)await new Promise(q=>requestAnimationFrame(q)).then(()=>{const n=performance.now();if(i>12)T.push(n-on);on=n});U3.ciz=c;const m=a=>a.slice().sort((x,y)=>x-y),t=m(T),j=m(J.slice(12));return JSON.stringify({kare:+t[t.length>>1].toFixed(1),p95:+t[t.length*.95|0].toFixed(1),js:+j[j.length>>1].toFixed(1),ciz:U3.r.info.render.calls,uc:U3.r.info.render.triangles/1000|0})})()`));await s('Emulation.setCPUThrottlingRate',{rate:1});R.push([y,r])}
+for(const [y,r] of R.sort((a,b)=>b[1].js-a[1].js))console.log(y.padEnd(11),JSON.stringify(r));
+await s('HeapProfiler.collectGarbage');console.log('bellek',await ev("(performance.memory.usedJSHeapSize/1e6|0)+' MB geo '+U3.r.info.memory.geometries+' doku '+U3.r.info.memory.textures"));await o.bitir();

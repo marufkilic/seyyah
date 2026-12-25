@@ -1,0 +1,10 @@
+// oyun ortasinda hata: cocuk takili kalmaz
+import {ac,w} from './lib.mjs';setTimeout(()=>{console.log('ZAMAN');process.exit(1)},75000);
+const o=await ac(+process.argv[2],{sehir:'istanbul'}),{ev,foto,tus}=o;let kotu=0;const de=(a,x,n='')=>{console.log(x?'TAMAM':'HATA',a,n);if(!x)kotu=1},var1=()=>ev("!!document.getElementById('inmedi')"),bas=async()=>{await ev("UI.top()&&Game.action('A');0");await w(1000);await ev("UI.st.slice().forEach(p=>p.close());Game.busy=false;0")},kapat=()=>ev("document.getElementById('inmedi')?.remove();Game.busy=false;0");
+await bas();await ev("S.gold=55;S.q={'ist-bayrak':1};Save.write();Game.run(async()=>{const a=null;a.b()});0");await w(300);de('gorev hatasi ekran acar',await var1());console.log(await ev("document.getElementById('inmedi').innerText.replace(/\\n+/g,'|')"));await foto('sorun');
+await tus('Enter');await w(5000);de('yeniden acildi, kayit duruyor',!(await var1())&&await ev("S.gold===55&&S.q['ist-bayrak']===1"));
+await bas();await ev("Game.enter('kudus','gemi');0");await w(1500);await bas();await ev("Game.run(async()=>{undefined.x});0");await w(300);await tus('ArrowDown');await tus('Enter');await w(5000);de('Istanbul dugmesi',await ev("S.scene==='istanbul'&&S.gold===55"));
+await bas();await ev("addEventListener('x1',()=>0);const e=()=>{const x=new Error('deneme');x.stack='Error\\n at http://a/js/uc-x.js:1:1';dispatchEvent(new ErrorEvent('error',{error:x}))};e();e();0");await w(100);de('iki kucuk hata oyunu bolmez',!(await var1()));
+await ev("Game.busy=true;0");await w(8500);de('hatadan sonra asili kalinca ekran acar',await var1());await kapat();await w(300);await ev("e();0");await w(100);
+await ev("document.getElementById('inmedi')?.remove();0");await ev("dispatchEvent(new PromiseRejectionEvent('unhandledrejection',{promise:Promise.resolve(),reason:new DOMException('x','AbortError')}));0");await w(100);de('ses/tarayici reddi sayilmaz',!(await var1()));
+await ev("sessionStorage.setItem('seyyahYenile',2);U3.yen=0;U3.yenile();0");await w(200);de('ust uste acilamayinca dugmeli ekran',await var1());o.err.length=0;await o.bitir(kotu);

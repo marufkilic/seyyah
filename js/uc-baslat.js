@@ -7,7 +7,11 @@
 /* kurulmamış yere girmeden önce yazıyı göster ve ekranın çizilmesini bekle */
 U3.yukle=async function(id){if(!this.hazir||!this.yer[id]||this.yer[id].sc||this.simdi===id)return;this.yukL=1;$('#yukle').hidden=false;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))};
 U3.yenile=function(){if(this.yen)return;this.yen=1;const k='seyyahYenile',n=+sessionStorage.getItem(k)||0;const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;z-index:50;background:#0f2832;color:#fff;font-size:44px;display:flex;align-items:center;justify-content:center;text-align:center';
-  d.innerHTML=n<2?'Oyun biraz yoruldu.<br>Kaldığın yerden yeniden açılıyor…':'Oyun açılamadı.<br>Tarayıcıyı kapatıp yeniden açar mısın?';$('#stage').appendChild(d);if(n<2){sessionStorage.setItem(k,n+1);setTimeout(()=>location.reload(),2500)}};
+  if(n>=2){sessionStorage.removeItem(k);this.sorun();return}d.innerHTML='Oyun biraz yoruldu.<br>Kaldığın yerden yeniden açılıyor…';$('#stage').appendChild(d);sessionStorage.setItem(k,n+1);setTimeout(()=>location.reload(),2500)};
+/* Kendiliğinden düzelmeyen hata: çocuk takılı kalmasın, iki düğmeden biriyle devam etsin. Alttaki küçük yazı bana iletmek için. */
+U3.sorun=function(e){if(document.getElementById('inmedi'))return;const git=()=>location.replace(location.pathname);
+  ENGEL('Küçük bir sorun çıktı.<br>Biten görevlerin ve altınların duruyor.',[['Yeniden aç',git],['İstanbul’a dön',()=>{S.scene=S.port='istanbul';Save.write();git()}]]);
+  const p=document.createElement('p'),y=e&&/([\w-]+\.js)[^:]*:(\d+)/.exec(e.stack||'');p.style.cssText='font-size:20px;opacity:.6;max-width:80%';p.textContent=[this.simdi,Q&&Q.id,e?String(e.message||e).slice(0,140):'bekleme',y?y[1]+':'+y[2]:''].filter(Boolean).join(' · ');document.getElementById('inmedi').appendChild(p)};
 
 /* ---------- Eski şehirleri bırak: İstanbul, bulunulan yer ve bir önceki kalır ---------- */
 {const AT=['sc','engel','duvar','agac','kisi','fr','ozelYer','cit'],L=[],kok=o=>{while(o.parent)o=o.parent;return o};
@@ -46,8 +50,15 @@ document.addEventListener('visibilitychange',()=>{const c=Snd.ctx;if(!c)return;i
 /* ---------- Oyun iki sekmede açıksa arkadaki eski kaydı üstüne yazmasın ---------- */
 {let eski=0;const w=Save.write;Save.write=function(){if(!eski)return w.call(this)};addEventListener('storage',e=>{if(e.key===KEY3&&document.hidden)eski=1});document.addEventListener('visibilitychange',()=>{if(eski&&!document.hidden)location.reload()})}
 
+/* ---------- Görevin ortasında çıkan hata ya da bitmeyen bekleyiş ---------- */
+{const r=Game.run;Game.run=function(fn){return r.call(this,async()=>{try{await fn()}catch(e){if(this.started)U3.sorun(e);throw e}})};
+ let L=[],son=0,asili=0,o=0;const bak=e=>{if(!e||!e.stack||!/\/js\//.test(e.stack)||typeof DOMException!=='undefined'&&e instanceof DOMException)return;const t=Date.now();son=t;L=[...L.filter(q=>t-q<20000),t];if(L.length>2)U3.sorun(e)};
+ addEventListener('error',e=>bak(e.error));addEventListener('unhandledrejection',e=>bak(e.reason));
+ /* düğme de pencere de yokken oyun meşgul kalırsa: hatadan sonra 6 sn, yoksa 90 sn oyun süresi */
+ U3.asiliBak=t=>{const dt=Math.min(.05,(t-o)/1000);o=t;if(!Game.busy||UI.top()||U3.mod||!Game.sc||!Game.sc.uc){asili=0;return}asili+=dt;if(asili>(U3.asiliMax||0))U3.asiliMax=asili;if(asili>(Date.now()-son<15000?6:90)){asili=0;U3.sorun()}}}
+
 /* ---------- Tek bir hata oyunu dondurmasın ---------- */
-{const l=Game.loop;let n=0;Game.loop=function(t){try{l(t);n=0}catch(e){if(n++<3)console.error(e);if(n>120)U3.yenile();requestAnimationFrame(Game.loop)}}}
+{const l=Game.loop;let n=0;Game.loop=function(t){try{l(t);U3.asiliBak(t);n=0}catch(e){if(n++<3)console.error(e);if(n>120)U3.yenile();requestAnimationFrame(Game.loop)}}}
 
 /* ================= BAŞLAT ================= */
 if(U3.q.get('eski')!=='1')try{
