@@ -38,7 +38,7 @@ U3.sorun=function(e){if(document.getElementById('inmedi'))return;const git=()=>l
   p.onPress=function(v,x){if(v!=='yeni')return f.call(this,v,x);const q=UI.open({cls:'card menu',html:`<div class="cd"><h2>Baştan başlansın mı?</h2><p>Altınlar ve tamamlanan görevler <b>silinir</b>. Geri alınamaz.</p><div class="ml"><button class="btn f" data-v="x">Vazgeç</button><button class="btn f sec warn" data-v="sil">Evet, baştan başla</button></div></div>`,onPress(k){q.close();if(k!=='sil')return;Save.reset();Title.open('Yeni bir yolculuk başlıyor!')},onB(){q.close()}})};return s}}
 
 /* ---------- Sürüm yazısı ---------- */
-const SURUM='1.1';
+const SURUM='1.2';
 {const o=Title.open;Title.open=function(m){const s=o.call(this,m),p=UI.top();if(p&&U3.hazir){const e=document.createElement('div');e.textContent='Sürüm '+SURUM;e.style.cssText='position:absolute;right:48px;bottom:40px;font-size:28px;font-weight:bold;color:#fff;background:rgba(18,42,52,.6);border-radius:24px;padding:8px 24px;pointer-events:none';p.el.appendChild(e)}return s}}
 
 /* ---------- Basılı tutulan çubuk yeni açılan pencerede seçim kaydırmasın ---------- */
@@ -67,7 +67,7 @@ document.addEventListener('visibilitychange',()=>{const c=Snd.ctx;if(!c)return;i
 /* ================= BAŞLAT ================= */
 if(U3.q.get('eski')!=='1')try{
   const yok=UCS.filter(id=>!SCN[id]||id!=='istanbul'&&!(U3.yer[id]&&U3.yer[id].kur));if(yok.length)throw new Error('eksik şehir: '+yok);
-  U3.kur();U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(U3.hafif)U3.seviye(2);else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1);
+  U3.kur();U3.hava(U3.yer.istanbul.hava);U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(U3.hafif)U3.seviye(2);else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1);
   let z=0;const cv=U3.r.domElement;cv.addEventListener('webglcontextlost',()=>{clearTimeout(z);z=setTimeout(()=>U3.yenile(),5000)});cv.addEventListener('webglcontextrestored',()=>clearTimeout(z));
   setTimeout(()=>sessionStorage.removeItem('seyyahYenile'),60000);
   /* internetsiz de açılsın: 3D dosyaları ilk ziyarette saklanır */
