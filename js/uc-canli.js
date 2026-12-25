@@ -1,5 +1,5 @@
 'use strict';
-/* Canlı görüntü (İstanbul, Mekke, Medine, Kudüs, El Halil, Nebi Musa, Gazze, Şam, Bağdat, Semerkant, Kurtuba, Elhamra, Kaşgar, Türkistan). Ucuz yöntemler: tek küçük gürültü dokusu, gölgelendirici içinde kiremit, sıva, cam ve su.
+/* Canlı görüntü (İstanbul, Mekke, Medine, Kudüs, El Halil, Nebi Musa, Gazze, Şam, Bağdat, Semerkant, Kurtuba, Elhamra, Kaşgar, Türkistan, Arakan, Tokyo). Ucuz yöntemler: tek küçük gürültü dokusu, gölgelendirici içinde kiremit, sıva, cam ve su.
    uAyr: ayrıntı 1 / 0. Yavaş aygıtta U3.seviye(2) ve üstünde kapanır; o zaman görüntü eski sade hâline yakındır. */
 /* uIsik: parıltıların gücü; karanlık sahnede (Gazze filmi) kısılır */
 const uIsik={value:1},uAyr={value:1},uGok={value:new T3.Color('#a8def2')},uUfuk={value:new T3.Color('#ffe9c8')};
@@ -43,12 +43,13 @@ function detay(m,o={}){const s=o.sallan?1:0,pr=o.parlak||0,ky=o.kaya||0,tz=o.tem
 const MATD=detay(new T3.MeshLambertMaterial({vertexColors:true})),MATT=detay(new T3.MeshLambertMaterial({vertexColors:true}),{temiz:1}),MATK=detay(new T3.MeshLambertMaterial({vertexColors:true}),{kaya:1}),MATK3=detay(new T3.MeshLambertMaterial({vertexColors:true}),{kaya:4});
 /* ---------- Deniz: iki katlı dalga, kıyıda turkuaz, ufukta gök rengi, güneş pırıltısı, rıhtım köpüğü ---------- */
 /* bati: kıyı çizgisinin x değeri; verilirse deniz batıdadır (Gazze). irmak: [kuzey kıyı z, güney kıyı z]; iki kıyıda sığ, yeşile çalan ırmak suyu (Dicle) */
-function denizMat(yakin,bati,irmak){const kpk=yakin||bati!==undefined;const m=new T3.MeshLambertMaterial({color:'#ffffff'});m.onBeforeCompile=S=>{Object.assign(S.uniforms,{uZaman,uAyr,uIsik,uGr,uGok,uUfuk});
-  S.vertexShader='uniform float uZaman;\n'+GLV+S.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=vec3(position);${yakin?'{float k=smoothstep(36.,24.,abs(position.z));transformed.y+=k*(sin(position.x*.55+uZaman*1.3)*.12+sin(position.z*.8-uZaman*1.1)*.1+sin((position.x+position.z)*.33+uZaman*.7)*.12);}':''}${irmak?'transformed.y+=sin(position.x*.5-uZaman*1.1)*.07+sin(position.z*.7+uZaman*.6)*.05+sin((position.x+position.z)*.3-uZaman*.8)*.07;':''}vDn=vec3(0.,1.,0.);vDp=(modelMatrix*vec4(transformed,1.)).xyz;`);
+/* irmak[2]='x': ırmak kuzey-güney akar, kıyılar x değeridir ve dalga yüksekliği yoktur (Naf) */
+function denizMat(yakin,bati,irmak){const ik=irmak&&irmak[2]||'z';const kpk=yakin||bati!==undefined;const m=new T3.MeshLambertMaterial({color:'#ffffff'});m.onBeforeCompile=S=>{Object.assign(S.uniforms,{uZaman,uAyr,uIsik,uGr,uGok,uUfuk});
+  S.vertexShader='uniform float uZaman;\n'+GLV+S.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=vec3(position);${yakin?'{float k=smoothstep(36.,24.,abs(position.z));transformed.y+=k*(sin(position.x*.55+uZaman*1.3)*.12+sin(position.z*.8-uZaman*1.1)*.1+sin((position.x+position.z)*.33+uZaman*.7)*.12);}':''}${irmak&&ik==='z'?'transformed.y+=sin(position.x*.5-uZaman*1.1)*.07+sin(position.z*.7+uZaman*.6)*.05+sin((position.x+position.z)*.3-uZaman*.8)*.07;':''}vDn=vec3(0.,1.,0.);vDp=(modelMatrix*vec4(transformed,1.)).xyz;`);
   S.fragmentShader=GLF+S.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
    vec2 p=${bati===undefined?'vDp.xz':`vec2(vDp.z,${(+bati).toFixed(2)}-vDp.x)`};float t=uZaman;vec3 a1=texture2D(uGr,p*vec2(.034,.05)+vec2(t*.010,t*.006)).rgb,a2=texture2D(uGr,p*vec2(.09,.13)+vec2(-t*.014,t*.011)).rgb;
    vec2 d=a1.rg+a2.gr-1.;vec3 Vv=cameraPosition-vDp;float uz=length(Vv);Vv/=uz;vec3 N=normalize(vec3(d.x*.9,1.,d.y*.9));
-   float fr=pow(1.-max(dot(N,Vv),0.),3.2),kiyi=${irmak?`smoothstep(9.,0.,min(vDp.z-${irmak[0].toFixed(2)},${irmak[1].toFixed(2)}-vDp.z))`:'smoothstep(16.,0.,p.y)'};
+   float fr=pow(1.-max(dot(N,Vv),0.),3.2),kiyi=${irmak?`smoothstep(9.,0.,min(vDp.${ik}-(${irmak[0].toFixed(2)}),(${irmak[1].toFixed(2)})-vDp.${ik}))`:'smoothstep(16.,0.,p.y)'};
    vec3 su=mix(${irmak?'vec3(.02,.20,.21),vec3(.10,.42,.34)':'vec3(.005,.17,.36),vec3(.02,.44,.52)'},clamp(kiyi*.75+(a1.b+a2.r-.9)*.55,0.,1.));
    diffuseColor.rgb=mix(su,mix(uUfuk,uGok,.85)*.66,clamp(fr*.6,0.,.5));
    vec3 ekIsik=vec3(0.);
@@ -63,7 +64,8 @@ const tasZemin=(ren,tx,ty,kd='84,58,30')=>detay(new T3.MeshLambertMaterial({map:
     c.lineWidth=5;c.strokeStyle='rgba(255,252,236,.42)';c.beginPath();c.moveTo(x+10,y+108);c.lineTo(x+10,y+22);c.quadraticCurveTo(x+10,y+9,x+24,y+9);c.lineTo(x+236,y+9);c.stroke();c.strokeStyle=`rgba(${kd},.24)`;c.beginPath();c.moveTo(x+20,y+120);c.lineTo(x+234,y+120);c.quadraticCurveTo(x+248,y+120,x+248,y+106);c.lineTo(x+248,y+20);c.stroke();
     const Q=seeded(j*9+i+3);for(let n=0;n<16;n++)el(c,x+20+Q()*216,y+18+Q()*92,1.5+Q()*4,1+Q()*3,Q()>.5?'rgba(255,250,232,.3)':'rgba(110,78,46,.18)')}},[tx,ty])}));
 /* ---------- Ağaç: çok kümeli tepe, dallar; küme renkleri alttan üste açılır ---------- */
-function agacDolgun(y,s=1,tur=0){const R=seeded(41+tur*7+Math.round(s*50)),D=tur?['#b0487f','#cf6a9c','#e491b8','#f3b9d2']:['#457d38','#5f9b45','#7cb556','#9cca6c'];y.it(0,0,0,s*5,s);
+function agacDolgun(y,s=1,tur=0){const R=seeded(41+tur*7+Math.round(s*50)),D=[['#457d38','#5f9b45','#7cb556','#9cca6c'],['#b0487f','#cf6a9c','#e491b8','#f3b9d2'],['#e79ab8','#f2b3c9','#f9cddb','#ffe6ee']][tur]; // 0 yeşil, 1 erguvan, 2 kiraz çiçeği
+  y.it(0,0,0,s*5,s);
   y.sil(.13,.26,1.9,'#6f4a2e',0,0,0,{k:9,g:.25});for(let i=0;i<4;i++){const a=i*1.57+.4;y.sil(.05,.1,1.15,'#6f4a2e',Math.cos(a)*.36,1.45,Math.sin(a)*.36,{k:6,r:[Math.sin(a)*.72,0,-Math.cos(a)*.72]})}
   const K=[[0,2.75,0,1.02]];for(let i=0;i<7;i++){const a=i*TAU/7+R()*.4;K.push([Math.cos(a)*(.82+R()*.2),2.28+R()*.34,Math.sin(a)*(.82+R()*.2),.58+R()*.16])}for(let i=0;i<5;i++){const a=i*TAU/5+.5+R()*.4;K.push([Math.cos(a)*.52,3.02+R()*.26,Math.sin(a)*.52,.44+R()*.14])}K.push([.05,3.5,0,.44]);
   for(const[x,h,z,r]of K){const g2=clamp((h-2.1)/1.5,0,.999);y.top(r,D[Math.min(3,(g2*3+R()*1.1)|0)],x,h,z,{k:10,k2:8,g:.34})}y.cik()}

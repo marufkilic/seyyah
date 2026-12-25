@@ -8,7 +8,7 @@ Object.assign(VEREN,{'sem-yildiz':'nigar','sem-kagit':'timur'});
 /* ================= ORTAK: hava, dokulu yığın, uçak ================= */
 /* her şehrin gökyüzü ve ışığı */
 const GUNDUZ={gok:['#fde0b2','#a9dbe6','#4fa7d8'],yarim:['#dff0ff','#d9a878',1.55],gunes:['#fff0cf',2.5],bulut:1};
-U3.hava=function(o=GUNDUZ){uIsik.value=1;const P=this.gok.geometry.attributes.position,C=this.gok.geometry.attributes.color,[a,b,d]=o.gok.map(q=>new T3.Color(q));for(let i=0;i<P.count;i++){const h=clamp(P.getY(i)/380,0,1),k=h<.28?a.clone().lerp(b,h/.28):b.clone().lerp(d,Math.min(1,(h-.28)/.5));C.setXYZ(i,k.r,k.g,k.b)}C.needsUpdate=true;
+U3.hava=function(o=GUNDUZ){uIsik.value=1;{const q=o.yansi||['#a8def2','#ffe9c8'];uGok.value.set(q[0]);uUfuk.value.set(q[1])}const P=this.gok.geometry.attributes.position,C=this.gok.geometry.attributes.color,[a,b,d]=o.gok.map(q=>new T3.Color(q));for(let i=0;i<P.count;i++){const h=clamp(P.getY(i)/380,0,1),k=h<.28?a.clone().lerp(b,h/.28):b.clone().lerp(d,Math.min(1,(h-.28)/.5));C.setXYZ(i,k.r,k.g,k.b)}C.needsUpdate=true;
   this.gok.material.color.set('#ffffff');this.gok.visible=true;this.yarim.color.set(o.yarim[0]);this.yarim.groundColor.set(o.yarim[1]);this.yarim.intensity=o.yarim[2];this.gunes.color.set(o.gunes[0]);this.gunes.intensity=o.gunes[1];this.bulut.visible=!!o.bulut;this.bulut.material.emissive.set(o.bulutR||'#8a7a70')};
 {const s=U3.sec;U3.sec=function(id){const d=this.simdi;s.call(this,id);if(d!==id)this.hava(this.yer[id].hava)}}
 /* resimli yüzeyleri tek çizimde toplar */
