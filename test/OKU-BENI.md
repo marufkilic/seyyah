@@ -14,5 +14,5 @@ Mac'te Chrome ve Node 22 yeter, kurulacak paket yok. Oyun klasöründe:
 ## Yayından önce
 
 1. Bir js ya da css değiştiyse `?v=` sayısını `sw.js`, `index.html` ve `deneme3d.html` içinde birlikte artır.
-2. Yeni görevi `js/uc-yedek.js` içindeki YGOREV listesinin **sonuna** ekle. Sıra değişirse eski kayıt kodları bozulur.
+2. Yeni görevi `js/uc-yedek.js` içindeki YGOREV listesinin **sonuna** ekle. Sıra değişirse eski kayıt kodları bozulur. Yeni şehir eklenirse `js/uc-mektup.js` içindeki MEKTUP ve MEKYER listelerinin de **sonuna** eklenir; kayıt kodunun uzunluğu değişeceği için `js/uc-yedek.js` sürüm harfi de artırılır.
 3. `node test/hepsi.mjs` temiz çıkmalı.

@@ -1,7 +1,7 @@
 // Sayfa için internet varsa hep güncel sürüm, yoksa kayıtlı kopya açılır.
 // Oyun dosyaları ?v=… ile istenir: aynı sürüm hep kayıttan gelir, eski ve yeni dosya asla karışmaz.
 // YENİ YAYINDA: buradaki, index.html'deki ve deneme3d.html'deki sayı birlikte artırılır.
-const V='?v=21';
+const V='?v=22';
 const C='seyyah-5';
 const F=['./','stil.css'+V,'js/harita-veri.js'+V,'js/cekirdek.js'+V,'js/cizim.js'+V,'js/gorevler.js'+V,'js/harfler.js'+V,'js/dunya.js'+V,'js/gemi.js'+V,'js/mekke.js'+V,'js/sehirler.js'+V,
   'fonts/amiri-arabic-400-normal.woff2','uygulama.webmanifest','simge/simge-192.png','simge/simge-512.png',

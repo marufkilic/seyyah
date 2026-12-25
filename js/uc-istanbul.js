@@ -174,7 +174,7 @@ const enAz=L=>L.reduce((a,b)=>(S.q[b]||0)<(S.q[a]||0)?b:a,L[0]);
 /* İstanbul bir kez bitince yol gemiyi, oradan da Mekke'yi gösterir */
 const siradaki=()=>U3.yer[U3.simdi].sira();
 /* gezilecek yer kaldıkça yol, biten görevleri değil yeni yeri gösterir */
-const dunyaBitti=()=>Object.keys(QUESTS).every(k=>k.startsWith('lon-')||S.q[k]);
+const dunyaBitti=()=>!!S.sofra&&Object.keys(QUESTS).every(k=>k.startsWith('lon-')||S.q[k]); // son görevden sonra yol, büyük sofraya (uc-mektup.js) çıkar
 const MERKEZ=[['mekke','Mekke’ye'],['medine','Medine’ye'],['semerkant','Semerkant’a'],['tokyo','Tokyo’ya'],['bagdat','Bağdat’a'],['kudus','Kudüs’e',['elhalil','gazze']],['sam','Şam’a'],['endulus','Endülüs’e',['elhamra']],['kasgar','Kaşgar’a'],['arakan','Arakan’a'],['turkistan','Türkistan’a'],['baykonur','Baykonur’a'],['tanri','Tanrı Dağları’na']];
 const gemiyle=q=>q[0]==='mekke'||q[0]==='medine',yeniYer=()=>MERKEZ.find(q=>q[0]==='mekke'?MSIRA.some(k=>!S.q[k]):q[0]==='medine'?MEDSIRA.some(k=>!S.q[k]):[q[0],...q[2]||[]].some(y=>!yerBitti(y)));
 U3.yer.istanbul={ad:'istanbul',sira:()=>SIRA.every(k=>S.q[k])&&!dunyaBitti()?null:enAz(SIRA),yolda(){const q=yeniYer();return q?`${q[1]} gitmek için ${gemiyle(q)?'gemiye':'uçağa'} git`:'İstanbul’u gez'}};

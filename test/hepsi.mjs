@@ -2,7 +2,7 @@
 import {spawn} from 'child_process';import path from 'path';import fs from 'fs';import {fileURLToPath} from 'url';
 const D=path.dirname(fileURLToPath(import.meta.url)),X='sem-yildiz,tur-otag,tur-kasik,tok-selam';
 const G=[ // ad, dosya, (port sonrasi) argumanlar, kolay duzey, beklenen gorevler
- ['yazim','yazim.mjs',null],['yedek','yedek.mjs',[]],['sorun','sorun.mjs',[]],['kolaylik','kolaylik.mjs',[]],['kiyafet','kiyafet.mjs',[]],['menu','menu.mjs',[]],['ses','ses.mjs',[]],['surum','sw.mjs',[]],['kol','kol.mjs',[]],['ekran404','ekran.mjs',['404']],['ekrangl','ekran.mjs',['gl']],
+ ['yazim','yazim.mjs',null],['yedek','yedek.mjs',[]],['sorun','sorun.mjs',[]],['mektup','mektup.mjs',[]],['kolaylik','kolaylik.mjs',[]],['kiyafet','kiyafet.mjs',[]],['menu','menu.mjs',[]],['ses','ses.mjs',[]],['surum','sw.mjs',[]],['kol','kol.mjs',[]],['ekran404','ekran.mjs',['404']],['ekrangl','ekran.mjs',['gl']],
  ['ay','ay.mjs',['kol'],1],['tanri','tanri.mjs',['kol']],['arafat','ziyaret.mjs',['kol','arafat,hira']],['uhud','ziyaret.mjs',['kol','uhud,kuba,kibleteyn']],
  ['g-ist1','istanbul:ist-bayrak,ist-cop,ist-harita,ist-simit,ist-yasli,ist-ingilizce',0],['g-ist2','istanbul:ist-kule',0,'ist-bayrak,ist-cop,ist-harita,ist-simit,ist-yasli'],
  ['g-mek1','mekke:mek-tavaf',0],['g-mek2','mekke:mek-zemzem,mek-sadaka,mek-namaz,mek-bes',1,'mek-tavaf,mek-say,mek-tas,mek-besmele,mek-gayret,mek-mualla'],['g-mek3','mekke:mek-besmele,mek-gayret,mek-mualla',0,'mek-tavaf,mek-say,mek-tas,mek-zemzem,mek-sadaka,mek-namaz,mek-bes'],['g-mek4','mekke:mek-say',0,'mek-tavaf'],['g-mek5','mekke:mek-tas',0,'mek-tavaf,mek-say'],
