@@ -2,29 +2,40 @@
 /* 3D parçalar: tek ağda birleşen boyalı biçimler, kişiler, kedi, evler, gemi.
    Ölçü metredir. y yukarı, +z deniz tarafı (güney), -z şehir tarafı (kuzey). */
 const T3=THREE;
+/* Yumuşak gölge 16 okuma yapar. Önce 8 noktaya bakılır; hepsi aynıysa piksel gölge kenarında değildir, kalan 8 okunmaz. */
+{const C=T3.ShaderChunk,a='shadowmap_pars_fragment',b=/uv -= f \* texelSize;\s*shadow = \([\s\S]*?\) \* \( 1\.0 \/ 9\.0 \);/,q=(x,y)=>`texture2DCompare(shadowMap,uv+vec2(${x}.*dx,${y}.*dy),shadowCoord.z)`;
+ C[a]=C[a].replace(b,`uv-=f*texelSize;float o0=${q(0,0)}+${q(1,0)}+${q(0,1)}+${q(1,1)};vec4 k=vec4(${q(-1,-1)},${q(2,-1)},${q(-1,2)},${q(2,2)});float on=o0+k.x+k.y+k.z+k.w;
+  if(on<.5)shadow=0.;else if(on>7.5)shadow=1.;else shadow=(o0+mix(${q(-1,0)},${q(2,0)},f.x)+mix(${q(-1,1)},${q(2,1)},f.x)+mix(${q(0,-1)},${q(0,2)},f.y)+mix(${q(1,-1)},${q(1,2)},f.y)+mix(mix(k.x,k.y,f.x),mix(k.z,k.w,f.x),f.y))*(1./9.);`)}
 const uZaman={value:0};
 /* ---------- Birleştirici: çok parça, tek çizim ---------- */
 const _m=new T3.Matrix4(),_q=new T3.Quaternion(),_e=new T3.Euler(),_v=new T3.Vector3(),_n=new T3.Matrix3(),_c=new T3.Color(),_c2=new T3.Color();
 class Yigin{
-  constructor(){this.p=[];this.n=[];this.c=[];this.st=[new T3.Matrix4()]}
+  constructor(){this.p=[];this.n=[];this.c=[];this.i=[];this.b=[];this.st=[new T3.Matrix4()]} // i: köşe sırası, b: her şeklin yeri (dilimlemek için)
   get M(){return this.st[this.st.length-1]}
   it(x=0,y=0,z=0,ry=0,s=1){this.st.push(this.M.clone().multiply(new T3.Matrix4().compose(new T3.Vector3(x,y,z),new T3.Quaternion().setFromEuler(new T3.Euler(0,ry,0)),new T3.Vector3(s,s,s))));return this}
   cik(){this.st.pop();return this}
   /* o: {r:[x,y,z] dönüş, s:[x,y,z] ölçek, g: alta doğru koyulaşma} */
   ekle(geo,renk,x=0,y=0,z=0,o={}){
-    const g=geo.index?geo.toNonIndexed():geo,P=g.attributes.position,N=g.attributes.normal,r=o.r||[0,0,0],s=o.s||[1,1,1];
+    const g=geo,P=g.attributes.position,N=g.attributes.normal,X=g.index,v0=this.p.length/3,i0=this.i.length,r=o.r||[0,0,0],s=o.s||[1,1,1];
     _m.compose(_v.set(x,y,z),_q.setFromEuler(_e.set(r[0],r[1],r[2])),new T3.Vector3(...s)).premultiply(this.M);_n.getNormalMatrix(_m);
     _c.set(renk);let y0=1e9,y1=-1e9;if(o.g)for(let i=0;i<P.count;i++){const v=P.getY(i);y0=Math.min(y0,v);y1=Math.max(y1,v)}
     for(let i=0;i<P.count;i++){_v.fromBufferAttribute(P,i);const k=o.g?1-o.g*(1-(_v.y-y0)/(y1-y0||1)):1;_v.applyMatrix4(_m);this.p.push(_v.x,_v.y,_v.z);_v.fromBufferAttribute(N,i).applyMatrix3(_n).normalize();this.n.push(_v.x,_v.y,_v.z);this.c.push(_c.r*k,_c.g*k,_c.b*k)}
-    return this}
+    if(X)for(let i=0;i<X.count;i++)this.i.push(v0+X.getX(i));else for(let i=0;i<P.count;i++)this.i.push(v0+i);
+    this.b.push([v0,P.count,i0,this.i.length-i0]);return this}
   kutu(w,h,d,renk,x,y,z,o){return this.ekle(new T3.BoxGeometry(w,h,d),renk,x,y+h/2,z,o)}
   sil(r1,r2,h,renk,x,y,z,o={}){return this.ekle(new T3.CylinderGeometry(r1,r2,h,o.k||14,1,!!o.acik,o.a0||0,o.a1||Math.PI*2),renk,x,y+h/2,z,o)}
   top(r,renk,x,y,z,o={}){return this.ekle(new T3.SphereGeometry(r,o.k||(r<.03?8:r<.1?12:16),o.k2||(r<.03?6:r<.1?8:12),o.f0||0,o.f1||Math.PI*2,o.t0||0,o.t1||Math.PI),renk,x,y,z,o)}
   hal(r,t,renk,x,y,z,o={}){return this.ekle(new T3.TorusGeometry(r,t,8,o.k||18,o.a||Math.PI*2),renk,x,y,z,o)}
   kap(r,h,renk,x,y,z,o){return this.ekle(new T3.CapsuleGeometry(r,h,4,10),renk,x,y,z,o)}
-  geo(){const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(this.p,3));const N=this.n.length/3,n=new Int8Array(N*4),c=new Uint16Array(N*4);for(let i=0;i<N;i++){for(let k=0;k<3;k++){n[i*4+k]=Math.round(this.n[i*3+k]*127);c[i*4+k]=Math.round(Math.min(1,this.c[i*3+k])*65535)}c[i*4+3]=65535}
-    g.setAttribute('normal',new T3.BufferAttribute(n,4,true));g.setAttribute('color',new T3.BufferAttribute(c,4,true));return g} // 36 yerine 24 bayt: televizyon belleği
-  ag(golge=3,mat=MAT){const m=new T3.Mesh(this.geo(),mat);m.castShadow=!!(golge&1);m.receiveShadow=!!(golge&2);return m}
+  /* L: alınacak şekiller; boşsa hepsi. Ortak köşeler bir kez saklanır (üçgen başına 3 yerine yaklaşık 0,7 köşe) */
+  geo(L=this.b){let N=0,I=0;for(const q of L){N+=q[1];I+=q[3]}const g=new T3.BufferGeometry(),p=new Float32Array(N*3),n=new Int8Array(N*4),c=new Uint16Array(N*4),x=N>65535?new Uint32Array(I):new Uint16Array(I);let v=0,w=0;
+    for(const [v0,vn,i0,ic] of L){for(let i=0;i<vn;i++){const a=(v+i)*4,b=(v0+i)*3;for(let k=0;k<3;k++){p[(v+i)*3+k]=this.p[b+k];n[a+k]=Math.round(this.n[b+k]*127);c[a+k]=Math.round(Math.min(1,this.c[b+k])*65535)}c[a+3]=65535}for(let i=0;i<ic;i++)x[w+i]=this.i[i0+i]-v0+v;v+=vn;w+=ic}
+    g.setAttribute('position',new T3.BufferAttribute(p,3));g.setAttribute('normal',new T3.BufferAttribute(n,4,true));g.setAttribute('color',new T3.BufferAttribute(c,4,true));g.setIndex(new T3.BufferAttribute(x,1));return g} // 36 yerine 24 bayt: televizyon belleği
+  /* büyük yığını yan yana dilimlere böler: kameranın ve güneşin görmediği dilim hiç çizilmez */
+  dilim(){const L=this.b,D=[],G=[],kes=(A,d)=>{let I=0,s=[0,0],e=[1e9,-1e9,1e9,-1e9];for(const q of A){I+=q[3];for(const k of [0,1]){s[k]+=q[4+k];e[k*2]=Math.min(e[k*2],q[4+k]);e[k*2+1]=Math.max(e[k*2+1],q[4+k])}}const u=e[1]-e[0],v=e[3]-e[2],k=u>v?0:1;if(I<24000||Math.max(u,v)<14||d>5){D.push(A);return}const o=s[k]/A.length,a=[],b=[];for(const q of A)(q[4+k]<o?a:b).push(q);if(!a.length||!b.length){D.push(A);return}kes(a,d+1);kes(b,d+1)};
+    const K=[];for(const q of L){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(let i=q[0];i<q[0]+q[1];i++){const x=this.p[i*3],z=this.p[i*3+2];if(x<a)a=x;if(x>b)b=x;if(z<c)c=z;if(z>d)d=z}q[4]=(a+b)/2;q[5]=(c+d)/2;(Math.max(b-a,d-c)>26?G:K).push(q)}if(K.length)kes(K,0);if(G.length)D.push(G);return D}
+  /* dilimler ilk ağın çocuğudur: yer, dönüş ve görünürlük birlikte değişir */
+  ag(golge=3,mat=MAT){const yap=L=>{const m=new T3.Mesh(this.geo(L),mat);m.castShadow=!!(golge&1);m.receiveShadow=!!(golge&2);return m};if(this.i.length<30000)return yap();const[a,...D]=this.dilim(),m=yap(a);for(const q of D)m.add(yap(q));return m}
 }
 const MAT=new T3.MeshLambertMaterial({vertexColors:true}),MATC=new T3.MeshLambertMaterial({vertexColors:true,side:T3.DoubleSide});
 const doku=(w,h,fn,tekrar)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new T3.CanvasTexture(c);t.colorSpace=T3.SRGBColorSpace;t.anisotropy=8;if(tekrar){t.wrapS=t.wrapT=T3.RepeatWrapping;t.repeat.set(...tekrar)}return t};

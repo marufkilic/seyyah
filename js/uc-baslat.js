@@ -14,6 +14,8 @@ U3.sorun=function(e){if(document.getElementById('inmedi'))return;const git=()=>l
   const p=document.createElement('p'),y=e&&/([\w-]+\.js)[^:]*:(\d+)/.exec(e.stack||'');p.style.cssText='font-size:20px;opacity:.6;max-width:80%';p.textContent=[this.simdi,Q&&Q.id,e?String(e.message||e).slice(0,140):'bekleme',y?y[1]+':'+y[2]:''].filter(Boolean).join(' · ');document.getElementById('inmedi').appendChild(p)};
 
 /* ---------- Eski şehirleri bırak: İstanbul, bulunulan yer ve bir önceki kalır ---------- */
+/* gökyüzü ve geniş yer yüzeyleri en son boyanır: önlerindeki binaların kapattığı pikseller boşuna hesaplanmaz */
+U3.sirala=function(sc){if(sc.sirali)return;sc.sirali=1;sc.traverse(m=>{if(!m.isMesh||m.isInstancedMesh||m.renderOrder||!m.geometry||[].concat(m.material).some(q=>q.transparent||!q.depthTest))return;const g=m.geometry;if(!g.boundingSphere)g.computeBoundingSphere();const r=g.boundingSphere.radius;m.renderOrder=r>300?2:r>45?1:0});this.gok.renderOrder=3};
 {const AT=['sc','engel','duvar','agac','kisi','fr','ozelYer','cit'],L=[],kok=o=>{while(o.parent)o=o.parent;return o};
  /* Yavuz Selim'in ya da Pusula'nın üstünde duran eşya şehirle gitmez */
  const kalsin=v=>v.isMaterial||v.isTexture||(Array.isArray(v)?v.length>0&&v.every(q=>q&&q.isObject3D&&kok(q)===U3.sc):v.isObject3D&&kok(v)===U3.sc);
@@ -22,7 +24,7 @@ U3.sorun=function(e){if(document.getElementById('inmedi'))return;const git=()=>l
   golgeler.splice(0,golgeler.length,...golgeler.filter(m=>kok(m)!==sc));
   for(const k in Y.oz){const v=Y.oz[k];if(v&&(typeof v==='object'||typeof v==='function')&&this[k]===v&&!kalsin(v))delete this[k]}
   for(const k of AT)delete Y[k];for(const k of Object.keys(Y))if(Y.asil&&!Y.asil.includes(k))delete Y[k];delete Y.oz};
- const s=U3.sec;U3.sec=function(id){const d=this.simdi,Y=this.yer[id];if(!Y.sc&&!Y.asil){Y.asil=[];Y.asil=Object.keys(Y).concat('yuk','alan','sinir')}s.call(this,id);this.yukL=0;if(d===id)return;this.kon=null;this.n=this.sure=this.kare=0;this.once3=null;
+ const s=U3.sec;U3.sec=function(id){const d=this.simdi,Y=this.yer[id];if(!Y.sc&&!Y.asil){Y.asil=[];Y.asil=Object.keys(Y).concat('yuk','alan','sinir')}s.call(this,id);this.sirala(this.sc);this.yukL=0;if(d===id)return;this.kon=null;this.n=this.sure=this.kare=0;this.once3=null;
   for(const q of [d,id]){const i=L.indexOf(q);if(i>=0)L.splice(i,1);if(q!=='istanbul')L.unshift(q)}
   while(L.length>2)this.birak(L.pop())}}
 
@@ -38,7 +40,7 @@ U3.sorun=function(e){if(document.getElementById('inmedi'))return;const git=()=>l
   p.onPress=function(v,x){if(v!=='yeni')return f.call(this,v,x);const q=UI.open({cls:'card menu',html:`<div class="cd"><h2>Baştan başlansın mı?</h2><p>Altınlar ve tamamlanan görevler <b>silinir</b>. Geri alınamaz.</p><div class="ml"><button class="btn f" data-v="x">Vazgeç</button><button class="btn f sec warn" data-v="sil">Evet, baştan başla</button></div></div>`,onPress(k){q.close();if(k!=='sil')return;Save.reset();Title.open('Yeni bir yolculuk başlıyor!')},onB(){q.close()}})};return s}}
 
 /* ---------- Sürüm yazısı ---------- */
-const SURUM='1.8';
+const SURUM='1.8.1';
 {const o=Title.open;Title.open=function(m){const s=o.call(this,m),p=UI.top();if(p&&U3.hazir){const e=document.createElement('div');e.textContent='Sürüm '+SURUM;e.style.cssText='position:absolute;right:48px;bottom:40px;font-size:28px;font-weight:bold;color:#fff;background:rgba(18,42,52,.6);border-radius:24px;padding:8px 24px;pointer-events:none';p.el.appendChild(e)}return s}}
 
 /* ---------- Basılı tutulan çubuk yeni açılan pencerede seçim kaydırmasın ---------- */
@@ -67,7 +69,7 @@ document.addEventListener('visibilitychange',()=>{const c=Snd.ctx;if(!c)return;i
 /* ================= BAŞLAT ================= */
 if(U3.q.get('eski')!=='1')try{
   const yok=UCS.filter(id=>!SCN[id]||id!=='istanbul'&&!(U3.yer[id]&&U3.yer[id].kur));if(yok.length)throw new Error('eksik şehir: '+yok);
-  U3.kur();U3.hava(U3.yer.istanbul.hava);U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(U3.hafif)U3.seviye(2);else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1);
+  U3.kur();U3.sirala(U3.sc);U3.hava(U3.yer.istanbul.hava);U3.gemiKur();if(U3.q.has('kalite'))U3.seviye(+U3.q.get('kalite'));else if(U3.hafif)U3.seviye(2);else if(/Tizen|Web0S|SmartTV|SMART-TV|BRAVIA|Android TV|HbbTV/i.test(navigator.userAgent))U3.seviye(1);
   let z=0;const cv=U3.r.domElement;cv.addEventListener('webglcontextlost',()=>{clearTimeout(z);z=setTimeout(()=>U3.yenile(),5000)});cv.addEventListener('webglcontextrestored',()=>clearTimeout(z));
   setTimeout(()=>sessionStorage.removeItem('seyyahYenile'),60000);
   /* internetsiz de açılsın: 3D dosyaları ilk ziyarette saklanır */
