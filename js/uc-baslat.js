@@ -37,10 +37,10 @@ U3.sirala=function(sc){if(sc.sirali)return;sc.sirali=1;sc.traverse(m=>{if(!m.isM
 {const r=Save.reset;Save.reset=function(){r.call(this);Object.assign(S,{scene:'istanbul',port:'istanbul',intro:1});this.write();if(U3.hazir)U3.gemiKur()};
  const o=Title.open;Title.open=function(m){const s=o.call(this,m),p=UI.top(),e=p&&$('[data-v=go]',p.el);if(!e||!U3.hazir)return s;const yol=!!(Object.keys(S.q).length||S.gold||S.let);e.textContent=yol?'Devam et':'Oyuna başla';if(!yol)return s;
   const b=document.createElement('button');b.className='btn f sec';b.dataset.v='yeni';b.textContent='Baştan başla';e.after(b);const f=p.onPress;
-  p.onPress=function(v,x){if(v!=='yeni')return f.call(this,v,x);const q=UI.open({cls:'card menu',html:`<div class="cd"><h2>Baştan başlansın mı?</h2><p>Altınlar ve tamamlanan görevler <b>silinir</b>. Geri alınamaz.</p><div class="ml"><button class="btn f" data-v="x">Vazgeç</button><button class="btn f sec warn" data-v="sil">Evet, baştan başla</button></div></div>`,onPress(k){q.close();if(k!=='sil')return;Save.reset();Title.open('Yeni bir yolculuk başlıyor!')},onB(){q.close()}})};return s}}
+  p.onPress=function(v,x){if(v!=='yeni')return f.call(this,v,x);const q=UI.open({cls:'card menu',html:`<div class="cd"><h2>Baştan başlansın mı?</h2><p>Altınlar, görevler ve albümdeki fotoğraflar <b>silinir</b>. Geri alınamaz.</p><div class="ml"><button class="btn f" data-v="x">Vazgeç</button><button class="btn f sec warn" data-v="sil">Evet, baştan başla</button></div></div>`,onPress(k){q.close();if(k!=='sil')return;Save.reset();Title.open('Yeni bir yolculuk başlıyor!')},onB(){q.close()}})};return s}}
 
 /* ---------- Sürüm yazısı ---------- */
-const SURUM='1.9.1';
+const SURUM='2.0';
 {const o=Title.open;Title.open=function(m){const s=o.call(this,m),p=UI.top();if(p&&U3.hazir){const e=document.createElement('div');e.textContent='Sürüm '+SURUM;e.style.cssText='position:absolute;right:48px;bottom:40px;font-size:28px;font-weight:bold;color:#fff;background:rgba(18,42,52,.6);border-radius:24px;padding:8px 24px;pointer-events:none';p.el.appendChild(e)}return s}}
 
 /* ---------- Basılı tutulan çubuk yeni açılan pencerede seçim kaydırmasın ---------- */
