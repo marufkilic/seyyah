@@ -126,8 +126,8 @@ hedef(){const K=this.kisi,y=this.yav,D=Q&&Q.id==='ara-kamp'?Q.data:null;if(y.x<-
 const karsiya=k=>{const y=U3.yav;ugultu(300,500,1.4,.05);Game.fade=1;[y.x,y.z,y.a]=k?[-48.2,2.4,-Math.PI/2]:[-14,2.4,Math.PI/2];U3.pus.x=y.x+(k?1:-1);U3.pus.z=3;U3.yaw=k?Math.PI/2:-Math.PI/2;U3.yawH=null;U3.kp=null;hud()};
 
 /* ---- palmiye çatı: alttan üste doğru ör, sonra yağmurda dene ---- */
-const Cati3={async talk(){const id='ara-cati';if(!S.q[id])await talk('a_nine','Hoş geldin yavrum! Burada çok <b>yağmur</b> yağar. Çatımızı palmiye yaprağıyla örüyoruz.','Dizlerim ağrıyor. Bana <b>yardım</b> eder misin?');else await say('a_nine','Çatıyı yeniden örelim mi yavrum?');
-    if(!await begin(id,'a_nine','Çatıyı palmiye yaprağıyla ör'))return;if(!await this.oyna()){objective(`<b>${CAST.a_nine.name}</b> ile konuş`);await sonra('a_nine');return}await talk('a_nine','Maşallah! Damlalar <b>kayıp gitti</b>, içerisi kupkuru.','Büyüklere yardım edenin duası çok olur. Allah senden <b>razı olsun</b>!');await finish(id)},
+const Cati3={async talk(){const id='ara-cati';if(!S.q[id])await talk('a_nine','Hoş geldin yavrum! Burada çok <b>yağmur</b> yağar. Çatımızı örmeme <b>yardım</b> eder misin?');else await say('a_nine','Çatıyı yeniden örelim mi yavrum?');
+    if(!await begin(id,'a_nine','Çatıyı palmiye yaprağıyla ör'))return;if(!await this.oyna()){objective(`<b>${CAST.a_nine.name}</b> ile konuş`);await sonra('a_nine');return}await talk('a_nine','Maşallah, içerisi <b>kupkuru</b>! Allah senden <b>razı olsun</b> yavrum.');await finish(id)},
   oyna(){const y=U3.yav,es=[y.x,y.z,y.a],K={v:Array(12).fill(0),y:Array(12).fill(0),c:0,r:1,yag:0};let bek=0;const alt=()=>K.v.findIndex(q=>!q);return U3.bolum({cati:K,kam:()=>[CATX,5.7,CATZ+9.4,CATX,3,CATZ],ipucu:`<span>${g('MOVE')} Seç</span><span>${g('A')} Yaprağı koy</span>`,durum:()=>({v:K.v.join(''),c:K.c,r:K.r,yag:K.yag}),
       init(){y.x=CATX+3.4;y.z=CATZ+3.2;y.a=-2.6;U3.pus.x=CATX+4.2;U3.pus.z=CATZ+3.6;this.yaz()},kapat(){[y.x,y.z,y.a]=es;U3.kp=null},
       yaz(){const n=K.v.filter(q=>q).length;bas3(n?`${kac(n/4|0,3)}<br>Yaprakları <b>sıra sıra</b> diz`:'Nereden başlayalım? <b>Yağmuru</b> düşün.')},
@@ -136,8 +136,8 @@ const Cati3={async talk(){const id='ara-cati';if(!S.q[id])await talk('a_nine','H
       tik(dt){if(K.yag){const o=K.yag;K.yag+=dt;if(o<2.2&&K.yag>=2.2){Snd.fanfare();bas3('Tek damla bile <b>geçmedi</b>!')}if(K.yag>4.2)this.bit(true);return}bek-=dt;const a=Input.x>.45?1:Input.x<-.45?-1:0,b=Input.y>.5?-1:Input.y<-.5?1:0;if(!a&&!b){bek=0;return}if(bek>0)return;bek=.22;const c=clamp(K.c+a,0,3),r=clamp(K.r+(a?0:b),0,2);if(c!==K.c||r!==K.r){K.c=c;K.r=r;Snd.move()}}})}};
 
 /* ---- pirinç tarlası: sıra × fidan ---- */
-const Pirinc3={async talk(){const id='ara-pirinc';if(!S.q[id])await talk('a_salim','Selâmün aleyküm! <b>Pirinç</b> dikiyoruz. Fidanlar suyun içinde, sıra sıra durur.','Fidanı <b>tam sayısıyla</b> götürelim ki boşa gitmesin. Sayar mısın?');else await say('a_salim','Yeni fidanlar geldi. Yine sayalım mı?');
-    if(!await begin(id,'a_salim','Doğru sepeti seç'))return;if(!await this.oyna()){objective(`<b>${CAST.a_salim.name}</b> ile konuş`);await sonra('a_salim');return}await talk('a_salim','Bereket versin! Ne boş yer kaldı ne de fidan <b>israf</b> oldu.','Hasat olunca ilk tabağı <b>komşuya</b> götürürüz. Âdetimiz budur.');await finish(id)},
+const Pirinc3={async talk(){const id='ara-pirinc';if(!S.q[id])await talk('a_salim','Selâmün aleyküm! <b>Pirinç</b> dikiyoruz. Kaç fidan lazım, <b>sayar</b> mısın?');else await say('a_salim','Yeni fidanlar geldi. Yine sayalım mı?');
+    if(!await begin(id,'a_salim','Doğru sepeti seç'))return;if(!await this.oyna()){objective(`<b>${CAST.a_salim.name}</b> ile konuş`);await sonra('a_salim');return}await talk('a_salim','Hiç fidan <b>israf</b> olmadı! Pirinç olunca ilk tabağı <b>komşuya</b> götürürüz.');await finish(id)},
   oyna(){const y=U3.yav,es=[y.x,y.z,y.a],K={t:0,c:1,n:0,ek:0};let bek=0,hed=0,bk=0,son=0;return U3.bolum({pir:K,kam:()=>[PIRX,7.8,PIRZ-11.6,PIRX,.2,PIRZ-2.1],ipucu:`<span>${g('MOVE')} Sepet seç</span><span>${g('A')} Dik</span>`,durum:()=>({t:K.t,c:K.c,n:K.n,ek:K.ek,dog:pirt(K.t)[2].indexOf(pirt(K.t)[0]*pirt(K.t)[1])}),
       init(){y.x=-.6;y.z=9.6;y.a=1.6;U3.pus.x=-1.4;U3.pus.z=10;this.yaz()},kapat(){[y.x,y.z,y.a]=es;U3.kp=null},yaz(){const [r,c]=pirt(K.t);bas3(`${kac(K.t,3)}<br><b>${r} sıra</b> var. Her sırada <b>${c} fidan</b>. Kaç fidan lazım?`)},
       tikla(p){if(K.ek)return;let b=-1,d=130;U3.sep.forEach((o,i)=>{const v=new T3.Vector3(o.position.x,.6,o.position.z).project(U3.cam),q=Math.hypot((v.x+1)*960-p.x,(1-v.y)*540-p.y);if(q<d){d=q;b=i}});if(b>=0){K.c=b;this.A()}},
@@ -150,16 +150,16 @@ const Pirinc3={async talk(){const id='ara-pirinc';if(!S.q[id])await talk('a_sali
 const AraFilm={oyna(){const y=U3.yav,yazi=$('#film p');let s=-1,u=0;
   const GUN=['#ffffff',1.65,2.4],KAR=['#a08a7c',1,1],SAB=['#c9c4c0',1.3,1.5];
   const L=[
-   [6.5,q=>[-13+q*2,5.2,8.6,6,1.6,-5],'Köyümüz <b>yemyeşildi</b>. Pirinç eker, nehirde balık tutardık.',GUN,()=>{}],
-   [6.5,q=>[9+q*.6,2.6,-1.4,11,2.6,-8],'Camimizde hep birlikte <b>namaz</b> kılardık.',GUN,()=>{}],
-   [7,q=>[15-q*2,3,3.4,2,1.6,-6],'Ama bizi kendi ülkemizin <b>vatandaşı</b> saymadılar. Gezmemizi, okumamızı kısıtladılar.',SAB,m=>{m.bos=1;Ney.cal(.14)}],
-   [7,q=>[19,4.6+q,4.4,70,9,-7],'2017’de <b>Myanmar ordusu</b> köylerimize saldırdı. Yüzlerce köy <b>yakıldı</b>.',KAR,m=>{m.duman=1;ugultu(120,70,6,.06)}],
+   [6.5,q=>[-13+q*2,5.2,8.6,6,1.6,-5],'Köyümüz <b>yemyeşildi</b>. Pirinç eker, balık tutardık.',GUN,()=>{}],
+   [6.5,q=>[9+q*.6,2.6,-1.4,11,2.6,-8],'Camimizde birlikte <b>namaz</b> kılardık.',GUN,()=>{}],
+   [7,q=>[15-q*2,3,3.4,2,1.6,-6],'Ama bizi kendi ülkemizin <b>vatandaşı</b> saymadılar.',SAB,m=>{m.bos=1;Ney.cal(.14)}],
+   [7,q=>[19,4.6+q,4.4,70,9,-7],'2017’de <b>Myanmar ordusu</b> saldırdı. Yüzlerce köyü <b>yaktı</b>.',KAR,m=>{m.duman=1;ugultu(120,70,6,.06)}],
    [6.5,q=>[-1.4,1.5,-2.6-q*.8,-4.6,1.4,-7.6],'<b>Binlerce</b> insan öldürüldü. Babam da eve <b>dönmedi</b>.',KAR,m=>{Ney.cal(.22)}],
    [7,q=>[-8-q*4,3.2,9.4,-2-q*8,1,2.4],'<b>700 binden fazla</b> insan yollara düştü. Biz de yürüdük.',KAR,m=>{m.yol=1}],
-   [7,q=>[-20-q*3,3.4,17,-27-q*3,.6,3],'Naf Nehri’ni küçük <b>kayıklarla</b> geçtik.',SAB,m=>{m.yol=0;m.duman=0;m.gec=1}],
-   [7,q=>[-50-q*2,7+q*2,6,-68,3.4,-10],'Şimdi Bangladeş’teki <b>kamplarda</b> yaklaşık <b>bir milyon</b> kişiyiz.',SAB,m=>{m.gec=0;m.kampA=1}],
+   [7,q=>[-20-q*3,3.4,17,-27-q*3,.6,3],'Nehri küçük <b>kayıklarla</b> geçtik.',SAB,m=>{m.yol=0;m.duman=0;m.gec=1}],
+   [7,q=>[-50-q*2,7+q*2,6,-68,3.4,-10],'Şimdi yaklaşık <b>bir milyon</b> kişi <b>kamplarda</b> yaşıyoruz.',SAB,m=>{m.gec=0;m.kampA=1}],
    [7.5,q=>[-66+q*2,2.2,4.6,-70,1.2,-3],'2026’da <b>Dünya Mahkemesi</b> kararını verdi: Myanmar <b>soykırım</b> yaptı.',GUN,()=>{}],
-   [8,q=>[-51.6+q*2.4,2.7,-.6+q,-30,1.5,1.4],'Evimiz nehrin <b>karşısında</b>. Bizi <b>unutma</b>, herkese anlat.',GUN,()=>{}]];
+   [8,q=>[-51.6+q*2.4,2.7,-.6+q,-30,1.5,1.4],'Evimiz karşıda kaldı. Bizi <b>unutma</b>, herkese anlat.',GUN,()=>{}]];
   const esk=[y.x,y.z,y.a];return U3.bolum({film:1,isik:GUN,sis:'#dcebd6',bos:0,ipucu:'',durum:()=>({s,u}),kam:()=>{const q=L[clamp(s,0,L.length-1)];return q[1](clamp(u/q[0],0,1))},
     init(){filmAc(true);$('#film small').innerHTML=`${g('A')} İleri &nbsp; ${g('B')} Kapat`;y.x=-12;y.z=6.4;y.kok.visible=U3.pus.kok.visible=false;this.gec2()},
     gec2(){s++;u=0;if(s>=L.length){this.bit(true);return}const q=L[s];yazi.innerHTML=`<span>${q[2]}</span>`;this.isik=q[3];this.sis=q[3]===KAR?'#b8a08c':q[3]===SAB?'#cfd0c8':'#dcebd6';q[4](this);U3.kp=null;Game.fade=.5},
@@ -168,30 +168,30 @@ const AraFilm={oyna(){const y=U3.yav,yazi=$('#film p');let s=-1,u=0;
 
 /* ---- kamp: komşunun neye ihtiyacı var? [kişi, yardım, ipucu, teşekkür, yanlış] ---- */
 const YARDIM=['Su','Pirinç','Battaniye','Kitap'];
-const KAMPQ=[['a_sahra','“<b>Fani</b>… fani…” Kovam bomboş yavrum. Dilim damağım <b>kurudu</b>.','Oh, buz gibi! Bizim dilimizde suya <b>fani</b> deriz. Allah razı olsun!','Sağ ol yavrum, ama çok <b>susadım</b>.'],
- ['a_anne','Çocuklar acıktı. Ocak yanıyor ama <b>tencere boş</b>.','Bu akşam sıcak <b>pilav</b> var! Bir tabak da komşuya gidecek.','Sağ ol evladım, ama <b>tencereye</b> koyacak bir şey lazım.'],
- ['a_cafer','Gece yağmur yağdı, her şey ıslandı. Bebek <b>üşüyor</b>.','Yumuşacık! Bebek şimdi <b>mışıl mışıl</b> uyur.','Sağ ol, ama bebeği <b>sıcak</b> tutacak bir şey lazım.'],
- ['a_hoca','Ders başlayacak ama çocukların <b>okuyacak</b> bir şeyi yok.','Harika! Okuyan çocuk <b>umut</b> demektir.','Sağ ol, ama derste <b>okumak</b> istiyoruz.']];
+const KAMPQ=[['a_sahra','“<b>Fani</b>… fani…” Kovam boş yavrum. Çok <b>susadım</b>.','Oh, buz gibi! Bizim dilimizde suya <b>fani</b> deriz.','Sağ ol yavrum, ama çok <b>susadım</b>.'],
+ ['a_anne','Çocuklar acıktı ama <b>tencere boş</b>.','Bu akşam <b>pilav</b> var! Bir tabak da komşuya.','Sağ ol, ama <b>tencere</b> hâlâ boş.'],
+ ['a_cafer','Yağmurda her şey ıslandı. Bebek <b>üşüyor</b>.','Bebek şimdi <b>mışıl mışıl</b> uyur!','Sağ ol, ama bebek hâlâ <b>üşüyor</b>.'],
+ ['a_hoca','Çocukların <b>okuyacak</b> bir şeyi yok.','Harika! Okuyan çocuk <b>umut</b> demektir.','Sağ ol, ama biz <b>okumak</b> istiyoruz.']];
 const Kamp3={async talk(){const id='ara-kamp',y=U3.yav;if(Q&&Q.id===id){await say('a_rahim','Komşular bizi bekliyor. <b>Karşıya</b> geçelim!');karsiya(1);return}
-    if(!S.q[id])await talk('a_rahim','Merhaba! Ben <b>Rahim</b>. Arakanlı bir Müslümanım. Bu köy benim <b>hatıram</b>.','Şimdi nehrin karşısında yaşıyoruz. Neden oraya gittiğimizi anlatayım mı?');
+    if(!S.q[id])await talk('a_rahim','Merhaba! Ben <b>Rahim</b>. Arakanlı bir Müslümanım.','Bu köy benim <b>hatıram</b>. Neden gittiğimizi anlatayım mı?');
     else{const c=await choose('a_rahim','Yine geldin! Ne yapalım?',['Kampta yardım edelim','Filmi yeniden izleyelim'],{back:true});if(c<0)return;if(c===1){await AraFilm.oyna();return}karsiya(1);return this.basla()}
     const c=await choose('pusula','Bu hikâye <b>üzücü</b>. İstersen yanına bir büyüğünü çağır.',['Hazırım','Sonra izleyelim']);if(c)return;if(!await AraFilm.oyna())return;
-    karsiya(1);y.x=-51.4;y.z=1.9;y.a=-2.6;U3.pus.x=-50.4;U3.pus.z=2.6;await talk('a_rahimK','Soykırım, bir halkı <b>yok etmeye</b> çalışmaktır. Ama biz <b>buradayız</b>!','Bugün yardım kamyonu geldi. Komşulara birlikte <b>dağıtalım</b> mı?');return this.basla()},
+    karsiya(1);y.x=-51.4;y.z=1.9;y.a=-2.6;U3.pus.x=-50.4;U3.pus.z=2.6;await talk('a_rahimK','Soykırım, bir halkı <b>yok etmeye</b> çalışmaktır. Ama biz <b>buradayız</b>!','Yardım kamyonu geldi. Birlikte <b>dağıtalım</b> mı?');return this.basla()},
   async basla(){if(!await begin('ara-kamp','a_rahimK','',{v:[0,0,0,0],e:-1,s:-1})){karsiya(0);return}this.yaz()},
   yaz(){const D=Q.data,n=D.v.filter(q=>q).length;objective(n>3?'<b>Rahim’in</b> yanına dön':`${kac(n,4)}<br>${D.e>=0?`<b>${YARDIM[D.e]}</b> götür`:D.s>=0?'<b>Kamyondan</b> doğru yardımı al':'Komşulara <b>neye ihtiyaçları</b> olduğunu sor'}`)},
-  async rahim(){if(Q&&Q.id==='ara-kamp'){if(Q.data.v.some(q=>!q))return say('a_rahimK','Önce komşuya <b>sor</b>, sonra kamyondan al. Herkese lazım olan başka.');return this.son()}const c=await choose('a_rahimK','Ne yapalım?',['Yardım dağıtalım','Köye dönelim'],{back:true});if(c===0)return this.basla();if(c===1)karsiya(0)},
+  async rahim(){if(Q&&Q.id==='ara-kamp'){if(Q.data.v.some(q=>!q))return say('a_rahimK','Önce komşuya <b>sor</b>, sonra kamyondan al.');return this.son()}const c=await choose('a_rahimK','Ne yapalım?',['Yardım dağıtalım','Köye dönelim'],{back:true});if(c===0)return this.basla();if(c===1)karsiya(0)},
   async komsu(i){const [k,ip,tes,yan]=KAMPQ[i],D=Q&&Q.id==='ara-kamp'?Q.data:null;if(!D)return say(k,['Hoş geldin yavrum. Bir selam bile içimizi <b>ısıtır</b>.','Köyümüzün <b>pirinç tarlalarını</b> çok özlüyorum.','Bir gün evimize <b>döneceğiz</b> inşallah.','Çocuklar burada <b>okumayı</b> çok seviyor.'][i]);if(D.v[i])return say(k,tes);
     if(D.e<0){D.s=i;await say(k,ip);this.yaz();return}if(D.e!==i){Snd.hint();D.s=i;D.e=-1;await say(k,yan);this.yaz();return}D.v[i]=1;D.e=D.s=-1;Snd.good();await say(k,tes);if(Q&&Q.id==='ara-kamp')this.yaz()},
   async kamyon(){const D=Q&&Q.id==='ara-kamp'?Q.data:null;if(!D)return say('a_elif','Bu kamyondaki her şeyi, hiç tanımadığımız insanlar <b>hediye</b> etti.');if(D.v.every(q=>q))return say('a_elif','Hepsi dağıtıldı. Eline sağlık!');const L=[0,1,2,3].filter(i=>!D.v[i]),c=await choose('a_elif','Hangisini götürelim?',L.map(i=>YARDIM[i]),{back:true});if(c<0||!Q||Q.id!=='ara-kamp')return;D.e=L[c];Snd.pick();this.yaz()},
-  async son(){await say('a_rahimK','Herkesin yüzü <b>güldü</b>! Sormadan bilemezdik.');const c=await choose('a_rahimK','Uzaktaki kardeşlerimize nasıl yardım ederiz?',['Dua eder, paylaşır, anlatırız','Çok uzaklar, unuturuz']);await say('a_rahimK',c?'Uzak da olsa <b>unutmayız</b>. Dua eder, paylaşır, anlatırız.':'Evet! Uzaktaki kardeşini hatırlamak da <b>iyiliktir</b>.');await say('yavuz','<b>Söz!</b> Seni ve Arakan’ı herkese anlatacağım.');await finish('ara-kamp')}};
+  async son(){const c=await choose('a_rahimK','Herkesin yüzü <b>güldü</b>! Uzaktaki kardeşlerimize nasıl yardım ederiz?',['Dua eder, paylaşır, anlatırız','Çok uzaklar, unuturuz']);await say('a_rahimK',c?'Uzak da olsa <b>unutmayız</b>. Dua eder, paylaşır, anlatırız.':'Evet! Uzaktaki kardeşini hatırlamak da <b>iyiliktir</b>.');await say('yavuz','<b>Söz!</b> Seni ve Arakan’ı herkese anlatacağım.');await finish('ara-kamp')}};
 
 SCN.arakan=()=>{U3.sec('arakan');const koyde=()=>U3.yav.x>-44,kampta=()=>U3.yav.x<-44,k=(id,act,on,o)=>({...U3.kisiEnt(id,act,{on}),...o}),kis=(id,act,on,r)=>{const e=U3.kisiEnt(id,act,{on});if(r)e.r=r;return e};
   const E=[kis('a_rahim',()=>Kamp3.talk(),koyde),kis('a_nine',()=>Cati3.talk(),koyde),kis('a_salim',()=>Pirinc3.talk(),koyde),
-   kis('a_kerim',()=>talk('a_kerim','Bu <b>Naf Nehri</b>. Öyle geniştir ki karşısı zor görünür!','Nehrin bu yanı Myanmar, öbür yanı <b>Bangladeş</b>.'),koyde),
+   kis('a_kerim',()=>talk('a_kerim','Bu <b>Naf Nehri</b>. Karşı kıyısı <b>Bangladeş</b>.'),koyde),
    kis('a_nur',()=>say('a_nur','Ben <b>Nur</b>! Sabahları camide <b>Kur’an</b> öğreniyoruz.'),koyde),
    kis('a_rahimK',()=>Kamp3.rahim(),kampta),...KAMPQ.map((q,i)=>kis(q[0],()=>Kamp3.komsu(i),kampta)),
    {x:-55.6,z:3.9,r:2,label:'Yardım kamyonu',kam:1,on:kampta,act:()=>Kamp3.kamyon()},
-   {x:-73.6,z:6.6,r:1.6,label:'Kuleye bak',on:kampta,act:()=>talk('pusula','Bu bir <b>fil kulesi</b>! Filler ormandan kampın yanına gelebiliyor.','Gönüllüler ışık ve sesle onları <b>ormana</b> geri yolluyor.')},
+   {x:-73.6,z:6.6,r:1.6,label:'Kuleye bak',on:kampta,act:()=>talk('pusula','Bu bir <b>fil kulesi</b>! Kampa fil yaklaşırsa gönüllüler onu <b>ormana</b> geri yolluyor.')},
    {x:-46.4,z:2.6,r:1.6,label:'Kayıkla köye dön',kay:1,on:()=>kampta()&&!(Q&&Q.id==='ara-kamp'),act:()=>karsiya(0)},
    {x:-18,z:1.8,r:1.4,label:'Kayıkla karşıya geç',kay:2,on:()=>koyde()&&!!S.q['ara-kamp'],act:()=>karsiya(1)},
    {x:11,z:-6.4,r:1.8,label:'Camiye bak',on:koyde,act:()=>say('pusula','Köyün <b>camisi</b>. Arakan’da Müslümanlar yüzyıllardır yaşıyor.')},

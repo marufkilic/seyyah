@@ -131,8 +131,8 @@ oynat(dt,t){const M=this.mod,F=M&&M.film,I=M&&M.ipek,K=this.kisi,H=this.halk3,D=
 hedef(){const K=this.kisi,D=Q&&Q.id==='kas-fener'?Q.data:null,y=this.yav;if(Q?!KASSIRA.includes(Q.id):!this.kd&&kasBitti())return{x:DURAKKS[0],z:DURAKKS[1],hale:1};if(D){const L=FEN3.map((q,i)=>[Math.hypot(q[0]-y.x,q[1]-y.z),i]).filter(q=>!D.v[q[1]]).sort((a,b)=>a[0]-b[0]);if(L.length){const q=FEN3[L[0][1]];return{x:q[0],z:q[1]+.9,hale:1}}}const k=K[VEREN[Q?Q.id:enAz(KASSIRA)]];return{x:k.x,z:k.z,k,un:1}}};
 
 /* ---- atlas ipeği: beyaz kalacak yeri bağla, sonra boyaya batır ---- */
-const Ipek3={async talk(){const id='kas-ipek';if(!S.q[id])await talk('k_ipek','Hoş geldin! Ben <b>atlas ipeği</b> yaparım. Kızlar ondan rengârenk elbiseler giyer.','Sırrı şu: İpi <b>bağladığın yer boya almaz</b>. Denemek ister misin?');else await say('k_ipek','Yeni bir ipek boyayalım mı?');
-    if(!await begin(id,'k_ipek','İpek ipleri boya'))return;if(!await this.oyna()){await sonra('k_ipek');return}await talk('k_ipek','Ne güzel oldu! Desen önce <b>ipte</b> hazırlanır, sonra kumaş dokunur.','Sabırla yapılan iş <b>güzel</b> olur. Ellerine sağlık!');await finish(id)},
+const Ipek3={async talk(){const id='kas-ipek';if(!S.q[id])await talk('k_ipek','Hoş geldin! Ben <b>atlas ipeği</b> yaparım. İpin <b>bağladığın yeri boya almaz</b>. Deneyelim mi?');else await say('k_ipek','Yeni bir ipek boyayalım mı?');
+    if(!await begin(id,'k_ipek','İpek ipleri boya'))return;if(!await this.oyna()){await sonra('k_ipek');return}await talk('k_ipek','Ellerine sağlık! <b>Sabırla</b> yapılan iş güzel olur.');await finish(id)},
   oyna(){const y=U3.yav,es=[y.x,y.z,y.a],K={r:IPDES.map(()=>-1),b:IPDES.map(()=>0),c:0,tur:0,dal:0,bit:0,bu:0,ren:0};let bek=0,islendi=0,yan=0;const ol=i=>IPDES[i]!==K.tur,ilk=()=>{const i=IPDES.findIndex((_,k)=>!!K.b[k]!==ol(k));return i<0?6:i}; // ol: bağlı olmalı mı, ilk: sıradaki doğru iş
     return U3.bolum({ipek:K,kam:()=>[IPX,2.7,IPZ+7.2,IPX,2.15,IPZ],ipucu:`<span>${g('MOVE')} Seç</span><span>${g('A')} Bağla, çöz</span>`,durum:()=>({c:K.c,b:[...K.b],tur:K.tur,dal:K.dal,bit:K.bit,ol:IPDES.map((_,i)=>ol(i)?1:0)}),
       init(){y.x=IPX+4.4;y.z=IPZ+2.6;y.a=-2.6;U3.pus.x=IPX+5.2;U3.pus.z=IPZ+3.4;if(S.kolay)K.c=ilk();this.yaz()},yardim(){if(K.dal||K.bit)return;K.c=ilk();this.yaz();return K.c>5?`Hepsi tamam! Şimdi ${g('A')} ile boyaya batır.`:`Şimdi <b>${K.c+1}. ipi</b> ${K.b[K.c]?'çöz':'bağla'}.`},kapat(){[y.x,y.z,y.a]=es;U3.kp=null},
@@ -145,8 +145,8 @@ const Ipek3={async talk(){const id='kas-ipek';if(!S.q[id])await talk('k_ipek','H
         bek-=dt;const a=Input.x>.45?1:Input.x<-.45?-1:Input.y>.6?9:Input.y<-.6?-9:0;if(!a){bek=0;return}if(bek>0)return;bek=.24;const c=a===9?6:a===-9?(K.c>5?2:K.c):clamp(K.c+a,0,6);if(c!==K.c){K.c=c;Snd.move();this.yaz()}}})}};
 
 /* ---- bin yıllık sözlük: eski kelimeyi şehirde bul ---- */
-const Sozluk3={async talk(){const id='kas-sozluk';if(!S.q[id])await talk('k_kitap','Selâmün aleyküm! <b>Kaşgarlı Mahmud</b> 950 yıl kadar önce büyük bir <b>Türkçe sözlük</b> yazdı.','İçinde binlerce kelime var, bir de <b>dünya haritası</b>! Eski kelimeleri şehirde bulalım mı?');else await say('k_kitap','Kelimeleri yine arayalım mı?');
-    if(!await begin(id,'k_kitap','Eski kelimeleri bul'))return;if(!await this.oyna()){await sonra('k_kitap');return}await talk('k_kitap','Hepsini buldun! Bin yıldır <b>aynı dili</b> konuşuyoruz.','Kelimeler çok az değişmiş. Demek ki <b>kitaplar</b> dili korur.');await finish(id)},
+const Sozluk3={async talk(){const id='kas-sozluk';if(!S.q[id])await talk('k_kitap','Selâmün aleyküm! <b>Kaşgarlı Mahmud</b> 950 yıl kadar önce büyük bir <b>Türkçe sözlük</b> yazdı.','Eski kelimeleri şehirde <b>bulalım</b> mı?');else await say('k_kitap','Kelimeleri yine arayalım mı?');
+    if(!await begin(id,'k_kitap','Eski kelimeleri bul'))return;if(!await this.oyna()){await sonra('k_kitap');return}await talk('k_kitap','Hepsini buldun! Bu kelimeler <b>bin yılda</b> çok az değişmiş.');await finish(id)},
   oyna(){const y=U3.yav,Z={v:SOZ3.map(()=>0)},SR=[0,3,1,4,2];let n=0,mes='',yan=0,sure=0,dur=0;const yk=()=>{let b=-1,d=1.7;SOZ3.forEach((q,i)=>{const e=Math.hypot(q[2]-y.x,q[3]-y.z);if(!Z.v[i]&&e<d){d=e;b=i}});return b};return U3.bolum({yuru:1,soz:Z,hiz:()=>dur?.01:6.4,ipucu:`<span>${g('MOVE')} Yürü</span><span>${g('A')} İşte bu!</span>`,durum:()=>({n,h:SR[n],yk:yk()}),hedef:()=>n<5&&(yan||sure>14)&&!dur?{x:SOZ3[SR[n]][2],z:SOZ3[SR[n]][3],hale:1}:null,kapat(){U3.kp=null},
       tik(dt){if(n>4||dur)return;sure+=dt;const b=yk(),m=`${kac(n,5)}<br>Sözlükte <b>${SOZ3[SR[n]][0]}</b> yazıyor. ${b<0?'Nerede?':g('A')+' Bu mu?'}`;if(m!==mes){mes=m;bas3(m)}},
       async A(){if(n>4||dur)return;const b=yk();if(b<0){Snd.hint();toast('Işıklı bir <b>halkaya</b> yürü.',1800);return}if(b!==SR[n]){yan=1;Snd.hint();toast(`Burada <b>${SOZ3[b][1].toLocaleLowerCase('tr')}</b> var. Kelimeyi bir daha oku: <b>${SOZ3[SR[n]][0]}</b>`,2800);return}dur=1;Z.v[b]=1;Snd.good();await say('k_kitap',SOZ3[b][4]);if(U3.mod!==this)return;n++;yan=0;sure=0;dur=0;mes='';if(n>4)this.bit(true)}})}};
@@ -155,14 +155,14 @@ const Sozluk3={async talk(){const id='kas-sozluk';if(!S.q[id])await talk('k_kita
 const KasFilm={oyna(){const y=U3.yav,yazi=$('#film p');let s=-1,u=0;
   const GUN=['#ffffff',1.6,2.4],KAR=['#7a8090',.95,.8],GEC=['#2f3a60',.55,.3];
   const L=[
-   [6.5,q=>[11-q*2,5.4,7.6,-16,4.6,-1],'Kaşgar’ın meydanı hep <b>cıvıl cıvıldı</b>. Ezan okununca cami dolardı.',GUN,()=>{}],
-   [6.5,q=>[19.4+q*.5,1.7,1.6-q*.4,20.9,1.1,-2.6],'Babam her akşam <b>dutar</b> çalar, bana Uygurca şarkı söylerdi.',GUN,m=>{m.gizle=1;dutarCal(.07)}],
-   [6.5,q=>[9,6.4+q,10,-16,7.4,-2],'Sonra <b>Çin yönetimi</b>, Müslüman Uygurlara büyük bir <b>zulüm</b> başlattı.',KAR,m=>{m.bos=1;ugultu(160,90,6,.05);Ney.cal(.14)}],
+   [6.5,q=>[11-q*2,5.4,7.6,-16,4.6,-1],'Kaşgar’ın meydanı <b>cıvıl cıvıldı</b>. Ezan okununca cami dolardı.',GUN,()=>{}],
+   [6.5,q=>[19.4+q*.5,1.7,1.6-q*.4,20.9,1.1,-2.6],'Babam her akşam bana <b>dutar</b> çalardı.',GUN,m=>{m.gizle=1;dutarCal(.07)}],
+   [6.5,q=>[9,6.4+q,10,-16,7.4,-2],'Sonra <b>Çin yönetimi</b>, Müslüman Uygurlara <b>zulmetmeye</b> başladı.',KAR,m=>{m.bos=1;ugultu(160,90,6,.05);Ney.cal(.14)}],
    [6.5,q=>[108+q*6,7+q,92,146,5,56],'<b>Bir milyondan fazla</b> insanın kamplara kapatıldığı tahmin ediliyor.',KAR,m=>{m.kampG=1}],
    [6.5,q=>[19.8+q*.4,1.6,.6-q*.3,21.4,.7,-2.8],'Babamı da götürdüler. Dutarı <b>sessiz</b> kaldı.',KAR,m=>{m.kampG=0;Ney.cal(.22)}],
-   [6.5,q=>[-6.4-q*1.6,2.4,1.6,-15,3.2,0],'Uydu fotoğraflarına göre <b>binlerce cami</b> yıkıldı ya da zarar gördü. Bu cami de çoğu gün namaza <b>kapalı</b>.',KAR,m=>{m.kilit=1}],
-   [7,q=>[24.9-q*2,2,.9,15,1.3,-.2],'Birçok çocuk <b>ailesinden ayrıldı</b>. Okullarında kendi dillerini neredeyse hiç duymuyorlar.',KAR,()=>{}],
-   [7,q=>[12-q,6.6+q*.8,14,-8,2.4,0],'Birleşmiş Milletler’in bir raporu, bunun <b>insanlığa karşı suç</b> olabileceğini yazdı.',GEC,()=>{}],
+   [6.5,q=>[-6.4-q*1.6,2.4,1.6,-15,3.2,0],'Uydu fotoğraflarına göre <b>binlerce cami</b> yıkıldı ya da zarar gördü.',KAR,m=>{m.kilit=1}],
+   [7,q=>[24.9-q*2,2,.9,15,1.3,-.2],'Birçok çocuk <b>ailesinden</b> ve kendi dilinden <b>ayrı kaldı</b>.',KAR,()=>{}],
+   [7,q=>[12-q,6.6+q*.8,14,-8,2.4,0],'Birleşmiş Milletler raporu: Bu, <b>insanlığa karşı suç</b> olabilir.',GEC,()=>{}],
    [8,q=>[13-q*2,7.4+q*1.6,13,-7,1.6,2],'Dilimiz ve duamız <b>sönmesin</b>. Bizi <b>unutma</b>, herkese anlat.',GEC,m=>{m.fenG=.5}]];
   const esk=[y.x,y.z,y.a];return U3.bolum({film:1,isik:GUN,sis:'#f2dfbe',bos:0,ipucu:'',durum:()=>({s,u}),kam:()=>{const q=L[clamp(s,0,L.length-1)];return q[1](clamp(u/q[0],0,1))},
     init(){filmAc(true);$('#film small').innerHTML=`${g('A')} İleri &nbsp; ${g('B')} Kapat`;y.x=18;y.z=1.7;y.a=2.4;y.kok.visible=U3.pus.kok.visible=false;this.gec()},
@@ -172,23 +172,23 @@ const KasFilm={oyna(){const y=U3.yav,yazi=$('#film p');let s=-1,u=0;
 
 const Fener3={async film(){const ok=await KasFilm.oyna();U3.kd=ok?1:0;if(!ok)Ney.sus(1);hud();return ok},
   async talk(){const id='kas-fener',y=U3.yav;if(Q&&Q.id===id)return this.son();
-    if(!S.q[id])await talk('k_ayg','Merhaba! Ben <b>Aygül</b>. Uygur Müslümanıyım. Şu dutar çalan da <b>babam</b>.','Burası benim <b>hatıram</b>. Kaşgar’da başımıza gelenleri anlatayım mı?');
+    if(!S.q[id])await talk('k_ayg','Merhaba! Ben <b>Aygül</b>. Uygur Müslümanıyım. Şu da <b>babam</b>.','Burası benim <b>hatıram</b>. Başımıza gelenleri anlatayım mı?');
     else{const c=await choose('k_ayg','Yine geldin! Ne yapalım?',['Fenerleri yakalım','Filmi yeniden izleyelim'],{back:true});if(c<0)return;if(c===1){await this.film();U3.kd=0;Ney.sus(3);return}U3.kd=1;return this.basla()}
     const c=await choose('pusula','Bu hikâye <b>üzücü</b>. İstersen yanına bir büyüğünü çağır.',['Hazırım','Sonra izleyelim']);if(c)return;if(!await this.film())return;
-    y.x=17.4;y.z=.6;y.a=2.4;U3.yaw=Math.PI/2;U3.kp=null;U3.pus.x=16.4;U3.pus.z=1.2;await talk('k_aygU','Annemle <b>İstanbul’a</b> geldik. Babamdan hâlâ <b>haber yok</b>.','Ama dilimizi unutmadım. Her kelime bir <b>fener</b> gibi. Benimle yakar mısın?');return this.basla()},
+    y.x=17.4;y.z=.6;y.a=2.4;U3.yaw=Math.PI/2;U3.kp=null;U3.pus.x=16.4;U3.pus.z=1.2;await talk('k_aygU','Annemle <b>İstanbul’a</b> geldik. Babamdan hâlâ <b>haber yok</b>.','Dilimizin her kelimesi bir <b>fener</b> gibi. Benimle yakar mısın?');return this.basla()},
   async basla(){if(!await begin('kas-fener','k_aygU','',{v:[0,0,0,0,0]})){U3.kd=0;Ney.sus(2);return}Ney.cal(.12);this.yaz()},
   yaz(){const n=Q.data.v.filter(q=>q).length;objective(n>4?'<b>Aygül’ün</b> yanına dön':`${kac(n,5)}<br>Sönen <b>fenerleri</b> yak`)},
   async yak(i){const [,,w2,a,b]=FEN3[i],ters=i%2;while(true){const c=await choose('k_aygU',`Uygurca <b>“${w2}”</b> ne demek, bil bakalım!`,ters?[b,a]:[a,b]);if(!Q||Q.id!=='kas-fener')return;if(c===(ters?1:0))break;Snd.hint();await say('k_aygU',`Sesine kulak ver: <b>${w2}</b>… Türkçesi ona benzer, ya da onu her gün görürsün.`)}Q.data.v[i]=1;Snd.lamp();Snd.good();toast(`<b>${w2}</b> = ${a}`,2200);this.yaz();if(Q.data.v.every(q=>q))Ney.sus(4)},
-  async son(){if(Q.data.v.some(q=>!q))return say('k_aygU','Sokak hâlâ karanlık. <b>Fenerleri</b> yakalım.');await say('k_ayg','Bak, sokağımız <b>aydınlandı</b>! Dilimiz yaşıyor.');
-    const c=await choose('k_ayg','Bir zulüm görünce ne yaparız?',['Anlatır, dua eder, yardım ederiz','Başımızı çeviririz']);await say('k_ayg',c?'Başımızı çevirirsek zulüm <b>sürer</b>. Anlatır, dua eder, yardım ederiz.':'Evet! Peygamberimiz (s.a.s.) <b>mazlumun yanında</b> olmayı öğretti.');await say('yavuz','<b>Söz!</b> Doğu Türkistan’ı herkese anlatacağım.');dutarCal(.06);await finish('kas-fener');U3.kd=0;Ney.sus(2)}};
+  async son(){if(Q.data.v.some(q=>!q))return say('k_aygU','Sokak hâlâ karanlık. <b>Fenerleri</b> yakalım.');
+    const c=await choose('k_ayg','Sokağımız <b>aydınlandı</b>! Peki bir zulüm görünce ne yaparız?',['Anlatır, dua eder, yardım ederiz','Başımızı çeviririz']);await say('k_ayg',c?'Başımızı çevirirsek zulüm <b>sürer</b>. Anlatır, dua eder, yardım ederiz.':'Evet! Peygamberimiz (s.a.s.) <b>mazlumun yanında</b> olmayı öğretti.');await say('yavuz','<b>Söz!</b> Doğu Türkistan’ı herkese anlatacağım.');dutarCal(.06);await finish('kas-fener');U3.kd=0;Ney.sus(2)}};
 
 SCN.kasgar=()=>{U3.sec('kasgar');U3.kd=Q&&Q.id==='kas-fener'?1:0;const gun=()=>!U3.kd,E=[U3.kisiEnt('k_ayg',()=>Fener3.talk()),U3.kisiEnt('k_ipek',()=>Ipek3.talk(),{on:gun}),{...U3.kisiEnt('k_kitap',()=>Sozluk3.talk(),{on:gun}),r:3.6},
-   {...U3.kisiEnt('k_firin',()=>talk('k_firin','Bu ekmeğin adı <b>nan</b>. Tandırda pişer, çıtır çıtır olur.','Buyur, bir tane de sana! Ekmek <b>paylaşınca</b> güzel.'),{on:gun}),r:3.6},
-   U3.kisiEnt('k_at',()=>say('k_at','Kaşgar’da her pazar büyük bir <b>hayvan pazarı</b> kurulur. Atımı sev, çok uysaldır!'),{on:gun}),
+   {...U3.kisiEnt('k_firin',()=>talk('k_firin','Bu ekmeğin adı <b>nan</b>. Buyur! Ekmek <b>paylaşınca</b> güzel.'),{on:gun}),r:3.6},
+   U3.kisiEnt('k_at',()=>say('k_at','Burada her pazar <b>hayvan pazarı</b> kurulur. Atımı sev, çok uysaldır!'),{on:gun}),
    U3.kisiEnt('k_dil',()=>say('k_dil','Başımdaki <b>doppa</b>. Uygur takkesi! Annem işledi.'),{on:gun}),
    {x:21.4,z:-1.5,r:1.7,label:'Dutarı dinle',on:gun,act:async()=>{dutarCal(.07);await say('k_baba','Bu <b>dutar</b>. Yalnızca <b>iki teli</b> var, ama çok şey anlatır.')}},
    {x:17.2,z:-2.2,r:1.1,label:'Bayrağa bak',act:()=>say('pusula','Bu <b>gök bayrak</b>. 1933’te Kaşgar’da kurulan Doğu Türkistan Cumhuriyeti’nin bayrağıydı.')},
-   {x:-31.8,z:0,r:2.4,label:'Camiye bak',on:gun,act:()=>talk('pusula','Burası <b>Îdgâh Camii</b>. Yaklaşık <b>600 yıl</b> önce yapıldı.','Bayramlarda <b>binlerce</b> kişi burada saf tutardı.')},
+   {x:-31.8,z:0,r:2.4,label:'Camiye bak',on:gun,act:()=>talk('pusula','Burası <b>Îdgâh Camii</b>. Yaklaşık <b>600 yıl</b> önce yapıldı.')},
    ...FEN3.map((q,i)=>({x:q[0],z:q[1],r:1.7,label:'Feneri yak',fen:i,on:()=>!!(Q&&Q.id==='kas-fener'&&!Q.data.v[i]),act:()=>Fener3.yak(i)})),
    {x:DURAKKS[0],z:DURAKKS[1],r:2.1,label:'Yolculuğa çık',oto:1,act:otobusSor(['Uçakla Arakan’a',()=>ucakla('arakan','kasgar')],['Uçakla İstanbul’a',()=>ucakla('istanbul','kasgar')],['Uçakla Semerkant’a',()=>ucakla('semerkant','kasgar')],['Uçakla Endülüs’e',()=>ucakla('endulus','kasgar')])}];
   return U3.sahne({city:1,yon:Math.PI/2,start:[8.6,-3.4],at:{gemi:[8.6,-3.4]},ents:E})};
